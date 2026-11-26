@@ -73,7 +73,10 @@
     ev2(fon, 3, "16:00", "first"); // already booked → not suggested again
     // วิเคราะห์ข้อมูล
     P({ name: "คุณบอส ที่ทำงานเก่า", listed: false, status: "yes", temp: "hot", cSaved: true, created: d(-20), history: h([0, -15], [1, -6]), last: d(-6), lastResult: "สนใจ · คุยเรื่องความต้องการแล้ว", age: 41, job: "วิศวกร",
-      know: { marital: "สมรส", kids: "2 คน", head: "ใช่", hasLife: "ไม่มี", income: "300,001–600,000", welfare: ["ประกันสังคม"], want: ["คุ้มครองสุขภาพ", "เพื่อการเกษียณ"] } }); // enough data → suggest "นัดเสนอแผน"
+      know: { marital: "สมรส", head: "ใช่", hasLife: "ไม่มี", income: "500,001–1,000,000", welfare: ["ประกันสังคม"], want: ["คุ้มครองสุขภาพ", "เตรียมเกษียณ (บำนาญ)"], sex: "ชาย",
+        dob: iso(new Date(TODAY.getFullYear() - 41, 2, 12)), // V356 · a birthday, and a family with children and a parent past 60
+        fam: [{ id: "fmb1", rel: "คู่สมรส", name: "พี่ปุ๊ก", sex: "หญิง", dob: "", age: 39 }, { id: "fmb2", rel: "บุตร", name: "น้องมิว", sex: "หญิง", dob: iso(new Date(TODAY.getFullYear() - 12, 6, 4)), age: "" },
+          { id: "fmb3", rel: "บุตร", name: "น้องเมฆ", sex: "ชาย", dob: "", age: 7 }, { id: "fmb4", rel: "มารดา", name: "คุณแม่", sex: "หญิง", dob: "", age: 71 }] } }); // enough data → suggest "นัดเสนอแผน"
     P({ name: "คุณนุ่น ร้านขนม", listed: false, status: "yes", cSaved: true, created: d(-16), history: h([0, -10], [1, -4]), last: d(-4), lastResult: "สนใจ · คุยเรื่องความต้องการแล้ว", age: 34, topics: ["การออมเงิน", "สุขภาพ"], // V330 · at วิเคราะห์ข้อมูล the 3 parts have been through (อายุ is required)
       know: { marital: "โสด", sex: "หญิง", hasLife: "มี", have: ["คุ้มครองสุขภาพ"], want: ["สะสมทรัพย์"], saving: ["เงินฝาก"], pols: [{ id: "polnun1", type: "สุขภาพ", co: "บริษัท ก", sum: 300000, prem: 12000, plan: "", from: "", to: "" }] } });
     const bank = P({ name: "คุณแบงค์ วิศวกร", listed: false, status: "yes", cSaved: true, created: d(-22), history: h([0, -14], [1, -5]), last: d(-5), lastResult: "สนใจ · นัดเสนอแผน", age: 38, topics: ["ลูกและการศึกษา", "ภาษี"], know: { kids: "1 คน", hasLife: "ไม่มี", income: "300,001–600,000", deps: "1–2 คน", want: ["คุ้มครองชีวิตแบบตลอดชีพ"] } });
@@ -129,7 +132,7 @@
     P({ actKind: "meet", name: "พี่จุ๋ม ตลาดเช้า", listed: false, status: "no", temp: "cold", cSaved: true, created: d(-50), history: h([0, -45], [5, -28]), last: d(-28), lastResult: "ไม่สนใจ", declined: ["ยังไม่พร้อม"] }); // ปฏิเสธ 28 วัน → เตือนก่อนลบ
     // a1 · quiet prospect: วิเคราะห์ข้อมูล, nothing for 20 days and nothing booked → ผู้มุ่งหวังห่างหาย
     P({ actKind: "meet", name: "คุณโต้ง บริษัทขนส่ง", listed: false, status: "yes", cSaved: true, created: d(-45), history: h([0, -35], [1, -20]), last: d(-20), lastResult: "สนใจ · คุยเรื่องความต้องการแล้ว", age: 47, topics: ["ครอบครัว", "การเกษียณ"],
-      know: { marital: "สมรส", sex: "ชาย", kids: "2 คน", head: "ใช่", hasLife: "มี", have: ["คุ้มครองชีวิตแบบตลอดชีพ"], want: ["เพื่อการเกษียณ"], saving: ["เงินฝาก", "กองทุนรวม"], pols: [{ id: "poltong1", type: "ชีวิต", co: "บริษัท ข", sum: 1000000, prem: 25000, plan: "", from: "", to: "" }] } });
+      know: { marital: "สมรส", sex: "ชาย", kids: "2 คน", head: "ใช่", hasLife: "มี", have: ["คุ้มครองชีวิต"], want: ["เตรียมเกษียณ (บำนาญ)"], income: "1,000,001–3,000,000", saving: ["เงินฝาก", "กองทุนรวม"], pols: [{ id: "poltong1", type: "ชีวิต", co: "บริษัท ข", sum: 1000000, prem: 25000, plan: "", from: "", to: "" }] } });
     // a1 · applications going through the company (ปิดการขาย): documents asked, under review, approved
     const appP = (name, n, status, plan, prem) => { const x = P({ actKind: "meet", name, listed: false, status: "yes", cSaved: true, created: d(n - 40), history: h([0, n - 35], [1, n - 25], [2, n - 12], [3, n]), last: d(n), lastResult: "สนใจ · ตกลง" });
       const o = off(x, 1, n - 12, "save", plan, prem, "yes"); x.agreed = o.id; x.apps = [{ id: "dp" + (++k), plan, appNo: "AP" + (690000 + k), premium: +prem, status, upd: thDate(d(n + 1), { day: "numeric", month: "short" }) }]; return x; };

@@ -14,13 +14,14 @@
   const masked0 = () => S.role === "admin";
   function vProspects() {
     const all = S.prospects.filter(inScope);
+    if (pfOpen) return pfPage(all); // V356 · ตัวกรอง is a full page
     // same Call Program button as on the home page
     // V247 · "เพิ่มรายชื่อ" moved into the Pipeline box of "เส้นทางการขาย"; Call Program stays alone at the top right
     return head("", cpBtn()) +
       listPipe(all) + srcBox(all) +
       '<div class="toolbar list-tools"><input class="search" id="pSearch" type="search" placeholder="ค้นหาชื่อ หรืออาชีพ" value="' + esc(pq) + '" aria-label="ค้นหารายชื่อ">' +
       '<select class="sel" id="pSrc" aria-label="แหล่งที่มา"><option value="all">ทุกแหล่งที่มา</option>' + SOURCES.map((s) => "<option" + (pSrc === s ? " selected" : "") + ">" + s + "</option>").join("") + "</select></div>" +
-      flagRow(all) +
+      pfBar() + flagRow(all) +
       '<div id="plist">' + prospectCards(all) + "</div>";
   }
   // V307 · one row of quick filters: วันเกิดเดือนนี้ · ห่างหาย · จะถูกลบ (each only when someone is in it)
@@ -73,18 +74,96 @@
     const stageOk = (p) => pStage === "all" || (pStage === "no" ? intGroup(p) === "no" : (pStage === "names" ? p.listed : !p.listed && !isEnded(p) && p.stage === +pStage) && active(p));
     const list = all.filter((p) => (pBday ? bdayThisMonth(p) : pFlag === "stall" ? isStall(p) : pFlag === "purge" ? isPurge(p) : stageOk(p)) && (pSrc === "all" || p.source === pSrc) && (!q || (pName(p) + (p.job || "")).toLowerCase().includes(q)))
       .sort(byNewest);
+    // V356 · the filters of the ตัวกรอง page: how many match, and how many could not be checked (a box not filled in)
+    const base = list.length, fl = list.filter((p) => pfOk(p, pF)), miss = pfOn(pF) ? list.filter((p) => pfMiss(p, pF)).length : 0;
+    list.length = 0; fl.forEach((p) => list.push(p));
     // newest first by default (the name just added is the one looked for); "ควรติดต่อก่อน" puts what needs a call today on top
-    const head = '<div class="pl-head"><p class="muted" style="margin:0">แสดง ' + Math.min(pLimit, list.length) + " จาก " + list.length + " ราย" + (list.length !== all.length ? " (ทั้งหมด " + all.length + " ราย)" : "") + '</p><div class="pf-chips pl-sort" role="group" aria-label="เรียงรายชื่อ">' +
+    const head = '<div class="pl-head"><p class="muted" style="margin:0">' + (pfOn(pF) ? '<span class="pf-count">ตรงเงื่อนไข <b>' + list.length + "</b> จาก " + base + " ราย</span>" + (miss ? ' · <span class="pf-miss">ไม่มีข้อมูลที่ใช้กรอง ' + miss + " ราย (ไม่นับรวม)</span>" : "") + "<br>" : "") + "แสดง " + Math.min(pLimit, list.length) + " จาก " + list.length + " ราย" + (list.length !== all.length ? " (ทั้งหมด " + all.length + " ราย)" : "") + '</p><div class="pf-chips pl-sort" role="group" aria-label="เรียงรายชื่อ">' +
       [["new", "ใหม่ล่าสุด"], ["todo", "ควรติดต่อก่อน"]].map(([k, t]) => '<button type="button" class="pf-chip" data-act="psort" data-v="' + k + '" aria-pressed="' + (pSort === k) + '">' + t + "</button>").join("") + "</div></div>";
     if (!list.length) return head + '<div class="empty">' + (!all.length ? "ยังไม่มีรายชื่อ แตะ \"เพิ่มรายชื่อ\" เพื่อบันทึกคนที่นึกถึง" : "ไม่พบรายชื่อตามเงื่อนไขนี้") + "</div>";
     const ranked = pBday ? list.map((p) => { const bn = bdayNext(p), dd = TODAY.getFullYear() + "-" + p.care.bday; return { p, k: p.care.bday, inf: { rank: 0, icon: "user", text: (bn.days === 0 ? "วันนี้วันเกิด" : dd < todayISO ? "วันเกิด " + thDate(dd, { day: "numeric", month: "short" }) + " · ผ่านไปแล้ว" : "วันเกิด " + thDate(dd, { day: "numeric", month: "short" }) + " · อีก " + bn.days + " วัน"), tone: bn.days === 0 ? "now" : dd < todayISO ? "mute" : "" } }; }).sort((x, y) => x.k.localeCompare(y.k))
       : pFlag === "stall" ? list.map((p) => ({ p, inf: { rank: 0, icon: "clock", text: "ไม่ได้ติดต่อ " + stallDays(p) + " วัน · " + STAGES[p.stage].label, tone: "warn" } })).sort((x, y) => y.p.stage - x.p.stage || stallDays(y.p) - stallDays(x.p))
       : pFlag === "purge" ? list.map((p) => { const n = Math.max(0, daysBetween(todayISO, purgeAt(p))); return { p, inf: { rank: 0, icon: "trash", text: (n ? "จะถูกลบใน " + n + " วัน · " : "จะถูกลบวันนี้ · ") + thDate(purgeAt(p), { day: "numeric", month: "short" }) + " · ระบบลบให้เอง", tone: "now" } }; }).sort((x, y) => (purgeAt(x.p) < purgeAt(y.p) ? -1 : 1))
       : list.map((p) => ({ p, inf: cardInfo(p) })).sort((x, y) => pSort === "todo" ? x.inf.rank - y.inf.rank || byNewest(x.p, y.p) : byNewest(x.p, y.p));
-    return head + '<div class="plist lc-list">' + ranked.slice(0, pLimit).map((x) => listCard(x.p, x.inf)).join("") + "</div>" +
+    return head + (pView === "table" ? pTable(ranked.slice(0, pLimit)) : '<div class="plist lc-list">' + ranked.slice(0, pLimit).map((x) => listCard(x.p, x.inf)).join("") + "</div>") +
       (list.length > pLimit ? '<div style="text-align:center;margin-top:16px"><button class="btn" type="button" data-act="moreP">แสดงเพิ่มอีก ' + Math.min(24, list.length - pLimit) + " ราย</button></div>" : "");
   }
 
+  /* ---------- V356 · ตัวกรองหลายเงื่อนไข · มุมมอง การ์ด / ตาราง ---------- */
+  let pView = (() => { try { return localStorage.getItem("aam-pview") === "table" ? "table" : "card"; } catch (e) { return "card"; } })();
+  const PF0 = () => ({ ageMin: "", ageMax: "", sex: [], inc: [], mar: [], kids: [], want: [] });
+  let pF = PF0(), pfOpen = false, pfDraft = null, pTSort = { k: "", dir: 1 };
+  const pfGroups = () => [["sex", "เพศ", ["ชาย", "หญิง"]], ["inc", "รายได้ต่อปี (บาท)", KNOW_OPT.income], ["mar", "สถานภาพ", KNOW_OPT.marital], ["kids", "บุตร", ["มีบุตร", "ไม่มีบุตร"]], ["want", "ความสนใจในผลิตภัณฑ์", KNOW_OPT.want]];
+  const PF_AGES = [["", 29, "ต่ำกว่า 30"], [30, 55, "30–55"], [56, "", "56 ขึ้นไป"]];
+  const pfOn = (f) => !!(f.ageMin !== "" || f.ageMax !== "" || f.sex.length || f.inc.length || f.mar.length || f.kids.length || f.want.length);
+  const pfVal = (p, k) => k === "sex" ? knowVal(p, "sex") : k === "inc" ? knowVal(p, "income") : k === "mar" ? knowVal(p, "marital") : k === "want" ? catNow(knowVal(p, "want")) : k === "kids" ? (kidsOf(p) == null ? "" : kidsOf(p) > 0 ? "มีบุตร" : "ไม่มีบุตร") : "";
+  // same group: any of the ticked · different groups: all of them
+  function pfOk(p, f) {
+    if (!pfOn(f)) return true;
+    if (f.ageMin !== "" || f.ageMax !== "") { const a = ageOf(p); if (a == null || (f.ageMin !== "" && a < +f.ageMin) || (f.ageMax !== "" && a > +f.ageMax)) return false; }
+    return pfGroups().every(([k]) => { if (!f[k].length) return true; const v = pfVal(p, k); return Array.isArray(v) ? v.some((x) => f[k].includes(x)) : f[k].includes(v); });
+  }
+  const pfMiss = (p, f) => ((f.ageMin !== "" || f.ageMax !== "") && ageOf(p) == null) || pfGroups().some(([k]) => f[k].length && (Array.isArray(pfVal(p, k)) ? !pfVal(p, k).length : !pfVal(p, k)));
+  const pfAgeLbl = (f) => f.ageMin !== "" && f.ageMax !== "" ? "อายุ " + f.ageMin + "–" + f.ageMax + " ปี" : f.ageMin !== "" ? "อายุ " + f.ageMin + " ปีขึ้นไป" : "อายุไม่เกิน " + f.ageMax + " ปี";
+  const filterIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>';
+  const cardsIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>';
+  const rowsIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+  // the row under the search box: ตัวกรอง (with how many are on) · การ์ด / ตาราง · the filters that are on, each with ✕
+  function pfBar() {
+    const n = (pF.ageMin !== "" || pF.ageMax !== "" ? 1 : 0) + pfGroups().reduce((a, [k]) => a + pF[k].length, 0);
+    const chips = [];
+    if (pF.ageMin !== "" || pF.ageMax !== "") chips.push(['data-pfx="age"', pfAgeLbl(pF)]);
+    pfGroups().forEach(([k, , opts]) => pF[k].forEach((v) => chips.push(['data-pfx="' + k + '" data-v="' + esc(v) + '"', (k === "want" ? "สนใจ: " : k === "inc" ? "รายได้ " : "") + v])));
+    return '<div class="pf-bar"><button type="button" class="btn pf-open" data-act="pfOpen" aria-label="ตัวกรอง' + (n ? " เปิดอยู่ " + n + " เงื่อนไข" : "") + '">' + filterIco + "ตัวกรอง" + (n ? '<span class="pf-n">' + n + "</span>" : "") + "</button>" +
+      '<div class="pf-view" role="group" aria-label="มุมมองรายชื่อ"><button type="button" data-act="pView" data-v="card" aria-pressed="' + (pView === "card") + '" aria-label="แบบการ์ด">' + cardsIco + '<span>การ์ด</span></button><button type="button" data-act="pView" data-v="table" aria-pressed="' + (pView === "table") + '" aria-label="แบบตาราง">' + rowsIco + "<span>ตาราง</span></button></div></div>" +
+      (chips.length ? '<div class="pf-on">' + chips.map(([a, t]) => '<button type="button" class="pf-x" ' + a + ' aria-label="เอาเงื่อนไข ' + esc(t) + ' ออก">' + esc(t) + ' <span aria-hidden="true">✕</span></button>').join("") + '<button type="button" class="linkbtn pf-clr" data-act="pfClear">ล้างทั้งหมด</button></div>' : "");
+  }
+  // ตัวกรอง: a full page; the button at the bottom says how many names match before going back
+  function pfPage(all) {
+    const f = pfDraft || (pfDraft = JSON.parse(JSON.stringify(pF)));
+    const n = all.filter((p) => pfOk(p, f)).length;
+    const chip = (k, v) => '<button type="button" class="pf-chip" data-pf="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + f[k].includes(v) + '">' + esc(v) + "</button>";
+    const ageChip = ([a, b, t]) => '<button type="button" class="pf-chip" data-pf="agep" data-a="' + a + '" data-b="' + b + '" aria-pressed="' + (String(f.ageMin) === String(a) && String(f.ageMax) === String(b)) + '">' + t + "</button>";
+    return '<div class="page-head"><div><h1>ตัวกรองรายชื่อ</h1><p>เลือกได้หลายเงื่อนไข · ในหัวข้อเดียวกัน = ตรงข้อใดข้อหนึ่ง</p></div><div class="page-actions"><button type="button" class="linkbtn" data-pf="clear">ล้างทั้งหมด</button></div></div>' +
+      '<section class="panel pf-page"><div class="pf-sec"><span class="lbl" id="pfAgeL">ช่วงอายุ (ปี)</span><div class="pf-age" role="group" aria-labelledby="pfAgeL"><input id="pfAgeMin" type="number" inputmode="numeric" min="1" max="99" placeholder="จาก" value="' + f.ageMin + '" aria-label="อายุตั้งแต่"><span>ถึง</span><input id="pfAgeMax" type="number" inputmode="numeric" min="1" max="99" placeholder="ถึง" value="' + f.ageMax + '" aria-label="อายุถึง"></div><div class="pf-chips">' + PF_AGES.map(ageChip).join("") + "</div></div>" +
+      pfGroups().map(([k, t, opts]) => '<div class="pf-sec"><span class="lbl">' + t + '</span><div class="pf-chips">' + opts.map((v) => chip(k, v)).join("") + "</div></div>").join("") +
+      '<p class="muted pf-note">ขั้นในเส้นทางการขาย แหล่งที่มา และคำค้นหา ใช้ร่วมกับตัวกรองนี้ได้ · รายชื่อที่ยังไม่ได้กรอกข้อมูลช่องนั้นจะไม่นับรวม</p></section>' +
+      '<div class="step-nav sj-nav pf-foot"><button type="button" class="btn sj-back" data-pf="back">ย้อนกลับ</button><button type="button" class="btn primary sf-go" data-pf="apply" id="pfGo">ดู ' + n + " รายชื่อ</button></div>";
+  }
+  function pfGo(all) { const b = $("#pfGo"); if (b) b.textContent = "ดู " + all.filter((p) => pfOk(p, pfDraft)).length + " รายชื่อ"; }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("#main [data-pf], #main [data-pfx]"); if (!b) return;
+    if (b.dataset.pfx) { const k = b.dataset.pfx; if (k === "age") { pF.ageMin = ""; pF.ageMax = ""; } else pF[k] = pF[k].filter((x) => x !== b.dataset.v); pLimit = 24; return render(); }
+    const k = b.dataset.pf, f = pfDraft; if (!f) return;
+    if (k === "back") { pfOpen = false; pfDraft = null; render(); return window.scrollTo(0, 0); }
+    if (k === "apply") { const a = +f.ageMin, z = +f.ageMax; if (f.ageMin !== "" && f.ageMax !== "" && a > z) { f.ageMin = String(z); f.ageMax = String(a); } pF = f; pfOpen = false; pfDraft = null; pLimit = 24; render(); return window.scrollTo(0, 0); }
+    if (k === "clear") { pfDraft = PF0(); return render(); }
+    if (k === "agep") { const same = String(f.ageMin) === b.dataset.a && String(f.ageMax) === b.dataset.b; f.ageMin = same ? "" : b.dataset.a; f.ageMax = same ? "" : b.dataset.b; return render(); }
+    const v = b.dataset.v, i = f[k].indexOf(v); i >= 0 ? f[k].splice(i, 1) : f[k].push(v);
+    if (k === "kids" && i < 0) f.kids = [v]; // มีบุตร or ไม่มีบุตร, not both
+    b.setAttribute("aria-pressed", f[k].includes(v)); if (k === "kids") document.querySelectorAll('[data-pf="kids"]').forEach((x) => x.setAttribute("aria-pressed", f.kids.includes(x.dataset.v)));
+    pfGo(S.prospects.filter(inScope));
+  });
+  document.addEventListener("input", (e) => {
+    if (!pfDraft || (e.target.id !== "pfAgeMin" && e.target.id !== "pfAgeMax")) return;
+    const v = e.target.value.replace(/\D/g, "").slice(0, 2); pfDraft[e.target.id === "pfAgeMin" ? "ageMin" : "ageMax"] = v === "" ? "" : String(Math.max(1, Math.min(99, +v)));
+    document.querySelectorAll('[data-pf="agep"]').forEach((x) => x.setAttribute("aria-pressed", String(pfDraft.ageMin) === x.dataset.a && String(pfDraft.ageMax) === x.dataset.b));
+    pfGo(S.prospects.filter(inScope));
+  });
+  // แบบตาราง: one row per name · the same button as the card · tap a heading with ↕ to sort · tap a row to open, as a card does
+  function pTable(rows) {
+    const lastOf = (p) => p.last || p.created || "";
+    const cols = [["name", "ชื่อ", (p) => pName(p)], ["stage", "ขั้น", (p) => (p.listed ? -1 : p.stage) + (statusOf(p) === "no" ? 10 : 0)], ["age", "อายุ", (p) => ageOf(p) == null ? -1 : ageOf(p)], ["last", "ติดต่อล่าสุด", lastOf]];
+    if (pTSort.k) { const c = cols.find((x) => x[0] === pTSort.k); rows = rows.slice().sort((a, b) => { const x = c[2](a.p), y = c[2](b.p); return (x > y ? 1 : x < y ? -1 : 0) * pTSort.dir; }); }
+    const th = (k, t) => { const c = cols.find((x) => x[0] === k); return c ? '<th scope="col"><button type="button" class="pt-sort" data-act="pTSort" data-v="' + k + '" aria-label="เรียงตาม' + t + '">' + t + ' <span aria-hidden="true">' + (pTSort.k === k ? (pTSort.dir > 0 ? "↑" : "↓") : "↕") + "</span></button></th>" : '<th scope="col">' + t + "</th>"; };
+    const inc = (v) => v ? v.replace(/,000,000/g, " ล้าน").replace(/,000/g, "K").replace(/^ไม่เกิน /, "≤ ").replace(/^มากกว่า /, "> ") : "—";
+    return '<div class="pt-wrap tbl-wrap"><table class="pt"><thead><tr>' + th("name", "ชื่อ") + th("stage", "ขั้น") + th("age", "อายุ") + '<th scope="col">เพศ</th><th scope="col">รายได้/ปี</th><th scope="col">ครอบครัว</th><th scope="col">สนใจ</th>' + th("last", "ติดต่อล่าสุด") + '<th scope="col"><span class="sr-only">ทำต่อ</span></th></tr></thead><tbody>' +
+      rows.map(({ p, inf }) => { const so = statusOf(p), [bc, bt] = cardBadge(p), a = ageOf(p), kids = kidsOf(p), mar = knowVal(p, "marital"), want = catNow(knowVal(p, "want"));
+        return "<tr" + (so === "no" ? ' class="is-no"' : ' data-open="' + p.id + '" tabindex="0"') + '><th scope="row" class="pt-name"><b>' + esc(pName(p)) + '</b><small>' + esc(srcLabel(p)) + "</small></th>" +
+          '<td><span class="chip ' + bc + '">' + bt + "</span></td><td class=\"n\">" + (a == null ? "—" : a) + "</td><td>" + (knowVal(p, "sex") || "—") + "</td><td>" + inc(knowVal(p, "income")) + "</td>" +
+          "<td>" + ([mar, kids == null ? "" : kids ? "บุตร " + kids : "ไม่มีบุตร"].filter(Boolean).join(" · ") || "—") + "</td><td>" + (want.length ? want.map((w) => w.replace(/^คุ้มครอง/, "").replace(" (บำนาญ)", "")).join(" · ") : "—") + "</td>" +
+          "<td>" + (p.last ? daysTxt(daysAgo(p.last)) : "—") + '</td><td class="pt-act">' + cardBtn(p, inf, so) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+  }
   /* ---------- list card: who · what to know now · one button ---------- */
   const daysTxt = (n) => (n <= 0 ? "วันนี้" : n === 1 ? "เมื่อวาน" : n + " วันก่อน");
   // the one thing the agent should know about this person right now, and how urgent it is
@@ -145,9 +224,8 @@
     return "";
   }
   const srcRows = (p) => { const k = srcKey(p); return '<div class="lc-src"><span class="lc-srct">' + esc(srcLabel(p)) + "</span></div>" + (k ? '<p class="lc-key">' + k + "</p>" : ""); };
-  function listCard(p, inf) {
-    const [bc, bt] = cardBadge(p), so = statusOf(p);
-    const icons = (p.cSaved ? '<span class="lc-ic" title="บันทึกเบอร์แล้ว" aria-label="บันทึกเบอร์แล้ว">' + ico("phone") + "</span>" : "") + (p.cLine ? '<span class="lc-ic lc-ln" title="เพิ่มเพื่อน LINE แล้ว" aria-label="เพิ่มเพื่อน LINE แล้ว">' + ico("script") + "</span>" : "");
+  // V356 · the one button of a name, the same on its card and its table row
+  function cardBtn(p, inf, so) {
     let btn = "";
     if (!masked(p) && so !== "no") {
       const B = (act, label, extra, ghost) => '<button class="btn lc-btn' + (ghost ? " ghost-btn" : "") + '" type="button" data-act="' + act + '" data-id="' + p.id + '"' + (extra || "") + ">" + label + "</button>";
@@ -164,6 +242,12 @@
       else if (prospectAct(p)) { const a = prospectAct(p); btn = a.page === "rec" ? B("touch", a.label) : B("detail", a.label); }
       else { const k = stepKey(p).key; btn = k === "touch" ? B("touch", touches(p).length ? "ติดต่ออีกครั้ง" : "ติดต่อครั้งแรก") : k === "info" ? B("goNext", "วิเคราะห์ความต้องการ") : k === "analyzed" ? B("goNext", "กรอกข้อมูลความต้องการ") : B("goNext", "นัดพบ"); }
     }
+    return btn;
+  }
+  function listCard(p, inf) {
+    const [bc, bt] = cardBadge(p), so = statusOf(p);
+    const icons = (p.cSaved ? '<span class="lc-ic" title="บันทึกเบอร์แล้ว" aria-label="บันทึกเบอร์แล้ว">' + ico("phone") + "</span>" : "") + (p.cLine ? '<span class="lc-ic lc-ln" title="เพิ่มเพื่อน LINE แล้ว" aria-label="เพิ่มเพื่อน LINE แล้ว">' + ico("script") + "</span>" : "");
+    const btn = cardBtn(p, inf, so);
     // V325 · a declined name is view only: its card does not open anything
     return '<article class="lcard' + (so === "no" ? " is-no" : "") + '"' + (so === "no" ? "" : ' data-open="' + p.id + '"') + '><div class="lc-top">' + (so === "no" ? '<b class="lc-name lc-name-ro">' + esc(pName(p)) + "</b>" : '<button type="button" class="linkbtn lc-name" data-act="detail" data-id="' + p.id + '">' + esc(pName(p)) + "</button>") + icons + '<span class="chip ' + bc + '">' + bt + "</span></div>" + srcRows(p) +
       '<div class="lc-info ' + inf.tone + '">' + (inf.icon ? ico(inf.icon) : "") + "<span>" + esc(inf.text) + "</span></div>" + (multi() ? '<div class="lc-who">ดูแลโดย ' + esc(agentName(p.agentId)) + "</div>" : "") + btn + "</article>";

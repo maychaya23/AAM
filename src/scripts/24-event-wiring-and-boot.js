@@ -141,6 +141,11 @@
       case "openPlan": { gStep = null; gDraft = null; gView = null; return go("planner"); }
       case "psort": pSort = t.dataset.v; $("#plist").innerHTML = prospectCards(); return;
       case "moreP": pLimit += 24; $("#plist").innerHTML = prospectCards(); return;
+      // V356 · ตัวกรอง (full page) · การ์ด / ตาราง (remembered) · table sort
+      case "pfOpen": pfOpen = true; pfDraft = null; render(); window.scrollTo(0, 0); return;
+      case "pfClear": pF = PF0(); pLimit = 24; render(); return;
+      case "pView": pView = t.dataset.v === "table" ? "table" : "card"; try { localStorage.setItem("aam-pview", pView); } catch (er) { /* private mode */ } render(); return;
+      case "pTSort": pTSort = pTSort.k === t.dataset.v ? { k: t.dataset.v, dir: -pTSort.dir } : { k: t.dataset.v, dir: 1 }; $("#plist").innerHTML = prospectCards(); return;
       case "addEvent": return dlgEvent();
       case "bdayPage": return dlgBday(); // V297 · อวยพรวันเกิดวันนี้
       case "doTask": {
@@ -172,7 +177,7 @@
       }
     }
   });
-  main.addEventListener("keydown", (e) => { const row = e.target.closest("tr[data-node]"); if (row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); row.click(); } });
+  main.addEventListener("keydown", (e) => { const row = e.target.closest("tr[data-node], tr[data-open]"); if (row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); row.click(); } });
   main.addEventListener("input", (e) => {
     if (e.target.id === "pSearch") { pq = e.target.value; pLimit = 24; $("#plist").innerHTML = prospectCards(); }
     if (e.target.id === "gTarget") {

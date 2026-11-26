@@ -13,7 +13,7 @@ async def main(b):
     ctx, pg = await open_app(b, size=PHONE, touch=True)
     # ---- the link page
     await pg.goto(pg.url.split("#")[0] + "#lw-a1"); await pg.wait_for_timeout(500)
-    C.ok(await pg.locator('.lws button.lws-acc[data-lws="acc"]').count() == 4 and await text_of(pg, '.lws [data-lws="start"]') == "เริ่มทำแบบสำรวจทั้งหมด" and await pg.locator('.lws [data-lws="share"]').count() == 1, "link page: 4 cards to tap · เริ่มทำแบบสำรวจทั้งหมด · ส่งลิงก์ให้เพื่อน")
+    C.ok(await pg.locator('.lws button.lws-acc[data-lws="acc"]').count() == 4 and await text_of(pg, '.lws [data-lws="start"]') == "เริ่มทำแบบสำรวจ" and await pg.locator('.lws [data-lws="share"]').count() == 1, "link page: 4 cards to tap · เริ่มทำแบบสำรวจทั้งหมด · ส่งลิงก์ให้เพื่อน")
     await pg.click('.lws [data-lws="acc"][data-k="body"]'); await pg.wait_for_timeout(100)
     C.ok(await text_of(pg, ".lws-hd b") == "กายฟิต : บัญชีสุขภาพกาย" and "ด้านนี้ ข้อ 1 จาก 16" in await text_of(pg, ".lws-cnt"), "a card starts that account only (16 items)")
     await yes_n(pg, 16)
@@ -47,7 +47,7 @@ async def main(b):
     await pg.goto(pg.url.split("#")[0]); await pg.wait_for_timeout(500)
     await pg.evaluate("document.querySelectorAll('.celebrate').forEach(e=>e.remove())")
     await nav(pg, "script"); await pg.wait_for_timeout(200)
-    C.ok(await pg.locator('.lw-card button.lws-acc[data-lwsact="acc"]').count() == 4 and await text_of(pg, '.lw-card [data-lwsact="all"]') == "เริ่มทำแบบสำรวจทั้งหมด" and await pg.locator('.lw-card [data-lwsact="share"]').count() == 1, "agent card: 4 cards to tap · ทั้งหมด · ส่งลิงก์ให้เพื่อน")
+    C.ok(await pg.locator('.lw-card button.lws-acc[data-lwsact="acc"]').count() == 4 and await text_of(pg, '.lw-card [data-lwsact="all"]') == "เริ่มทำแบบสำรวจ" and await pg.locator('.lw-card [data-lwsact="share"]').count() == 1, "agent card: 4 cards to tap · ทั้งหมด · ส่งลิงก์ให้เพื่อน")
     await pg.click('.lw-card [data-lwsact="acc"][data-k="mind"]'); await pg.wait_for_timeout(150)
     C.ok(await text_of(pg, ".lws-hd b") == "ใจสมดุล : บัญชีสุขภาพใจ", "agent card: a card opens the same question page")
     await yes_n(pg, 16)

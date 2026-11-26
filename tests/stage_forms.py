@@ -51,7 +51,8 @@ async def flow(b, size, label):
     await pg.select_option("#kn_prov", "เชียงใหม่"); await pg.wait_for_timeout(200)
     C.ok((await raw(pg, NAME)).get("know", {}).get("prov") == "เชียงใหม่", "%s: จังหวัด is saved" % label)
     xs = await pg.evaluate("()=>[...document.querySelectorAll('#sfKnSec .kn-f')].slice(0,4).map(q=>Math.round(q.getBoundingClientRect().left))")
-    C.ok(len(set(xs)) == 1, "%s: data form is one column (name, age, occupation group, occupation stacked)" % label, xs)
+    wide = await pg.evaluate("innerWidth") >= 720  # V356 · fields by device: phone one column · tablet/computer two columns
+    C.ok(len(set(xs)) == (2 if wide else 1), "%s: data form columns fit the device (%s)" % (label, "2 columns" if wide else "1 column"), xs)
     await pg.click('[data-sf="next"]'); await pg.wait_for_timeout(300)
     C.ok("ส่วนที่ 1" in (await text_of(pg, "#sfKnSec h2") or "") and await pg.locator("#kn_page_err").count() == 1, "%s: no age → ถัดไป stays on part 1 and says why" % label, await text_of(pg, "#kn_page_err"))
     await pg.click('[data-sf="tab"][data-v="2"]'); await pg.wait_for_timeout(200)

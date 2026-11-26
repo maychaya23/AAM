@@ -206,8 +206,8 @@
     // V343 · same intro text and the same two buttons as the page the prospect sees: start together now / share the link
     return '<section class="panel lw-card"><div><h2>สำรวจ 4 บัญชีชีวิต</h2><p class="muted">ชีวิตคุณสมดุลแค่ไหน? สำรวจ 4 บัญชีชีวิต เพื่อค้นหาจุดแข็งและด้านที่ควรใส่ใจเพิ่มเติม</p></div>' +
       lwsTiles((lwsMem[me().id] || {}).ans, true) + // V345 · same survey pages as the link: a card = 16 items of that account, the button = all 64
-      '<div class="lws-btns lw-card-btns"><button class="btn lws-go" type="button" data-lwsact="all">เริ่มทำแบบสำรวจทั้งหมด</button>' +
-      '<button class="btn lws-share" type="button" data-lwsact="share">' + lcSvg(LWS_SH, 22) + "ส่งลิงก์ให้เพื่อน</button></div>" +
+      '<div class="lws-btns lw-card-btns"><button class="btn lws-share" type="button" data-lwsact="share">' + lcSvg(LWS_SH, 22) + "ส่งลิงก์ให้เพื่อน</button>" +
+      '<button class="btn lws-go" type="button" data-lwsact="all">เริ่มทำแบบสำรวจ</button></div>' +
       "</section>";
   }
   /* ---------- V351 · one look everywhere: the agent's card, the link and the saved picture use the same pages, names and chart ----------
@@ -367,8 +367,8 @@
       h = lwsHead("สำรวจ 4 บัญชีชีวิต") + '<div class="lws-b"><div class="lws-hero"><h1>ชีวิตคุณสมดุลแค่ไหน?</h1><p>สำรวจ 4 บัญชีชีวิต เพื่อค้นหาจุดแข็งและด้านที่ควรใส่ใจเพิ่มเติม</p></div>' +
         lwsTiles(lw.ans) + // V345 · each card starts its own 16 items
         '<p class="lws-note">แบบทดสอบ 64 ข้อ แบ่งเป็น 4 ด้าน ด้านละ 16 ข้อ ตอบเพียง “ใช่” หรือ “ไม่ใช่” ใช้เวลาประมาณ 8–10 นาที</p>' +
-        '<div class="lws-btns"><button class="btn lws-go" type="button" data-lws="start">เริ่มทำแบบสำรวจทั้งหมด</button>' +
-        '<button class="btn lws-share" type="button" data-lws="share">' + lcSvg(LWS_SH, 22) + "ส่งลิงก์ให้เพื่อน</button></div>" +
+        '<div class="lws-btns"><button class="btn lws-share" type="button" data-lws="share">' + lcSvg(LWS_SH, 22) + "ส่งลิงก์ให้เพื่อน</button>" +
+        '<button class="btn lws-go" type="button" data-lws="start">เริ่มทำแบบสำรวจ</button></div>' +
         "</div>";
     } else if (lw.step === "q") {
       const a = LC_ACC[lw.k], q = lwItems(a)[lw.i], cur = lw.ans[a.k][lw.i], tot = lw.only ? 16 : 64, n = lw.only ? lw.i : lw.k * 16 + lw.i;

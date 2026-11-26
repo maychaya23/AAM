@@ -2,7 +2,7 @@
 @media (max-width: 599px) {
   .top { flex-wrap: nowrap; gap: 12px; padding-block: 8px; min-height: 60px; }
   .brand { flex: none; margin-right: auto; gap: 0; }
-  .brand > div:last-child { display: none; }
+  .brand > .brand-t { display: none !important; }
   .mark { width: 40px; height: 40px; font-size: 14.5px; }
   .user { flex: 0 1 auto; min-width: 0; gap: 8px; }
   .user .av { width: 34px; height: 34px; flex: none; }

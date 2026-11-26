@@ -1,17 +1,28 @@
   /* ---------- "รู้จักผู้มุ่งหวังมากขึ้น": learned bit by bit, every field optional, never a condition for the sales path ---------- */
   const KNOW_OPT = {
     age: ["ต่ำกว่า 20 ปี", "20–40 ปี", "41–59 ปี", "60 ปีขึ้นไป"],
-    marital: ["โสด", "สมรส", "อื่น ๆ"],
+    marital: ["โสด", "สมรส", "หย่าร้าง", "หม้าย", "อื่น ๆ"], // V356 · + หย่าร้าง · หม้าย
     kids: ["ไม่มี", "1 คน", "2 คน", "มากกว่า 2 คน"],
     edu: ["ต่ำกว่าปริญญาตรี", "ปริญญาตรี", "สูงกว่าปริญญาตรี"],
-    income: ["ต่ำกว่า 100,000", "100,000–300,000", "300,001–600,000", "มากกว่า 600,000"],
+    income: ["ไม่เกิน 300,000", "300,001–500,000", "500,001–1,000,000", "1,000,001–3,000,000", "3,000,001–5,000,000", "มากกว่า 5,000,000"], // V356 · the company's ranges
     hasLife: ["มี", "ไม่มี"],
-    have: ["คุ้มครองชีวิตแบบตลอดชีพ", "สะสมทรัพย์", "คุ้มครองสุขภาพ", "คุ้มครองอุบัติเหตุ (PA)", "เพื่อการเกษียณ", "อื่น ๆ"],
+    have: ["คุ้มครองชีวิต", "สะสมทรัพย์", "เพื่อการศึกษา", "เตรียมเกษียณ (บำนาญ)", "คุ้มครองอุบัติเหตุ", "คุ้มครองทุพพลภาพ", "คุ้มครองสุขภาพ", "คุ้มครองโรคร้าย"], // V356 · the company's 8 product groups (same as the offer form)
     title: ["นาย", "นาง", "นางสาว", "อื่น ๆ"],
     sex: ["ชาย", "หญิง"],
     moto: ["ใช้", "ไม่ใช้"]
   };
   KNOW_OPT.want = KNOW_OPT.have;
+  // V356 · words saved before V356 are read as today's (nothing stored is rewritten until the agent changes it)
+  const CAT_OLD = { "คุ้มครองชีวิตแบบตลอดชีพ": "คุ้มครองชีวิต", "คุ้มครองอุบัติเหตุ (PA)": "คุ้มครองอุบัติเหตุ", "เพื่อการเกษียณ": "เตรียมเกษียณ (บำนาญ)" };
+  const catNow = (a) => Array.from(new Set((a || []).map((x) => CAT_OLD[x] || x)));
+  const INC_OLD = { "ต่ำกว่า 100,000": "ไม่เกิน 300,000", "100,000–300,000": "ไม่เกิน 300,000" }; // "300,001–600,000" · "มากกว่า 600,000" cross the new ranges: kept as they were, the agent picks again
+  const FAM_REL = ["คู่สมรส", "บุตร", "บิดา", "มารดา", "พี่น้อง", "อื่น ๆ"];
+  const famOf = (p) => (p.know && p.know.fam) || [];
+  const memAge = (m) => m.dob ? ageFromDob(m.dob) : m.age === "" || m.age == null ? null : +m.age;
+  // the prospect's age: from the birthday when there is one, otherwise the age typed in
+  const ageOf = (p) => { const d = p.know && p.know.dob; const a = d ? ageFromDob(d) : null; return a != null ? a : p.age === "" || p.age == null ? null : +p.age; };
+  // children: the family members marked บุตร; names saved before V356 have only "จำนวนบุตร"
+  const kidsOf = (p) => { const n = famOf(p).filter((m) => m.rel === "บุตร").length; if (n) return n; const k = (p.know || {}).kids; return k === "ไม่มี" ? 0 : k === "1 คน" ? 1 : k === "2 คน" ? 2 : k === "มากกว่า 2 คน" ? 3 : null; };
   const OCC = {
     "พนักงานบริษัท / สำนักงาน": ["พนักงานออฟฟิศ", "ผู้จัดการ / หัวหน้างาน", "พนักงานขาย", "พนักงานธนาคาร / การเงิน", "อื่น ๆ"],
     "ข้าราชการ / รัฐวิสาหกิจ": ["ครู / อาจารย์", "ข้าราชการพลเรือน", "ทหาร / ตำรวจ", "พนักงานรัฐวิสาหกิจ", "อื่น ๆ"],
@@ -24,11 +35,11 @@
     "แม่บ้าน / พ่อบ้าน / เกษียณ": ["แม่บ้าน / พ่อบ้าน", "เกษียณอายุ"]
   };
   const KNOW_LBL = { age: "ช่วงอายุ", marital: "สถานภาพ", kids: "จำนวนบุตร", edu: "การศึกษา", income: "รายได้ต่อปี (บาท)", hasLife: "มีกรมธรรม์ประกันชีวิตแล้วหรือยัง", have: "ความคุ้มครองที่มีอยู่", want: "สิ่งที่สนใจ", special: "เรื่องที่สนใจเป็นพิเศษ",
-    title: "คำนำหน้าชื่อ", first: "ชื่อจริง", last: "นามสกุล", sex: "เพศ", dob: "วันเดือนปีเกิด", occGroup: "กลุ่มอาชีพ", occ: "อาชีพ", moto: "ขับขี่รถจักรยานยนต์", phone: "เบอร์โทรศัพท์", email: "อีเมล", prov: "จังหวัด" };
+    title: "คำนำหน้าชื่อ", first: "ชื่อจริง", last: "นามสกุล", sex: "เพศ", dob: "วันเกิด", fam: "ครอบครัว", occGroup: "กลุ่มอาชีพ", occ: "อาชีพ", moto: "ขับขี่รถจักรยานยนต์", phone: "เบอร์โทรศัพท์", email: "อีเมล", prov: "จังหวัด" };
   const PROVINCES = "กรุงเทพมหานคร กระบี่ กาญจนบุรี กาฬสินธุ์ กำแพงเพชร ขอนแก่น จันทบุรี ฉะเชิงเทรา ชลบุรี ชัยนาท ชัยภูมิ ชุมพร เชียงราย เชียงใหม่ ตรัง ตราด ตาก นครนายก นครปฐม นครพนม นครราชสีมา นครศรีธรรมราช นครสวรรค์ นนทบุรี นราธิวาส น่าน บึงกาฬ บุรีรัมย์ ปทุมธานี ประจวบคีรีขันธ์ ปราจีนบุรี ปัตตานี พระนครศรีอยุธยา พะเยา พังงา พัทลุง พิจิตร พิษณุโลก เพชรบุรี เพชรบูรณ์ แพร่ ภูเก็ต มหาสารคาม มุกดาหาร แม่ฮ่องสอน ยโสธร ยะลา ร้อยเอ็ด ระนอง ระยอง ราชบุรี ลพบุรี ลำปาง ลำพูน เลย ศรีสะเกษ สกลนคร สงขลา สตูล สมุทรปราการ สมุทรสงคราม สมุทรสาคร สระแก้ว สระบุรี สิงห์บุรี สุโขทัย สุพรรณบุรี สุราษฎร์ธานี สุรินทร์ หนองคาย หนองบัวลำภู อ่างทอง อำนาจเจริญ อุดรธานี อุตรดิตถ์ อุทัยธานี อุบลราชธานี".split(" "); // V342 · 77 จังหวัด
   const KNOW_GROUPS = [
     // V202 · 1 ข้อมูลทั่วไป (the basics typed when the name was added live here) · 2 ความต้องการ · 3 ข้อมูลประกอบการวางแผน
-    ["g1", "ข้อมูลทั่วไป", ["pname", "page", "phone", "email", "prov", "occGroup", "occ", "sex", "ptemp", "marital", "kids", "edu", "income"]],
+    ["g1", "ข้อมูลทั่วไป", ["pname", "dob", "page", "phone", "email", "prov", "occGroup", "occ", "sex", "ptemp", "edu", "income", "fam"]], // V356 · วันเกิด · ครอบครัว (สถานภาพ + สมาชิก) in place of สถานภาพ / จำนวนบุตร
     ["g2", "เข้าใจความต้องการ", ["hasLife", "have", "want", "deps", "head", "famInc", "special"]],
     ["g3", "ข้อมูลประกอบการวางแผน", ["pols", "finInc", "finExp", "saving", "welfare"]]
     // V201 · "ข้อมูลเตรียมเสนอขาย" removed from the page (data already saved stays in the record)
@@ -51,20 +62,24 @@
   Object.assign(KNOW_LBL, { pname: "ชื่อ / ชื่อเล่น", page: "อายุ (ปี)", pmet: "แหล่งที่มา", ptemp: "ระดับความสนใจ", deps: "ผู้อยู่ในอุปการะ", head: "เป็นหัวหน้าครอบครัว / รายได้หลัก", famInc: "รายได้ครอบครัวต่อเดือน (บาท)",
     pols: "กรมธรรม์ที่มีอยู่", finInc: "รายได้ / หลักทรัพย์ต่อเดือน (บาท)", finExp: "รายจ่ายต่อเดือน (บาท)", saving: "แหล่งการออม", welfare: "สวัสดิการที่มีอยู่เดิม" });
   // V209 · "ความคุ้มครองที่มีอยู่" follows the answer to "มีประกันชีวิตไหม": no life policy → only other kinds, plus "ไม่มีเลย"
-  const HAVE_LIFE = ["คุ้มครองชีวิตแบบตลอดชีพ", "สะสมทรัพย์", "เพื่อการเกษียณ"], HAVE_OTHER = ["คุ้มครองสุขภาพ", "คุ้มครองอุบัติเหตุ (PA)", "อื่น ๆ", "ไม่มีเลย"];
+  const HAVE_LIFE = ["คุ้มครองชีวิต", "สะสมทรัพย์", "เพื่อการศึกษา", "เตรียมเกษียณ (บำนาญ)"], HAVE_OTHER = ["คุ้มครองอุบัติเหตุ", "คุ้มครองทุพพลภาพ", "คุ้มครองสุขภาพ", "คุ้มครองโรคร้าย", "ไม่มีเลย"];
   // V326 · "กรมธรรม์ที่มีอยู่": company · plan name · kind (6 kinds) · sum insured · premium per year, every box optional. Kinds saved before V326 are read as the new ones.
   const POL_OLD = { "ประกันชีวิต": "ชีวิต", "ประกันสุขภาพ": "สุขภาพ", "ประกันอุบัติเหตุ": "อุบัติเหตุ", "ประกันโรคร้ายแรง": "โรคร้ายแรง" };
   const polT = (x) => POL_OLD[x.type] || x.type || "";
-  const POL_HAVE = { "ชีวิต": "คุ้มครองชีวิตแบบตลอดชีพ", "สุขภาพ": "คุ้มครองสุขภาพ", "อุบัติเหตุ": "คุ้มครองอุบัติเหตุ (PA)", "โรคร้ายแรง": "คุ้มครองสุขภาพ", "สะสมทรัพย์": "สะสมทรัพย์", "บำนาญ": "เพื่อการเกษียณ" };
+  const POL_HAVE = { "ชีวิต": "คุ้มครองชีวิต", "สุขภาพ": "คุ้มครองสุขภาพ", "อุบัติเหตุ": "คุ้มครองอุบัติเหตุ", "โรคร้ายแรง": "คุ้มครองโรคร้าย", "สะสมทรัพย์": "สะสมทรัพย์", "บำนาญ": "เตรียมเกษียณ (บำนาญ)", "Unit Linked": "คุ้มครองชีวิต" };
   const TEMP_BY_LBL = { "สนใจมาก": "hot", "สนใจ": "warm", "ยังไม่สนใจ": "cold" };
   const knowOf = (p) => p.know || (p.know = {});
   const ageFromDob = (dob) => { if (!dob) return null; const b = parse(dob); let a = TODAY.getFullYear() - b.getFullYear(); if (TODAY.getMonth() < b.getMonth() || (TODAY.getMonth() === b.getMonth() && TODAY.getDate() < b.getDate())) a--; return a >= 0 && a < 120 ? a : null; };
   const ageRange = (a) => a == null || a === "" ? "" : a < 20 ? KNOW_OPT.age[0] : a <= 40 ? KNOW_OPT.age[1] : a < 60 ? KNOW_OPT.age[2] : KNOW_OPT.age[3];
-  const INT_MAP = { "ค่ารักษาพยาบาล": "คุ้มครองสุขภาพ", "คุ้มครองครอบครัว": "คุ้มครองชีวิตแบบตลอดชีพ", "ออมเงิน": "สะสมทรัพย์", "เกษียณ": "เพื่อการเกษียณ", "อุบัติเหตุ": "คุ้มครองอุบัติเหตุ (PA)" };
+  const INT_MAP = { "ค่ารักษาพยาบาล": "คุ้มครองสุขภาพ", "คุ้มครองครอบครัว": "คุ้มครองชีวิต", "ออมเงิน": "สะสมทรัพย์", "เกษียณ": "เตรียมเกษียณ (บำนาญ)", "อุบัติเหตุ": "คุ้มครองอุบัติเหตุ", "การศึกษาบุตร": "เพื่อการศึกษา" };
   // what is already known elsewhere in AAM is shown here too, so nothing is typed twice
   function knowVal(p, k) {
+    if (k === "page") { const a = ageOf(p); return a == null ? "" : String(a); } // V356 · from the birthday when there is one
     if (P_KEYS[k]) { const v = p[P_KEYS[k]]; return k === "ptemp" ? TEMPS[v] || "" : v == null ? "" : String(v); }
     const kn = knowOf(p);
+    if (k === "fam") return kn.marital || famOf(p).length ? "1" : "";
+    if (k === "income" && kn.income) return INC_OLD[kn.income] || kn.income;
+    if ((k === "have" || k === "want") && Array.isArray(kn[k]) && kn[k].length) return catNow(kn[k]);
     if (k === "pols") return kn.pols || [];
     if (k === "occ" && !kn.occ && p.job) { const g = Object.keys(OCC).find((x) => OCC[x].includes(p.job)); if (g) return p.job; }
     if (k === "occGroup" && !kn.occGroup && p.job) { const g = Object.keys(OCC).find((x) => OCC[x].includes(p.job)); if (g) return g; }
@@ -88,27 +103,110 @@
     const el = document.querySelector('[data-kgc="' + gr[0] + '"]'); if (el) { el.className = "kn-saved"; el.textContent = "บันทึกแล้ว"; }
     clearTimeout(knowFlash.t); knowFlash.t = setTimeout(() => { knowSaved = { g: "", at: 0 }; const p = findP(personId); if (p) knowRefresh(p); }, 2500);
   }
+  /* V356 · วันเกิด: วัน · เดือน · ปี พ.ศ. (three boxes, easy on a phone; the browser's own date box shows ค.ศ. on many phones) */
+  const MON_TH = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+  let dobDraft = { id: null, d: "", m: "", y: "" }; // a birthday half chosen (not saved until day, month and year are all there)
+  function dobSel(pre, iso, draft) {
+    const [y, m, d] = iso ? iso.split("-") : [draft ? draft.y : "", draft ? draft.m : "", draft ? draft.d : ""], yNow = TODAY.getFullYear();
+    const sel = (part, lbl, opts) => '<select class="dob-' + part + '" ' + (pre === "kdob" ? 'data-kdob="' + part + '"' : 'name="f' + part + '"') + ' aria-label="' + lbl + '"><option value="">' + lbl + "</option>" + opts + "</select>";
+    return '<div class="dob-row" role="group" aria-labelledby="kn_dob_l">' +
+      sel("d", "วัน", Array.from({ length: 31 }, (_, i) => '<option value="' + pad(i + 1) + '"' + (+d === i + 1 ? " selected" : "") + ">" + (i + 1) + "</option>").join("")) +
+      sel("m", "เดือน", MON_TH.map((t, i) => '<option value="' + pad(i + 1) + '"' + (+m === i + 1 ? " selected" : "") + ">" + t + "</option>").join("")) +
+      sel("y", "ปี พ.ศ.", Array.from({ length: 101 }, (_, i) => yNow - i).map((v) => '<option value="' + v + '"' + (+y === v ? " selected" : "") + ">" + (v + 543) + "</option>").join("")) + "</div>";
+  }
+  // a real date (31 ก.พ. is not), not in the future
+  const dobIso = (d, m, y) => { if (!d || !m || !y) return ""; const dt = new Date(+y, +m - 1, +d); return dt.getMonth() === +m - 1 && dt <= TODAY ? y + "-" + m + "-" + d : null; };
+  // V356 · ครอบครัว: สถานภาพ + สมาชิกครอบครัว (ชื่อ · ความสัมพันธ์ · เพศ · วันเกิด / อายุ) — nothing else is kept about them
+  function famField(p) {
+    const kn = knowOf(p), ms = famOf(p), v = knowVal(p, "marital"), lock = masked(p);
+    const chip = (x) => '<button type="button" class="pf-chip" data-kn="marital" data-v="' + esc(x) + '" aria-pressed="' + (v === x) + '">' + x + "</button>";
+    const kids = kidsOf(p), old60 = ms.filter((m) => (m.rel === "บิดา" || m.rel === "มารดา") && memAge(m) >= 60).length;
+    return '<div class="kn-f kn-fam"><span class="lbl kn-famh">' + famIco + "ครอบครัว</span>" +
+      '<span class="lbl">สถานภาพ</span><div class="pf-chips">' + KNOW_OPT.marital.map(chip).join("") + "</div>" +
+      '<span class="lbl">สมาชิกครอบครัว <small class="muted">(ไม่บังคับ)</small></span>' +
+      (ms.length ? '<div class="fam-list">' + ms.map((m) => { const a = memAge(m);
+        return '<div class="fam-m"><span class="fam-av" aria-hidden="true">' + esc((m.rel || "?").slice(0, 1)) + '</span><div class="fam-t"><b>' + esc(m.name || "ไม่ระบุชื่อ") + " · " + esc(m.rel) + "</b><span>" + [m.sex, a != null ? a + " ปี" : ""].filter(Boolean).join(" · ") + "</span></div>" +
+          (lock ? "" : '<button type="button" class="btn sm ghost fam-ed" data-kfam="' + m.id + '" aria-label="แก้ไข ' + esc(m.name || m.rel) + '">' + ico("edit") + "</button>") + "</div>"; }).join("") + "</div>" : "") +
+      (lock ? "" : '<button type="button" class="fam-add" data-kfam="new">' + ico("plus") + "เพิ่มสมาชิก</button>") +
+      (kids != null || old60 ? '<div class="fam-sum">' + (kids != null ? '<span class="chip info">' + (kids ? "มีบุตร " + kids + " คน" : "ไม่มีบุตร") + "</span>" : "") + (old60 ? '<span class="chip info">ผู้สูงอายุในครอบครัว ' + old60 + "</span>" : "") + "</div>" : "") +
+      (!famOf(p).length && kn.kids ? '<small class="muted">บันทึกไว้ก่อนหน้า: จำนวนบุตร ' + esc(kn.kids) + "</small>" : "") + "</div>";
+  }
+  const famIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-3.5 2.6-5.5 5-5.5s4.5 2 5 5.5M13.5 20c.4-2.6 1.8-4 3.5-4s3.1 1.4 3.5 4"/></svg>';
+  function dlgFam(p, id) {
+    const ms = knowOf(p).fam || (knowOf(p).fam = []), m = ms.find((x) => x.id === id) || { rel: "", name: "", sex: "", dob: "", age: "" };
+    const rad = (name, list, cur) => '<div class="mc-row">' + list.map((t) => '<label class="mchip"><input type="radio" name="' + name + '" value="' + esc(t) + '"' + (t === cur ? " checked" : "") + "><span>" + esc(t) + "</span></label>").join("") + "</div>";
+    const a = memAge(m);
+    openDialog(id ? "แก้ไขสมาชิกครอบครัว" : "เพิ่มสมาชิกครอบครัว", '<p class="dlg-sub">ของ ' + esc(pName(p)) + '</p><div class="form-grid fam-grid">' +
+      '<fieldset class="full met-chips"><legend>ความสัมพันธ์</legend>' + rad("rel", FAM_REL, m.rel) + "</fieldset>" +
+      fld("ชื่อ", "name", '<input value="' + esc(m.name) + '" maxlength="40" autocomplete="off" placeholder="ชื่อเล่นหรือชื่อจริง ไม่ต้องใส่นามสกุล">') +
+      '<fieldset class="met-chips"><legend>เพศ</legend>' + rad("sex", ["ชาย", "หญิง"], m.sex) + "</fieldset>" +
+      '<div class="field full"><span class="lbl" id="kn_dob_l">วันเกิด <small class="muted">(ไม่บังคับ)</small></span>' + dobSel("fam", m.dob) + "</div>" +
+      '<div class="field"><label for="famAge">อายุ (ปี)</label><input id="famAge" name="age" type="number" inputmode="numeric" min="0" max="120" value="' + (a != null ? a : "") + '"' + (m.dob ? " readonly" : "") + '><small class="muted" id="famAgeHint">' + (m.dob ? "คำนวณจากวันเกิด" : "ไม่ทราบวันเกิด ใส่อายุเองได้") + "</small></div></div>",
+      (d) => {
+        const rel = d.rel || "", name = String(d.name || "").trim(), dob = dobIso(d.fd, d.fm, d.fy);
+        if (!rel) { toast("เลือกความสัมพันธ์"); return false; }
+        if (!name) { toast("ใส่ชื่อ"); const n = dlgForm.querySelector('[name="name"]'); if (n) n.focus(); return false; }
+        if (dob === null) { toast("วันเกิดไม่ถูกต้อง"); return false; }
+        if ((d.fd || d.fm || d.fy) && !dob) { toast("เลือก วัน เดือน และปีเกิด ให้ครบ หรือเว้นว่างทั้งหมด"); return false; }
+        const age = dob ? ageFromDob(dob) : d.age === "" ? "" : Math.max(0, Math.min(120, +d.age));
+        const rec = { id: m.id || "fm" + Date.now().toString(36), rel, name: name.slice(0, 40), sex: d.sex || "", dob: dob || "", age };
+        const i = ms.findIndex((x) => x.id === rec.id); if (i >= 0) ms[i] = rec; else ms.push(rec);
+        knowOf(p).updated = todayISO; save(); setTimeout(() => { knowRedraw(p); knowFlash("fam"); }, 0); toast(i >= 0 ? "บันทึกการแก้ไขแล้ว" : "เพิ่ม " + name + " แล้ว"); },
+      "บันทึก", id ? '<button class="btn danger-ghost" type="button" data-kfamdel="' + id + '">ลบสมาชิกคนนี้</button>' : "");
+    dlgForm.classList.add("pol-dlg");
+  }
+  // the age follows the birthday while it is being chosen in the member form
+  document.addEventListener("change", (e) => {
+    if (!e.target.closest || !e.target.closest(".fam-grid") || !/^f[dmy]$/.test(e.target.name || "")) return;
+    const f = dlgForm, g = (n) => (f.querySelector('[name="' + n + '"]') || {}).value || "", iso = dobIso(g("fd"), g("fm"), g("fy")), a = $("#famAge"), h = $("#famAgeHint");
+    if (!a) return; if (iso) { a.value = ageFromDob(iso); a.readOnly = true; if (h) h.textContent = "คำนวณจากวันเกิด"; } else { a.readOnly = false; if (h) h.textContent = "ไม่ทราบวันเกิด ใส่อายุเองได้"; }
+  });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-kfam]"), dl = e.target.closest("[data-kfamdel]"), clr = e.target.closest("[data-kdobclr]"); if (!a && !dl && !clr) return;
+    const p = findP(personId); if (!p || masked(p)) return;
+    if (clr) { delete knowOf(p).dob; dobDraft = { id: null, d: "", m: "", y: "" }; save(); knowRedraw(p); knowFlash("dob"); return; }
+    if (a) return dlgFam(p, a.dataset.kfam === "new" ? null : a.dataset.kfam);
+    // remove asks once more on the same page (no confirm box)
+    if (dl.dataset.sure !== "1") { dl.dataset.sure = "1"; dl.textContent = "แตะอีกครั้งเพื่อยืนยันลบ"; return; }
+    knowOf(p).fam = famOf(p).filter((x) => x.id !== dl.dataset.kfamdel); save(); dlg.close(); knowRedraw(p); toast("ลบสมาชิกแล้ว");
+  });
+  document.addEventListener("change", (e) => {
+    const part = e.target.dataset && e.target.dataset.kdob; if (!part) return;
+    const p = findP(personId); if (!p || masked(p)) return;
+    const kn = knowOf(p), cur = kn.dob ? kn.dob.split("-") : null;
+    if (dobDraft.id !== p.id) dobDraft = { id: p.id, y: cur ? cur[0] : "", m: cur ? cur[1] : "", d: cur ? cur[2] : "" };
+    dobDraft[part] = e.target.value;
+    const iso = dobIso(dobDraft.d, dobDraft.m, dobDraft.y);
+    if (iso === null) { toast("วันเกิดไม่ถูกต้อง"); return; }
+    if (iso) { kn.dob = iso; p.age = ageFromDob(iso); kn.updated = todayISO; save(); knowRedraw(p); knowFlash("dob"); }
+    else if (kn.dob) { delete kn.dob; save(); knowRedraw(p); }
+  });
   function knowField(p, k) {
     if (k === "pname") return '<div class="kn-f field"><label for="kn_pname">' + KNOW_LBL[k] + '</label><input id="kn_pname" data-knt="pname" maxlength="40" autocomplete="off" value="' + esc(p.name) + '"></div>';
     if (k === "page") { const err = typeof sfKn !== "undefined" && sfKn && sfKn.ageErr && !(+p.age >= 1 && +p.age <= 99); // V330 · อายุ is required on the prospect data form
-      return '<div class="kn-f field"><label for="kn_page">' + KNOW_LBL[k] + '</label><input id="kn_page" data-knt="page" type="number" inputmode="numeric" min="1" max="99" autocomplete="off" required aria-required="true"' + (err ? ' aria-invalid="true" aria-describedby="kn_page_err"' : "") + ' value="' + esc(p.age) + '">' + (err ? '<small class="sf-err" id="kn_page_err">กรอกอายุ (1–99 ปี) ก่อน จึงไปต่อได้</small>' : "") + "</div>"; }
+      const fromDob = knowOf(p).dob && ageFromDob(knowOf(p).dob) != null;
+      if (fromDob) return '<div class="kn-f field"><label for="kn_page">' + KNOW_LBL[k] + '</label><div class="kn-agecalc" id="kn_page"><b>' + ageFromDob(knowOf(p).dob) + '</b><span>คำนวณจากวันเกิด</span></div></div>'; // V356
+      return '<div class="kn-f field"><label for="kn_page">' + KNOW_LBL[k] + '</label><input id="kn_page" data-knt="page" type="number" inputmode="numeric" min="1" max="99" autocomplete="off" required aria-required="true"' + (err ? ' aria-invalid="true" aria-describedby="kn_page_err"' : "") + ' value="' + esc(p.age) + '">' + (err ? '<small class="sf-err" id="kn_page_err">กรอกอายุ (1–99 ปี) ก่อน จึงไปต่อได้</small>' : '<small class="muted">ไม่ทราบวันเกิด ใส่อายุเองได้</small>') + "</div>"; }
     if (k === "pmet") return '<div class="kn-f field"><label for="kn_pmet">' + KNOW_LBL[k] + '</label><select id="kn_pmet" data-kns="pmet"><option value="">ไม่ระบุ</option>' + MET.map((m) => "<option" + (m === p.met ? " selected" : "") + ">" + m + "</option>").join("") + "</select></div>";
     if (k === "pols") return polsField(p);
     if (k === "have") {
       const hl = knowVal(p, "hasLife"); if (!hl) return "";
-      const v = knowVal(p, "have"), opts = hl === "ไม่มี" ? HAVE_OTHER : KNOW_OPT.have;
+      const v = knowVal(p, "have"), base = hl === "ไม่มี" ? HAVE_OTHER : KNOW_OPT.have, opts = base.concat(v.filter((x) => !base.includes(x)));
       return '<div class="kn-f"><span class="lbl">' + (hl === "ไม่มี" ? "มีประกันประเภทอื่นไหม" : KNOW_LBL.have) + '</span> <small class="muted">เลือกได้หลายข้อ</small><div class="pf-chips">' + opts.map((x) => '<button type="button" class="pf-chip" data-kn="have" data-v="' + esc(x) + '" aria-pressed="' + v.includes(x) + '">' + x + "</button>").join("") + "</div></div>";
     }
     const v = knowVal(p, k), lbl = '<span class="lbl">' + KNOW_LBL[k] + "</span>";
     const chip = (x, on) => '<button type="button" class="pf-chip" data-kn="' + k + '" data-v="' + esc(x) + '" aria-pressed="' + on + '">' + x + "</button>";
-    if (KNOW_OPT[k]) return '<div class="kn-f">' + lbl + (KNOW_MULTI.includes(k) ? ' <small class="muted">เลือกได้หลายข้อ</small>' : "") + '<div class="pf-chips">' + KNOW_OPT[k].map((x) => chip(x, KNOW_MULTI.includes(k) ? v.includes(x) : v === x)).join("") + "</div></div>";
+    if (KNOW_OPT[k]) { const old = (KNOW_MULTI.includes(k) ? v : [v]).filter((x) => x && !KNOW_OPT[k].includes(x)); // V356 · a value saved before the options changed stays visible
+      return '<div class="kn-f">' + lbl + (KNOW_MULTI.includes(k) ? ' <small class="muted">เลือกได้หลายข้อ</small>' : "") + '<div class="pf-chips">' + KNOW_OPT[k].map((x) => chip(x, KNOW_MULTI.includes(k) ? v.includes(x) : v === x)).join("") + old.map((x) => chip(x, true).replace("</button>", ' <small class="kn-oldv">ค่าเดิม</small></button>')).join("") + "</div>" + (old.length && k === "income" ? '<small class="muted">ช่วงรายได้เปลี่ยนแล้ว · แตะช่วงใหม่ที่ตรงที่สุด</small>' : "") + "</div>"; }
     if (k === "special") return '<div class="kn-f field"><label for="kn_special">บันทึกเพิ่มเติม</label><textarea id="kn_special" data-knt="special" rows="2" placeholder="เช่น อยากมีเงินก้อนให้ลูกเรียนต่อ">' + esc(v) + '</textarea><small class="muted kn-warn">ไม่ต้องบันทึกข้อมูลสุขภาพหรือโรคประจำตัว</small></div>';
     if (k === "prov") return '<div class="kn-f field"><label for="kn_prov">' + KNOW_LBL[k] + '</label><select id="kn_prov" data-kns="prov"><option value="">เลือกจังหวัด</option>' + PROVINCES.map((o) => "<option" + (o === v ? " selected" : "") + ">" + o + "</option>").join("") + "</select></div>";
     if (k === "occGroup") return '<div class="kn-f field"><label for="kn_occGroup">' + KNOW_LBL[k] + '</label><select id="kn_occGroup" data-kns="occGroup"><option value="">เลือกกลุ่มอาชีพ</option>' + Object.keys(OCC).map((g) => "<option" + (g === v ? " selected" : "") + ">" + g + "</option>").join("") + "</select></div>";
     if (k === "occ") { const g = knowVal(p, "occGroup"), list = OCC[g] || [];
       return '<div class="kn-f field"><label for="kn_occ">' + KNOW_LBL[k] + '</label><select id="kn_occ" data-kns="occ"' + (g ? "" : " disabled") + '><option value="">' + (g ? "เลือกอาชีพ" : "เลือกกลุ่มอาชีพก่อน") + "</option>" + list.map((o) => "<option" + (o === v ? " selected" : "") + ">" + o + "</option>").join("") + "</select>" + (p.job && !v ? '<small class="muted">ที่บันทึกไว้: ' + esc(p.job) + "</small>" : "") + "</div>"; }
     if (k === "title") return '<div class="kn-f field"><label for="kn_title">' + KNOW_LBL[k] + '</label><select id="kn_title" data-kns="title"><option value="">เลือก</option>' + KNOW_OPT.title.map((o) => "<option" + (o === v ? " selected" : "") + ">" + o + "</option>").join("") + "</select></div>";
-    if (k === "dob") { const a = ageFromDob(v); return '<div class="kn-f field"><label for="kn_dob">' + KNOW_LBL[k] + '</label><input type="date" id="kn_dob" data-kns="dob" max="' + todayISO + '" value="' + esc(v) + '"><small class="muted" id="kn_age">' + (a != null ? "อายุ " + a + " ปี" : "ระบบคำนวณอายุให้อัตโนมัติ") + "</small></div>"; }
+    if (k === "dob") return '<div class="kn-f field kn-dobf"><span class="lbl" id="kn_dob_l">' + KNOW_LBL[k] + ' <small class="muted">(ไม่บังคับ)</small></span>' + dobSel("kdob", knowOf(p).dob, dobDraft.id === p.id ? dobDraft : null) +
+      '<small class="muted">ใส่วันเกิดแล้ว ระบบคำนวณอายุให้เอง' + (knowOf(p).dob ? ' · <button type="button" class="linkbtn" data-kdobclr="1">ล้างวันเกิด</button>' : "") + "</small></div>"; // V356 · วัน / เดือน / ปี พ.ศ.
+    if (k === "fam") return famField(p);
     if (k === "phone") { const kn = knowOf(p);
       return '<div class="kn-f field"><label for="kn_phone">' + KNOW_LBL[k] + '</label><input id="kn_phone" data-knt="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="เช่น 081 234 5678" value="' + esc(v) + '">' +
         '<small class="kn-pn' + (kn.pnAt && kn.pnTo === phoneDigits(v) ? " ok" : "") + '" id="kn_pn">' + pnText(kn, v) + "</small></div>"; }
@@ -148,6 +246,7 @@
   }
   // V202 · ผลการแนะนำจากระบบ: fixed rules over what was filled in; worked out each time, never stored
   const REC_ICO = {
+    edu: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>',
     fam: '<circle cx="9" cy="7.5" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 19c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/><path d="M15 14.2c.6-.2 1.3-.3 2-.3 2.5 0 4 1.8 4 4.6"/>',
     health: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M12 9.5v5M9.5 12h5"/>',
     retire: '<path d="M4 18h16"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 6v2M5.6 9.6l1.4 1.4M18.4 9.6 17 11M3 14h2M19 14h2"/>',
@@ -157,20 +256,24 @@
   };
   function recList(p) {
     const v = (k) => knowVal(p, k), has = (k, x) => (v(k) || []).includes(x), pols = v("pols"), pt = (t) => pols.some((x) => polT(x) === t);
-    const age = +p.age || null, out = [];
-    const lifeCover = v("hasLife") === "มี" || (pt("ชีวิต") || pt("Unit Linked")) || has("have", "คุ้มครองชีวิตแบบตลอดชีพ");
-    const kids = ["1 คน", "2 คน", "มากกว่า 2 คน"].includes(v("kids")), deps = v("deps") && v("deps") !== "ไม่มี", head = v("head") === "ใช่";
-    if ((kids || deps || head) && !lifeCover) out.push(["fam", "คุ้มครองรายได้ครอบครัว", [kids ? "มีบุตร " + v("kids") : "", deps ? "ผู้อยู่ในอุปการะ " + v("deps") : "", head ? "เป็นรายได้หลัก" : "", "ยังไม่มีประกันชีวิต"].filter(Boolean).join(" · ")]);
+    const age = ageOf(p) || null, out = [];
+    const lifeCover = v("hasLife") === "มี" || (pt("ชีวิต") || pt("Unit Linked")) || has("have", "คุ้มครองชีวิต");
+    // V356 · the family members count too: children (บุตร), a spouse who depends on this income, parents of 60 and over
+    const fam = famOf(p), nKids = kidsOf(p) || 0, kids = nKids > 0, spouse = fam.some((m) => m.rel === "คู่สมรส"), deps = v("deps") && v("deps") !== "ไม่มี", head = v("head") === "ใช่";
+    if ((kids || deps || head || spouse) && !lifeCover) out.push(["fam", "คุ้มครองรายได้ครอบครัว", [spouse ? "มีคู่สมรส" : "", kids ? "มีบุตร " + nKids + " คน" : "", deps ? "ผู้อยู่ในอุปการะ " + v("deps") : "", head ? "เป็นรายได้หลัก" : "", "ยังไม่มีประกันชีวิต"].filter(Boolean).join(" · ")]);
+    // V356 · เพื่อการศึกษา: children under 18, and how many years are left before university (18)
+    const young = fam.filter((m) => m.rel === "บุตร" && memAge(m) != null && memAge(m) < 18).sort((a, b) => memAge(b) - memAge(a));
+    if (young.length && !has("have", "เพื่อการศึกษา")) out.push(["edu", "เพื่อการศึกษา", young.slice(0, 3).map((m) => m.name + " " + memAge(m) + " ปี เหลือ " + (18 - memAge(m)) + " ปีก่อนเข้ามหาวิทยาลัย").join(" · ")]);
     const healthCover = pt("สุขภาพ") || has("have", "คุ้มครองสุขภาพ"), groupIns = has("welfare", "ประกันกลุ่มบริษัท");
     const hp = pols.find((x) => polT(x) === "สุขภาพ");
     if ((!healthCover && !groupIns && (v("welfare").length || v("hasLife") || v("have").length)) || (hp && +hp.sum && +hp.sum < 1000000 && !groupIns)) out.push(["health", "เพิ่มความคุ้มครองสุขภาพ", [hp ? "มีประกันสุขภาพ ทุน " + (+hp.sum).toLocaleString("th-TH") : "ยังไม่มีประกันสุขภาพ", has("welfare", "ประกันสังคม") && v("welfare").length === 1 ? "สวัสดิการมีแค่ประกันสังคม" : groupIns ? "" : "ไม่มีประกันกลุ่มบริษัท"].filter(Boolean).join(" · ")]);
-    const pension = pt("บำนาญ") || has("have", "เพื่อการเกษียณ");
-    if (age && age >= 35 && !pension && (v("saving").length || has("want", "เพื่อการเกษียณ"))) out.push(["retire", "เริ่มวางแผนเกษียณ", ["อายุ " + age, v("saving").length ? "ออมใน" + v("saving").filter((x) => x !== "ยังไม่มี").join(" / ") || "ยังไม่มีการออม" : "", "ยังไม่มีประกันบำนาญ"].filter(Boolean).join(" · ")]);
-    const hiInc = ["300,001–600,000", "มากกว่า 600,000"].includes(v("income")) || ["30,001–60,000", "60,001–100,000", "มากกว่า 100,000"].includes(v("finInc"));
+    const pension = pt("บำนาญ") || has("have", "เตรียมเกษียณ (บำนาญ)"), elder = fam.filter((m) => (m.rel === "บิดา" || m.rel === "มารดา") && memAge(m) >= 60);
+    if (age && age >= 35 && !pension && (v("saving").length || has("want", "เตรียมเกษียณ (บำนาญ)") || elder.length)) out.push(["retire", "เริ่มวางแผนเกษียณ", ["อายุ " + age, elder.length ? "ดูแล" + elder.map((m) => m.rel + " " + memAge(m) + " ปี").join(" · ") : "", v("saving").length ? "ออมใน" + v("saving").filter((x) => x !== "ยังไม่มี").join(" / ") || "ยังไม่มีการออม" : "", "ยังไม่มีประกันบำนาญ"].filter(Boolean).join(" · ")]);
+    const hiInc = ["300,001–600,000", "มากกว่า 600,000", "300,001–500,000", "500,001–1,000,000", "1,000,001–3,000,000", "3,000,001–5,000,000", "มากกว่า 5,000,000"].includes(v("income")) || ["30,001–60,000", "60,001–100,000", "มากกว่า 100,000"].includes(v("finInc"));
     if (hiInc) out.push(["tax", "ใช้สิทธิ์ลดหย่อนภาษี", ["รายได้ " + (v("income") ? v("income") + " บาท/ปี" : v("finInc") + " บาท/เดือน"), TODAY.getMonth() >= 8 ? "ใกล้สิ้นปี" : ""].filter(Boolean).join(" · ")]);
-    if ((v("occGroup") === "ช่าง / แรงงาน / ขับรถ" || v("moto") === "ใช้") && !pt("อุบัติเหตุ") && !has("have", "คุ้มครองอุบัติเหตุ (PA)")) out.push(["acc", "คุ้มครองอุบัติเหตุ", [v("occGroup") === "ช่าง / แรงงาน / ขับรถ" ? "อาชีพ" + (v("occ") || "ช่าง / แรงงาน / ขับรถ") : "ขับขี่รถจักรยานยนต์", "ยังไม่มีประกันอุบัติเหตุ"].join(" · ")]);
+    if ((v("occGroup") === "ช่าง / แรงงาน / ขับรถ" || v("moto") === "ใช้") && !pt("อุบัติเหตุ") && !has("have", "คุ้มครองอุบัติเหตุ")) out.push(["acc", "คุ้มครองอุบัติเหตุ", [v("occGroup") === "ช่าง / แรงงาน / ขับรถ" ? "อาชีพ" + (v("occ") || "ช่าง / แรงงาน / ขับรถ") : "ขับขี่รถจักรยานยนต์", "ยังไม่มีประกันอุบัติเหตุ"].join(" · ")]);
     if (has("saving", "ยังไม่มี") && v("finInc") && v("finExp")) out.push(["save", "เริ่มออมอย่างสม่ำเสมอ", "รายได้ " + v("finInc") + " · รายจ่าย " + v("finExp") + " บาท/เดือน · ยังไม่มีการออม"]);
-    return out.slice(0, 4);
+    return out.slice(0, 5);
   }
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-kpol]"), dl = e.target.closest("[data-kpoldel]"); if (!a && !dl) return;
@@ -207,7 +310,7 @@
       KNOW_GROUPS.map(([g, t, keys]) => { const c = knowCount(p, keys), open = knowOpen.g[g] != null ? knowOpen.g[g] : false;
         const gi = KNOW_GROUPS.findIndex((x) => x[0] === g), nx = KNOW_GROUPS[gi + 1], saved = knowSaved.g === g && Date.now() - knowSaved.at < 2500;
         return '<details class="kn-g" data-kg="' + g + '"' + (open ? " open" : "") + '><summary><span class="kn-gt"><small>ส่วนที่ ' + (gi + 1) + "</small><b>" + t + "</b></span>" + '<span class="' + (saved ? "kn-saved" : "chip " + (c === keys.length ? "ok" : c ? "info" : "plain")) + '" data-kgc="' + g + '">' + (saved ? "บันทึกแล้ว" : c + "/" + keys.length) + "</span>" + KN_CHEV + "</summary>" +
-          '<div class="kn-body">' + (g === "g1" ? '<div class="kn-grid">' + ["pname", "page", "phone", "email", "prov", "occGroup", "occ"].map((k) => knowField(p, k)).join("") + "</div>" + keys.filter((k) => !["pname", "page", "phone", "email", "prov", "occGroup", "occ"].includes(k)).map((k) => knowField(p, k)).join("") +
+          '<div class="kn-body">' + (g === "g1" ? '<div class="kn-grid">' + ["pname", "dob", "page", "phone", "email", "prov", "occGroup", "occ"].map((k) => knowField(p, k)).join("") + "</div>" + keys.filter((k) => !["pname", "dob", "page", "phone", "email", "prov", "occGroup", "occ"].includes(k)).map((k) => knowField(p, k)).join("") +
               '<div class="kn-f"><span class="lbl">ช่องทางติดต่อ</span>' + contactRow(p) + "</div>" +
               '<div class="kn-f field"><label for="kn_pnote">บันทึกเพิ่มเติม</label><textarea id="kn_pnote" data-knt="pnote" rows="2">' + esc(p.note || "") + '</textarea><small class="muted kn-warn">ไม่ต้องบันทึกข้อมูลสุขภาพหรือโรคประจำตัว</small></div>'
             : (g === "g3" ? '<p class="kn-tag">ไม่บังคับ · กรอกเท่าที่สะดวกให้ข้อมูล</p>' : "") + keys.map((k) => knowField(p, k)).join("")) +

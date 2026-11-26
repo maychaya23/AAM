@@ -102,7 +102,7 @@ button { cursor: pointer; }
 .mark { width: 44px; height: 44px; border-radius: 10px; background: var(--cyan); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--on-cyan); position: relative; overflow: hidden; flex: none; }
 .mark::after { content: ""; position: absolute; right: -7px; bottom: -7px; width: 20px; height: 20px; border-radius: 50%; background: var(--green); }
 .brand b { font-family: var(--font-display); font-size: 19px; display: block; line-height: 1.2; }
-.brand span { font-size: 14.5px; color: #CFE3F5; }
+.brand-t > span { font-size: 14.5px; color: #CFE3F5; }
 /* prototype-only role switch, kept apart from the product UI */
 .demo { position: relative; z-index: 25; }
 .role-menu { position: relative; }
