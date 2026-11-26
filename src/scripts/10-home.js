@@ -102,7 +102,7 @@
       // the company target first (unchanged), then today's tasks
       // V280 · an agent opens on today's work: meetings and who to contact come first; the company target follows as one slim bar
       (solo ? '<div class="home">' + homeFind() +
-        '<div class="src-tasks">' + tasksHtml + "</div>" + targetSlim + prizeTease(ids[0]) + planStrip(ids[0]) + prizeCard(ids[0]) + listPipe(ps, true) + "</div>" // V355 · the sales path also at the bottom of the home page (รายชื่อ keeps its own)
+        '<div class="src-tasks">' + tasksHtml + "</div>" + targetSlim + prizeTease(ids[0]) + planStrip(ids[0]) + listPipe(ps, true) + "</div>" // V355 · the sales path also at the bottom of the home page (รายชื่อ keeps its own)
       // V282 · UM / TM team view: who needs help comes first (team table, coaching), today's work as a short summary; the task cards belong to each agent
         // V292 · UM / TM team view: one dashboard with a period (วันนี้ / เดือนนี้ / ไตรมาสนี้ / ปีนี้); the older cards stay under "ดูรายงานเพิ่ม"
         // V294 · UM / TM team view share one layout: no search, no สร้างสื่อ, no "ดูรายงานเพิ่ม"

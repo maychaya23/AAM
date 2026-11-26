@@ -118,7 +118,7 @@
       const btn = e.target.closest("[data-wh]"); if (!btn) return;
       if (btn.dataset.wh === "close") return close();
       if (btn.dataset.wh === "add") { close(); return dlgProspect(); }
-      if (btn.dataset.wh === "prizes") { close(); go("home"); const pz = document.querySelector(".prize"); if (pz) pz.scrollIntoView({ block: "center" }); return; }
+      if (btn.dataset.wh === "prizes") { close(); go("myprize"); return; }
       if (btn.dataset.wh === "again") { el.remove(); return spinWheel(id); }
       btn.disabled = true; btn.textContent = "กำลังหมุน…";
       // pick by pieces left (V352), then land on one of that prize's slices
@@ -156,10 +156,14 @@
   }
   // V300 · รางวัลของฉัน: each reward with a line icon, where it came from, the date and its status · the road of names (25 · 50 · 75 · 100)
   // with how many more to the next one · how rewards are earned in two boxes · no stamps (V299), no certificate
-  function prizeCard(id) {
+  // V357 · รางวัลของฉัน is its own page (trophy button in the top bar), no longer a card on the home page
+  function vMyPrize() {
+    return '<div class="page-head"><div><h1>รางวัลของฉัน</h1><p>รางวัลที่ได้ สิทธิ์ที่รอใช้ และรายชื่อที่ต้องเพิ่มเพื่อรับรางวัลถัดไป</p></div></div>' + prizeCard(me().id, true);
+  }
+  function prizeCard(id, page) {
     const b = ((S.badges || {})[id]) || {}, spins = (b.spins || []).length, mine = (S.prizes || []).filter((z) => z.agentId === id);
     const sa = b.sales || { boxes: [], first: "" }, boxes = sa.boxes.length;
-    if (!spins && !mine.length && !boxes && !(sa.first && sa.first !== "seed")) return "";
+    if (!page && !spins && !mine.length && !boxes && !(sa.first && sa.first !== "seed")) return "";
     const have = S.prospects.filter((p) => p.agentId === id).length, nx = SPIN_AT.concat(100).find((m) => m > have);
     const badges = sa.first && sa.first !== "seed" ? '<div class="pr-row">' + rwTile("medal", "ok") + '<div class="pr-t"><b>ปิดการขายรายแรก</b><small>' + thDate(sa.first) + '</small></div><span class="chip ok">ชื่นชม</span></div>' : "";
     const rows = mine.map((z) => { const pz = prizeOf(z.item), got = z.status === "given";
@@ -168,7 +172,7 @@
     const road = '<div class="rw-road"><div class="rw-rh"><b>รายชื่อของฉัน ' + have + " คน</b><span>" + (nx ? "อีก " + (nx - have) + " รายชื่อ " + (nx === 100 ? (pzGrand() ? "รับ" + esc(pzGrand().name) : "ครบ 100 รายชื่อ") : "หมุนวงล้อครั้งถัดไป") : "ครบ 100 รายชื่อแล้ว") + '</span></div><div class="rw-track" role="img" aria-label="รายชื่อ ' + have + " จาก 100 คน\"><i style=\"width:" + Math.min(100, have) + '%"></i>' +
       ms.map((m) => '<span class="rw-ms' + (have >= m ? " done" : "") + (m === 100 ? " end" : "") + '" style="left:' + pos(m) + '"><em>' + (m === 100 ? rwSvg("bag") : have >= m ? rwSvg("check") : "") + "</em><small>" + m + "</small></span>").join("") + "</div></div>";
     const how = '<div class="rw-how"><div class="rw-hw">' + rwTile("gift") + '<div><b>กล่องของขวัญ</b><small>ปิดการขายรายแรก · ทำกิจกรรมครบตามแผนเดือน</small></div></div><div class="rw-hw">' + rwTile("wheel") + '<div><b>วงล้อ</b><small>รายชื่อครบ 25, 50 และ 75 คน · ' + (pzGrand() ? "ครบ 100 คนรับ" + esc(pzGrand().name) : "") + '</small></div></div></div>';
-    return '<section class="panel prize rw-card"><div class="panel-head"><div><div class="sec-tag">รางวัลจากความตั้งใจ</div><h2>รางวัลของฉัน</h2></div><div class="rw-acts">' +
+    return '<section class="panel prize rw-card"><div class="panel-head"><div>'+(page ? '<div class="sec-tag">รางวัลจากความตั้งใจ</div><h2>' + (boxes || spins ? "สิทธิ์ที่รอใช้" : "รางวัลที่ได้") + "</h2>" : '<div class="sec-tag">รางวัลจากความตั้งใจ</div><h2>รางวัลของฉัน</h2>')+'</div><div class="rw-acts">' +
       (boxes ? '<button class="btn add-one rw-b" type="button" data-act="openGift">' + rwSvg("gift") + "เปิดกล่อง (" + boxes + ")</button>" : "") +
       (spins ? '<button class="btn add-one rw-b" type="button" data-act="spin">' + rwSvg("wheel") + "หมุนวงล้อ (" + spins + ")</button>" : "") + "</div></div>" +
       (badges || rows ? '<div class="rw-list">' + badges + rows + "</div>" : "") + road + how + "</section>";
@@ -195,7 +199,7 @@
         medal: m === 100 ? (pzGrand() ? pzVis(pzGrand()) : "100") : lvl, title: m === 100 ? "ครบเป้าหมาย 100 รายชื่อ!" : spin ? 'สุดยอด! <span class="nw">ครบ ' + m + " รายชื่อแล้ว</span>" : 'เยี่ยมมาก! <span class="nw">ปลดล็อกระดับ ' + lvl + " แล้ว</span>", sub: m === 100 ? "คุณมี " + all.length + " รายชื่อแล้ว" + (pzGrand() ? " รับ" + esc(pzGrand().name) + "กับ Admin" : "") : spin ? "<b>ความตั้งใจของคุณได้ผลแล้ว</b><br>ได้สิทธิ์หมุนวงล้อลุ้นรางวัล 1 ครั้ง" : "<b>เดือนนี้คุณช่วยทีมแล้ว " + q.byMe(id) + " ราย</b>", quote: spin ? "" : "ทุกรายชื่อ คืออีกหนึ่งก้าวของความสำเร็จร่วมกัน",
         prog: next ? { p: pct(nc, next), text: '<span class="nw">เพิ่มอีก <b>' + (next - nc) + "</b> รายชื่อ</span>" + '<span class="nw">เพื่อปลดล็อกระดับ ' + (lvl + 1) + "</span>" } : { p: 100, text: "ครบเป้าหมาย 100 รายชื่อแล้ว" },
         team: m === 100 ? "เดือนนี้คุณช่วยทีมแล้ว " + q.byMe(id) + " ราย" : "", cta: spin ? "หมุนวงล้อเลย" : m === 100 ? "ดูรางวัลของฉัน" : "เริ่มติดต่อคนแรก", id,
-        onGo: spin ? () => spinWheel(id) : m === 100 ? () => { go("home"); const el = document.querySelector(".prize"); if (el) el.scrollIntoView({ block: "center" }); } : null
+        onGo: spin ? () => spinWheel(id) : m === 100 ? () => go("myprize") : null
       }), 60);
     }
     b.quests.push(qKey);
@@ -253,7 +257,7 @@
     // the rewards card on the home page was drawn before this check; draw it again once
     if (add.length && current === "home") setTimeout(render, 0);
     if (!add.length) return;
-    if (document.querySelector(".celebrate") || b.popupDay === todayISO) return setTimeout(() => toast("ได้กล่องของขวัญ · " + add[0].label + " เปิดได้ที่ \"รางวัลของฉัน\" หน้าหลัก"), 500);
+    if (document.querySelector(".celebrate") || b.popupDay === todayISO) return setTimeout(() => toast("ได้กล่องของขวัญ · " + add[0].label + " เปิดได้ที่ปุ่มถ้วยรางวัลด้านบน"), 500);
     b.popupDay = todayISO; save();
     setTimeout(() => openGift(id, add[0].key), 80);
   }

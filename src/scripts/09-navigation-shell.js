@@ -7,6 +7,7 @@
     { id: "script", th: "เครื่องมือชวนคุย", desc: "ชวนผู้มุ่งหวังเช็กสมดุลชีวิต 4 ด้าน" },
     { id: "users", th: "การใช้งาน", desc: "ใครใช้ระบบ · นับจากการบันทึกกิจกรรม", admin: true },
     { id: "rewards", th: "ของรางวัล", desc: "รางวัลที่ผู้ใช้ได้รับ การส่งมอบ และคลังของรางวัล", admin: true },
+    { id: "myprize", th: "รางวัลของฉัน", nav: false }, // V357 · opened from the trophy button in the top bar, not a menu item
     { id: "boost", th: "ตั้งค่าการกระตุ้น", desc: "มีผลกับตัวแทนและ UM ทุกคน · ปีผลงาน ม.ค.–ธ.ค.", admin: true } // V354 · a page, no longer a popup
   ];
   // Admin does not sell: no names, tasks or own plan; an overview, users, rewards, the team plans instead
@@ -14,7 +15,7 @@
   function viewsFor() {
     // V352 · Admin: three pages, each one job · ของรางวัล (opens first) · แผนงาน · การใช้งาน (the old overview and users pages merged)
     if (S.role === "admin") return ["rewards", "planner", "users", "boost"].map((id) => Object.assign({}, VIEWS.find((v) => v.id === id), id === "planner" ? { th: "แผนงาน", title: "แผนงาน", desc: "แผนที่ผู้ใช้ทุกเขตสร้างเอง · ดูได้อย่างเดียว" } : {}));
-    return VIEWS.filter((v) => !v.admin && (v.id !== "script" || S.role === "agent")); // V284 · scripts: agents only
+    return VIEWS.filter((v) => !v.admin && v.nav !== false && (v.id !== "script" || S.role === "agent")); // V284 · scripts: agents only
   }
   let current = "home";
   try { const h = location.hash.slice(1), v = localStorage.getItem("aam-view2"); current = VIEWS.some((x) => x.id === h) ? h : VIEWS.some((x) => x.id === v) ? v : "home"; } catch (e) {}
@@ -25,13 +26,15 @@
     const pending = openT.filter((t) => !t.prospectId).length + new Set(openT.filter((t) => t.prospectId).map((t) => t.prospectId)).size + ptc.total - ptc.done;
     const toReview = S.role === "agent" || S.role === "manager" || S.role === "tm" ? cheersFor(S.role === "agent" ? scope()[0] : me().id).length : 0; // V192 · unread cheers wait in the planner
     // "ติดตามการขาย" is a team tool: UM and Admin only
-    if (current !== "person" && current !== "greet" && !viewsFor().some((v) => v.id === current)) current = "home";
+    if (current !== "person" && current !== "greet" && !(current === "myprize" && S.role !== "admin") && !viewsFor().some((v) => v.id === current)) current = "home";
     const items = viewsFor().map((v) => ({ v, cnt: v.id === "home" && pending && S.role !== "admin" && ownView() ? '<span class="cnt">' + (pending > 99 ? "99+" : pending) + "</span>" : v.id === "planner" && toReview ? '<span class="cnt">' + toReview + "</span>" : "" }));
     $("#sideNav").innerHTML = items.map(({ v, cnt }) => '<button type="button" class="navbtn" data-view="' + v.id + '"' + (v.id === navCur() ? ' aria-current="page"' : "") + ">" + ico(v.id) + "<span>" + v.th + "</span>" + cnt + "</button>").join("") +
       '<div class="side-note">Prototype พร้อมข้อมูลตัวอย่าง แสดงเฉพาะข้อมูลเชิงกิจกรรม</div>';
     $("#tabNav").style.setProperty("--tabs", items.length);
     $("#tabNav").innerHTML = items.map(({ v, cnt }) => '<button type="button" data-view="' + v.id + '"' + (v.id === navCur() ? ' aria-current="page"' : "") + ">" + ico(v.id) + "<span>" + v.th + "</span>" + cnt + "</button>").join("");
     const u = me();
+    // V357 · รางวัลของฉัน: a trophy button beside the name on every page (not Admin) · a green dot when a spin or a gift box waits
+    prizeBtnSync();
     $("#userBox").innerHTML = '<div class="av">' + ico({ agent: "user", manager: "team", tm: "team", admin: "shield" }[u.role]) + "</div><div><b>" + esc(staffName(u)) + "</b>" + roleMenu() + "</div>";
   }
   function navCur() { return current === "person" ? personBack : current === "greet" ? (greetBack === "person" ? personBack : greetBack) : current; }
@@ -155,18 +158,26 @@
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") dayCheck(); });
   window.addEventListener("focus", dayCheck); setInterval(dayCheck, 60000);
   const ADMIN_PAGES = ["rewards", "planner", "users", "boost"];
+  function prizeBtnSync() {
+    const tb = $("#prizeBtn");
+    if (tb) { const own = S.role === "admin" ? null : me().id, bg = own ? ((S.badges || {})[own]) || {} : {}, wait = (bg.spins || []).length + (((bg.sales || {}).boxes) || []).length;
+      tb.hidden = !own; tb.setAttribute("aria-current", current === "myprize" ? "page" : "false");
+      tb.setAttribute("aria-label", "รางวัลของฉัน" + (wait ? " · มีสิทธิ์รอใช้ " + wait : ""));
+      tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6M10 17h4"/></svg>' + (wait ? '<span class="pz-dot" aria-hidden="true"></span>' : ""); }
+  }
   function render() {
     if (S.role === "admin" && !ADMIN_PAGES.includes(current)) current = "rewards"; // V352 · Admin has no home page
     else if (S.role !== "admin" && (current === "users" || current === "rewards" || current === "boost")) current = "home";
     chainTasks();
     renderChrome();
-    $("#main").innerHTML = { home: vHome, prospects: vProspects, calendar: vCalendar, script: vScript, planner: vPlanner, person: vPerson, greet: vGreet, users: vUsers, rewards: vRewards, boost: vBoost }[current]();
+    $("#main").innerHTML = { home: vHome, myprize: vMyPrize, prospects: vProspects, calendar: vCalendar, script: vScript, planner: vPlanner, person: vPerson, greet: vGreet, users: vUsers, rewards: vRewards, boost: vBoost }[current]();
     const own = S.role === "agent" ? "a1" : myTab() ? me().id : null;
     if (own && !document.querySelector(".celebrate")) maybeCelebrate(own);
     if (own) maybeSales(own);
     if (own && !document.querySelector(".celebrate")) maybeYearDone(own);
     if (own && !document.querySelector(".celebrate")) maybeSeasonPop(own);
     if (nbaMsg) { const m = nbaMsg; nbaMsg = ""; setTimeout(() => toast(m), 50); }
+    prizeBtnSync(); // the spin/box may be added by the checks above
     navTrack();
   }
   /* V276 · the phone's back button and the browser's back button go back one page inside AAM.

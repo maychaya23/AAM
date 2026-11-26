@@ -10,6 +10,11 @@ async def main(b):
         # logo → home
         await nav(pg, "prospects"); await pg.click("button.brand"); await pg.wait_for_timeout(300)
         C.ok(await pg.evaluate("localStorage.getItem('aam-view2')") == "home", "%s: tapping AAM goes to หน้าหลัก" % tag)
+        # V357 · trophy button → รางวัลของฉัน page; the home page has no rewards card
+        C.ok(await pg.locator("#main .rw-card").count() == 0 and await pg.locator("#prizeBtn:not([hidden])").count() == 1, "%s: no rewards card on หน้าหลัก · trophy button in the top bar" % tag)
+        C.ok(await pg.locator("#prizeBtn .pz-dot").count() == 1, "%s: green dot when a spin is waiting" % tag)
+        await pg.click("#prizeBtn"); await pg.wait_for_timeout(300)
+        C.ok(await text_of(pg, "#main h1") == "รางวัลของฉัน" and await pg.locator("#main .rw-card .rw-road").count() == 1 and await pg.get_attribute("#prizeBtn", "aria-current") == "page", "%s: รางวัลของฉัน opens as its own page" % tag)
         # survey buttons: share left, start right, same row
         await nav(pg, "script"); await pg.wait_for_timeout(200)
         bx = await pg.evaluate("[...document.querySelectorAll('.lw-card .lws-btns button')].map(b=>{const r=b.getBoundingClientRect();return [b.dataset.lwsact,Math.round(r.left),Math.round(r.top)]})")
