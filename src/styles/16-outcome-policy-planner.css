@@ -1,0 +1,34 @@
+/* V205 · outcome buttons at the bottom of the person page *//* V208 · รู้จักลูกค้ามากขึ้น: picked options in pastel blue · "ถัดไป" is a solid blue button like today's tasks */
+.know .pf-chip[aria-pressed="true"] { background: var(--cyan-soft); border-color: #00A9E8; color: var(--blue); font-weight: 600; box-shadow: inset 0 0 0 1px #00A9E8; }
+.kn-next .btn { background: #00A9E8; border-color: #00A9E8; color: #FFFFFF; font-weight: 600; }
+/* V210 · policy form + policy cards */
+.pol-dlg .pol-grid { gap: 14px 16px; }
+.pol-dlg .field { min-width: 0; }
+.pol-dlg input, .pol-dlg select { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; min-height: 48px; }
+.pol-dlg input[type="date"] { -webkit-appearance: none; appearance: none; display: block; padding-right: 44px; background: var(--surface); line-height: 46px; }
+.pol-dlg input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+.pol-dlg input[type="date"]::-webkit-calendar-picker-indicator { position: absolute; right: 0; top: 0; width: 44px; height: 100%; opacity: 0; cursor: pointer; }
+.pf-money { position: relative; }
+.pf-money input { padding-right: 52px; text-align: right; font-variant-numeric: tabular-nums; }
+.pf-money > span { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 15px; pointer-events: none; }
+@media (max-width: 560px) { .pol-dlg .pol-grid { grid-template-columns: minmax(0, 1fr); } }
+dialog:has(.pol-dlg) { overflow-y: auto; }
+.pc-list { display: grid; gap: 10px; }
+.pc-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--surface); }
+.pc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+.pc-h { display: flex; flex-direction: column; min-width: 0; }
+.pc-h b { font-size: 17px; color: var(--head); }
+.pc-h span { font-size: 15.5px; color: var(--muted); overflow-wrap: anywhere; }
+.pc-edit { flex: none; }
+.pc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.pc-kv { display: flex; flex-direction: column; min-width: 0; }
+.pc-kv span { font-size: 15px; color: var(--muted); }
+.pc-kv b { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) { .pc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* V211 · the 3 outcome buttons share one row on every screen *//* V212 · plan result: settings button on the right of the heading · details folded *//* V213 · dialogs fit the visible screen on phones (browser bars excluded) */
+@supports (height: 100dvh) { dialog { max-height: calc(100dvh - 32px); } }
+/* V214 · planner form folds after the plan is worked out */.goal-form .gp-res { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.gp-acts { gap: 12px; }
+.gp-acts .btn { min-height: 52px; }
+.gp-edit-btn { background: var(--surface); border: 2px solid #00A9E8; color: var(--blue); font-weight: 600; }
+.gp-acts { border-top: 0; padding-top: 0; margin-top: 16px; }

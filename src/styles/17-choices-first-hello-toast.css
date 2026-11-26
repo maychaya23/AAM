@@ -1,0 +1,75 @@
+/* V216 · one look for every "tap to choose" option across AAM (chips, choice buttons, radio cards); tabs, menus and action buttons keep their own look */
+:root { --opt-bg: var(--surface); --opt-bd: #D5E1EC; --opt-fg: var(--fg); --sel-bg: #E3F4FC; --sel-bd: #00A9E8; --sel-fg: #0058A9; --opt-r: 10px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --opt-bd: #2B4257; --sel-bg: #0E3346; --sel-fg: #8FD3F7; } }
+:root[data-theme="dark"] { --opt-bd: #2B4257; --sel-bg: #0E3346; --sel-fg: #8FD3F7; }
+/* unselected */
+:root .pf-chip, :root .quick button, :root .pseg:not(.rw-tabs):not(.pseg-tabs) button, :root .mchip span {
+  min-height: 44px; min-width: 44px; background: var(--opt-bg); border: 1.5px solid var(--opt-bd); border-radius: var(--opt-r); color: var(--opt-fg); font-weight: 400; box-shadow: none; }
+:root .opt,
+:root .nd-opt { border-color: var(--opt-bd); }
+/* selected: light blue, 2px bright blue edge, dark blue bold text */:root .pf-chip[aria-pressed="true"],
+:root .quick button[aria-pressed="true"],
+:root .pseg:not(.rw-tabs):not(.pseg-tabs) button[aria-pressed="true"],
+:root .mchip input:checked + span,
+:root .opt:has(input:checked),
+:root .nd-opt[aria-pressed="true"] {
+  background: var(--sel-bg); border-color: var(--sel-bd); color: var(--sel-fg); font-weight: 600; box-shadow: inset 0 0 0 1px var(--sel-bd); }
+:root .nd-opt[aria-pressed="true"] b,
+:root .opt:has(input:checked) span { color: var(--sel-fg); }
+/* disabled + focus */:root .pf-chip:disabled,
+:root .quick button:disabled,
+:root .pseg button:disabled,
+:root .mchip input:disabled + span { opacity: .45; cursor: not-allowed; box-shadow: none; }
+:root .pf-chip:focus-visible,
+:root .quick button:focus-visible,
+:root .pseg button:focus-visible,
+:root .mchip input:focus-visible + span,
+:root .opt:has(input:focus-visible),
+:root .nd-opt:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+/* V217 · the first-hello page */.gt-panel .contact-btns { margin: 0 0 14px; }
+.gt-chance .pf-chips, .pf-chips.gt-chance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gt-ask { margin-top: 6px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.gt-foot { margin-top: 8px; }
+.gt-foot .btn { width: 100%; }
+@media (max-width: 560px) { .pf-chips.gt-chance .pf-chip { padding: 8px 10px; } }
+/* V218 · the 3 talk-result buttons are solid buttons (icon · name · note), not cards */.cd-txt { margin: 4px 0 12px; font-size: 16.5px; }
+.cd-why-l { margin: 0 0 6px; font-weight: 600; }
+.cd-why { display: flex; flex-wrap: wrap; gap: 8px; }
+/* V219 · the first-hello page uses the person-page header */.gt-panel .contact-btns { margin: 0 0 14px; }
+/* V223 · toast: light blue (done) · light yellow (check) · light red (error) · icon in a circle · above the bottom menu */
+.toast { display: flex; align-items: center; gap: 10px; width: max-content; max-width: min(520px, calc(100vw - 32px)); padding: 12px 18px 12px 14px; border-radius: 14px; border: 1px solid #B9E3F7; background: #E3F4FC; color: #0B3A66; font-size: 16px; font-weight: 500; line-height: 1.45; text-align: left; box-shadow: 0 4px 14px rgba(16, 36, 58, .12); }
+.toast svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; color: #00A9E8; }
+.toast span { white-space: pre-line; }
+.toast.warn { background: #FFF6DA; border-color: #F1DA94; color: #5A4200; } .toast.warn svg { color: #C98A00; }
+.toast.err { background: #FDECEC; border-color: #F2C3C3; color: #8C1D1D; } .toast.err svg { color: #D9272E; }
+@media (max-width: 1100px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) {
+  .toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+}
+/* V227 · next contact day suggested by the system */
+.tc-next .nx-sug { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--cyan-soft); }
+.tc-next .nx-sug > svg { width: 24px; height: 24px; flex: none; color: var(--head); fill: none; stroke: currentColor; stroke-width: 2; }
+.tc-next .nx-sug > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tc-next .nx-sug b { font-size: 17px; color: var(--head); }
+.tc-next .nx-sug small { font-size: 15px; color: var(--muted); line-height: 1.4; }
+.tc-next .nx-sug .btn { flex: none; min-height: 44px; }
+.tc-next .pf-chips { margin-top: 10px; }
+.tc-next .th-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+.tc-time { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
+.tc-time input { min-height: 44px; border: 1.5px solid var(--opt-bd); border-radius: 10px; padding: 0 10px; font: inherit; background: var(--surface); color: var(--fg); }
+/* V229 · today's cards without the reason badge: a little shorter (button height stays 48px) */
+.src-tasks .tasks-box .tk, .src-tasks .tasks-box .tk.overdue { min-height: 72px; padding-top: 12px; padding-bottom: 12px; }
+/* V234 · plan change history in the year card */
+.yr-card .panel-head { flex-wrap: nowrap; align-items: flex-start; }
+.yr-hist { list-style: none; margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; background: var(--blue-soft); display: grid; gap: 8px; font-size: 15px; }
+.yr-hist li { display: flex; flex-direction: column; }
+.yr-hist small { color: var(--muted); font-size: 15px; }
+@media (max-width: 560px) { .yr-card .panel-head { flex-wrap: wrap; } }
+/* V235 · plan page after "ใช้แผนนี้": one main action, a small manage menu, one next-step bar *//* V237 · add names from a plan: progress x/10 */
+.five-prog { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; font-size: 16px; }
+.five-prog b { color: var(--head); font-size: 18px; }
+/* V238 · "ไปทำภารกิจวันนี้": full width under "กิจกรรมที่ต้องทำ" */
+.pt-go-wrap { margin: 16px 0; }
+.pt-go-wrap { display: flex; justify-content: flex-end; }
+.pt-go-wrap .pt-go { width: auto; min-height: 48px; padding: 0 20px; font-size: 16px; background: #00A9E8; border-color: #00A9E8; color: #FFFFFF; border-radius: 10px; } /* V240 · same size as the other main buttons, on the right */
+.pt-go-wrap .pt-go:hover { background: #0098D2; border-color: #0098D2; }
+/* V241 · meeting not held: move or cancel from the record page */

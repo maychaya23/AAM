@@ -1,0 +1,57 @@
+/* V197 · cheer at the bottom of the activities box · one place and one look for "‹ back" on every page */
+.pt-foot { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.pt-cheer { display: flex; align-items: center; justify-content: flex-end; gap: 6px 12px; flex-wrap: wrap; }
+.pt-cheer .cheer-sent { text-align: right; }
+.mp-back,
+.pt-back { display: inline-flex; align-items: center; justify-content: flex-start; width: auto; align-self: flex-start; justify-self: start; margin: 0 0 12px; padding: 0 12px 0 4px; min-height: 40px; font-size: 15px; }
+/* V197 · "‹ back": first thing on the page, top-left, one size everywhere */
+main .btn.page-back, .main .btn.page-back { display: inline-flex; align-items: center; justify-content: flex-start; width: auto; align-self: flex-start; justify-self: start; margin: 0 0 8px; padding: 0 12px 0 4px; min-height: 40px; font-size: 15px; border-color: transparent; background: transparent; }
+/* V198 · iPad landscape only: content centred in one container (max 1040px) with even side padding; scripts cards fill it in 2 equal columns */
+@media (min-width: 1000px) and (max-width: 1366px) and (min-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+  .main { padding-left: max(24px, calc((100vw - 1040px) / 2)); padding-right: max(24px, calc((100vw - 1040px) / 2)); }
+  .sc-page { max-width: none; }
+    }
+/* V200 · person page: history button · ข้อมูลเบื้องต้น · รู้จักมากขึ้น saves by itself */.kn-saved { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 99px; background: var(--green-soft); color: var(--green-ink); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.kn-next { display: flex; justify-content: flex-end; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+/* V202 · รู้จักลูกค้ามากขึ้น: 3 groups + recommendations */
+.kn-body > .kn-grid { display: grid; }
+.kn-warn { display: block; margin-top: 6px; font-size: 15px; }
+.kn-tag { margin: 0; display: inline-block; justify-self: start; padding: 2px 10px; border-radius: 99px; background: var(--cyan-soft); color: var(--head); font-size: 15px; font-weight: 600; }
+.kn-pol-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+.kn-empty { margin: 0; font-size: 15.5px; }
+.kn-rec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.kn-recs { display: grid; gap: 8px; }
+.kn-r { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--green-soft); }
+.kn-r > div { display: flex; flex-direction: column; min-width: 0; }
+.kn-r b { color: var(--green-ink); font-size: 16px; }
+.kn-r .muted { font-size: 15px; }
+.kn-ri { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(0, 88, 169, .12); }
+.kn-ri svg { width: 22px; height: 22px; fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* V244 · parts 1–3 with a soft colour each, a grey chevron, and the compact suggestion card */
+.kn-g { border: 1.5px solid; border-radius: 14px; margin-top: 12px; }
+.kn-g > summary { min-height: 64px; padding: 10px 16px; }
+.kn-g > summary::after { content: none; }
+.kn-g > summary .kn-gt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.kn-g > summary .kn-gt small { font-size: 15px; font-weight: 700; }
+.kn-g > summary .kn-gt b { font-family: var(--font-display); font-size: 18px; color: var(--fg); line-height: 1.35; }
+.kn-g > summary > .chip, .kn-g > summary > .kn-saved { background: rgba(255, 255, 255, .8); }
+.kn-chev { width: 24px; height: 24px; flex: none; fill: none; stroke: #8B97A6; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.kn-g[open] > summary .kn-chev { transform: rotate(180deg); }
+.kn-g .kn-body { background: var(--surface); border-radius: 0 0 13px 13px; }
+.kn-g[data-kg="g1"] { background: #EAF0FC; border-color: #B4C7E8; } .kn-g[data-kg="g1"] .kn-gt small { color: #2D5BA8; }
+.kn-g[data-kg="g2"] { background: #E8F6EF; border-color: #B6DCC8; } .kn-g[data-kg="g2"] .kn-gt small { color: #1E6B3A; }
+.kn-g[data-kg="g3"] { background: #FEF5E4; border-color: #EFD49C; } .kn-g[data-kg="g3"] .kn-gt small { color: #8A5A00; }
+.kn-next .btn[disabled] { background: #E3E9F0; border-color: #E3E9F0; color: #8796A6; }
+.rc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.rc-h { display: flex; gap: 12px; align-items: flex-start; }
+.rc-h > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rc-ic { width: 44px; height: 44px; border-radius: 12px; background: var(--cyan-soft); display: grid; place-items: center; flex: none; }
+.rc-ic svg { width: 24px; height: 24px; fill: none; stroke: var(--blue); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.rc-h b { font-family: var(--font-display); font-size: 18px; color: var(--head); line-height: 1.35; }
+.rc-h .muted { font-size: 15.5px; line-height: 1.45; }
+.rc-cnt { align-self: flex-start; margin-top: 6px; font-size: 15px; font-weight: 600; color: #1E6B3A; background: #E8F6EF; border-radius: 99px; padding: 2px 10px; }
+.btn.rc-btn { margin-top: 14px; width: 100%; min-height: 52px; font-size: 17px; }
+.btn.rc-btn[disabled] { background: #E3E9F0; border-color: #E3E9F0; color: #8796A6; cursor: not-allowed; }
+.rcp-sum { margin: 2px 0 0; font-size: 15px; }
+.pr-hint { margin: 0 0 12px; font-size: 15px; } .pr-hint b { color: var(--head); }
+.pr-bla { margin-top: 14px; }

@@ -1,0 +1,166 @@
+/* V324 · stage forms: the sales path on top, short questions, one button whose words follow the last answer */
+.sf-path { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 14px 12px; margin-bottom: 12px; }
+.sf-path-cap { margin: 0 0 8px; font-size: 15px; color: var(--head); }
+.sf-path-cap span { color: var(--muted); }
+.sf-path ol { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
+.sf-path li { display: flex; align-items: center; gap: 7px; flex: 1 1 auto; min-width: 0; color: var(--muted); font-size: 15px; }
+.sf-path li:not(:last-child)::after { content: ""; flex: 1 1 8px; min-width: 8px; height: 2px; background: var(--line); margin-right: 7px; }
+.sf-path li i { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 14px; font-weight: 700; background: var(--blue-soft); color: var(--muted); }
+.sf-path li b { font-weight: 500; white-space: nowrap; }
+.sf-path li.done i { background: var(--cyan-soft); color: var(--head); }
+.sf-path li.cur i { background: var(--blue); color: #fff; }
+.sf-path li.cur b { color: var(--head); font-weight: 700; }
+.sf-path li.nx i { background: var(--green); color: var(--on-green); }
+.sf-path li.nx b { color: var(--green-ink); font-weight: 600; }
+@media (max-width: 899px) { .sf-path li b { display: none; } .sf-path li { flex: 1 1 0; } .sf-path li:last-child { flex: none; } }
+.sf-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 22px; }
+.sf-col { display: flex; flex-direction: column; min-width: 0; }
+.sf-q { margin: 0 0 16px; }
+.sf-qt { margin: 0 0 8px; font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--head); }
+.sf-qt small { font-family: var(--font-body); font-weight: 400; font-size: 14px; }
+.sf-panel .pf-chip[aria-pressed="true"] { border-color: var(--cyan); background: var(--cyan-soft); color: var(--head); font-weight: 600; }
+.sf-opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--tap); margin: 0 0 8px; padding: 10px 14px; text-align: left; background: var(--surface); color: var(--fg); border: 2px solid var(--line); border-radius: var(--r); font: inherit; font-size: 17px; cursor: pointer; }
+.sf-opt > i { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--muted); background: var(--surface); }
+.sf-opt b { font-weight: 600; display: block; }
+.sf-opt small { display: block; color: var(--muted); font-size: 14.5px; margin-top: 1px; }
+.sf-opt[aria-pressed="true"] { border-color: var(--cyan); background: var(--cyan-soft); }
+.sf-opt[aria-pressed="true"] > i { border-color: var(--cyan); box-shadow: inset 0 0 0 4px var(--surface); background: var(--cyan); }
+.sf-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sf-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
+.sf-row3 .sf-opt, .sf-row2 .sf-opt { margin-bottom: 8px; padding: 10px; gap: 8px; }
+.sf-row3 .sf-opt { justify-content: center; }
+.sf-go { width: 100%; min-height: 52px; font-size: 18px; justify-content: center; }
+.sf-go.sf-later { background: var(--blue); border-color: var(--blue); color: #fff; }
+.sf-go:disabled { opacity: .5; }
+.sf-note { margin: 8px 0 0; text-align: center; color: var(--muted); font-size: 14.5px; }
+.sf-note.warn { color: var(--hot); }
+.sf-ok { margin: 0 0 12px; padding: 10px 14px; border-radius: var(--r); background: var(--green-soft); border: 1px solid var(--green); color: var(--on-green); font-size: 15.5px; }
+.sf-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.sf-tab { min-height: var(--tap); padding: 8px 10px; text-align: left; background: var(--surface); color: var(--muted); border: 2px solid var(--line); border-radius: var(--r); font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.sf-tab small { font-size: 12.5px; }
+.sf-tab b { font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--fg); }
+.sf-tab em { font-style: normal; font-size: 13px; }
+.sf-tab[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: #DCEBFA; }
+.sf-tab[aria-selected="true"] b { color: #fff; }
+@media (min-width: 900px) { .sf-tab { flex-direction: row; align-items: baseline; gap: 8px; } .sf-tab em { margin-left: auto; } .sf-tab b { font-size: 16px; } }
+.sf-kn .kn-body { padding: 0; }
+.sf-kn .kn-grid { display: grid; margin-bottom: 14px; }
+.sf-kn .sf-fields > .kn-f, .sf-kn .kn-body > .kn-f { margin: 0 0 14px; }
+@media (min-width: 900px) { .sf-kn .sf-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 22px; align-items: start; } }
+/* V325 */
+.lcard.is-no { cursor: default; }
+.lc-name-ro { font: inherit; font-family: var(--font-display); font-weight: 600; }
+.sf-hd { margin-top: 4px; }
+.lc-name-ro:hover { color: var(--muted); text-decoration: none; }
+/* V326 · one place for the buttons on every page of the sales path: ย้อนกลับ bottom left, the action bottom right */
+.sj-nav { margin-top: 16px; flex-wrap: nowrap; }
+.sj-nav .sj-back { flex: none; min-width: 112px; min-height: 52px; font-size: 17px; justify-content: center; }
+.sj-nav .sf-go { width: auto; flex: 1 1 auto; max-width: 420px; margin-left: auto; }
+.sj-nav > .sj-back:only-child { margin-left: 0; margin-right: auto; }
+.home.pp > .sj-nav, .pp ~ .sj-nav { border-top: 0; padding-top: 0; }
+.gt-panel:has(.step-nav) ~ .sj-exit { display: none; }
+.sf-panel > .sf-note { margin-top: 14px; }
+.pc-grid.pc-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 560px) { .pc-grid.pc-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pol-dlg .dlg-sub { margin-top: 0; }
+.pf-money span { white-space: nowrap; }
+/* V326 · a page that opens as a window: no back button on top; ย้อนกลับ bottom left, the action bottom right (the birthday page keeps its own) */
+dialog.as-page #dlgForm:not(.bd-page) > .pg-back { display: none; }
+dialog.as-page #dlgForm.bd-page .dlg-actions > .sj-back { display: none; }
+dialog.as-page .dlg-actions { flex-wrap: nowrap; }
+dialog.as-page .dlg-actions .sj-back { flex: none; min-width: 112px; order: -1; margin-right: auto; }
+dialog.as-page .dlg-actions .btn.primary, dialog.as-page .dlg-actions .btn[type="submit"] { flex: 1 1 auto; max-width: 420px; }
+dialog.as-page .dlg-actions .danger-ghost { flex: none; }
+.pol-dlg #f-prem { padding-right: 78px; }
+/* V327 */
+.sf-hint { margin: -4px 0 8px; font-size: 14.5px; }
+.sf-topics { margin: 0 0 14px; padding: 10px 12px; border-radius: var(--r); background: var(--blue-soft); font-size: 15.5px; }
+.sf-topics b { color: var(--head); font-weight: 600; }
+.pa-sum:empty { display: none; }
+.pl-save .pa-name { margin: 0 0 12px; }
+.pl-save .pa-name label { font-weight: 600; }
+/* V328 · "บันทึกผลการคุย" is one column on every screen: questions 1 → 2 → 3 from top to bottom, left aligned, one width that stays easy to read */
+#sfBox[data-sfk="list"] .sf-q { margin: 0 0 24px; }
+#sfBox[data-sfk="list"] .sf-q + .sf-q, #sfBox[data-sfk="list"] .sf-col + .sf-col { border-top: 0; }
+#sfBox[data-sfk="list"] .sf-qt { font-size: 19px; margin-bottom: 10px; }
+#sfBox[data-sfk="list"] .sf-hint { margin: -6px 0 10px; font-size: 15px; }
+#sfBox[data-sfk="list"] .sf-row3 .sf-opt { min-height: 52px; font-size: 18px; }
+#sfBox[data-sfk="list"] #sfAns .sf-opt { min-height: 60px; }
+#sfBox[data-sfk="list"] .pf-chips { gap: 10px; }
+#sfBox[data-sfk="list"] .sj-nav { margin-top: 8px; }
+/* V329 · one standard for every page of the sales path: full page width like the other pages, and the footer buttons are the same size (ย้อนกลับ left, the action right) */
+.sj-nav, .cf .step-nav, .gt-panel .step-nav, dialog.as-page .dlg-actions { display: flex; flex-wrap: nowrap; gap: 12px; justify-content: space-between; }
+.sj-nav > .btn, .cf .step-nav > .btn, .gt-panel .step-nav > .btn, dialog.as-page .dlg-actions > .btn:not(.danger-ghost) { flex: 1 1 0; min-width: 0; max-width: none; min-height: 52px; margin: 0; padding: 0 12px; font-size: 17px; justify-content: center; white-space: normal; line-height: 1.25; }
+.sj-nav .sf-go { max-width: none; margin-left: 0; }
+.sj-nav > .sj-back:only-child, .cf .step-nav > .btn:only-child, .gt-panel .step-nav > .btn:only-child { flex: 0 1 calc(50% - 6px); }
+.cf .step-nav > .btn:only-child:not(.sj-back), .gt-panel .step-nav > .btn:only-child:not(.sj-back) { margin-left: auto; }
+dialog.as-page .dlg-actions .sj-back { order: -1; margin-right: 0; min-width: 0; }
+dialog.as-page .dlg-actions > .danger-ghost { flex: none; }
+/* V330 · the prospect data form is one column on every screen; policies are typed in on the page */
+.sf-kn .sf-fields { display: block !important; }
+.sf-kn .kn-grid { display: block; }
+.req { color: var(--hot); }
+.sf-err { display: block; margin-top: 6px; color: var(--hot); font-size: 15px; font-weight: 600; }
+#kn_page[aria-invalid="true"] { border-color: var(--hot); }
+.sf-pols { margin-bottom: 18px; }
+.sf-pol { border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px 4px; margin: 8px 0 10px; background: var(--surface); }
+.sf-pol-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.sf-pol-h b { color: var(--head); font-size: 16px; }
+.sf-pol .field { margin-bottom: 10px; }
+.sf-pol-add { width: 100%; min-height: 48px; border-style: dashed; justify-content: center; }
+.sf-an .rc-card { margin: 0; border: 0; padding: 0; }
+.sf-an .kn-recs { margin-top: 14px; }
+/* V331 · no radio circle in the option buttons: the chosen one is shown by its border and background · question 3 in 3 columns like question 2 */
+.sf-opt { justify-content: center; text-align: center; }
+.sf-opt > span { min-width: 0; }
+.sf-ans3 .sf-opt { flex-direction: column; min-height: 72px; padding: 10px 8px; }
+.sf-ans3 .sf-opt small { font-size: 13.5px; line-height: 1.3; margin-top: 3px; }
+#sfBox[data-sfk="list"] #sfAns .sf-opt { min-height: 72px; }
+.sf-row2 .sf-opt { justify-content: center; }
+/* V331 · กรมธรรม์ที่มีอยู่: compact cards, 2 columns on iPad and desktop (บริษัทประกัน | ประเภทประกัน · ทุนประกัน | เบี้ยประกันต่อปี), 1 column on a phone */
+.sf-pol { padding: 10px 14px 12px; margin: 6px 0 8px; }
+.sf-pol-h { margin-bottom: 6px; min-height: 28px; }
+.sf-pol-g { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 14px; }
+@media (min-width: 700px) { .sf-pol-g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.sf-pol .field { margin: 0; }
+.sf-pol .field label { margin-bottom: 4px; font-size: 14.5px; }
+.sf-pol input, .sf-pol select { height: 46px; min-height: 46px; padding-top: 0; padding-bottom: 0; box-sizing: border-box; }
+.sf-pol-add { width: auto; min-height: 44px; padding: 0 18px; margin-top: 2px; border-style: dashed; }
+.sf-pol-del { min-height: 32px; padding: 0 4px; color: var(--hot); }
+.sf-pol .field { display: flex; flex-direction: column; gap: 4px; }
+.sf-pol .field label { margin: 0; line-height: 1.3; }
+.sf-pol .field input, .sf-pol .field select { margin: 0; }
+@media (max-width: 560px) { .sf-ans3 .sf-opt small { display: none; } .sf-ans3 .sf-opt { min-height: 56px; font-size: 16px; padding: 8px 4px; } .sf-ans3 .sf-opt b { word-break: keep-all; } #sfBox[data-sfk="list"] #sfAns .sf-opt { min-height: 56px; } }
+/* V332 · เสนอขาย · ไม่สนใจแล้ว */
+.sf-row4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.sf-row4 .sf-opt { margin: 0; min-height: 48px; padding: 8px 2px; font-size: 16px; }
+@media (max-width: 560px) { .sf-row4 .sf-opt { font-size: 14.5px; } }
+.sf-mini { margin: 6px 0 6px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+.sf-plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; } /* one column on every device, as the other stage forms */
+.sf-plan-g { margin-bottom: 8px; }
+.sf-plan-g .sf-wide { grid-column: 1 / -1; }
+.sf-plan .sf-pol-g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.sf-sum { margin: 4px 0 0; padding: 10px 12px; border-radius: var(--r); background: var(--green-soft); border: 1px solid var(--green); color: var(--on-green); font-size: 15.5px; }
+.sf-ext { width: 100%; min-height: 50px; justify-content: center; border: 2px solid var(--blue); color: var(--head); font-weight: 700; margin-top: 4px; }
+.sf-quote .sf-pol .field { display: flex; flex-direction: column; gap: 4px; }
+.sf-quote .sf-qt-g { margin-top: 4px; } /* V333 · เลขที่ใบเสนอขาย | เลขที่ใบคำขอ (2 columns from 700px, as the policy rows) */
+/* V334 · tap a reached step of the sales path to open its page · + เสนออีกแผน on the right */
+.sf-step { display: flex; align-items: center; gap: 7px; min-width: 0; min-height: 44px; margin: -8px 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; border-radius: 22px; }
+.sf-step:hover i, .sf-step:focus-visible i { box-shadow: 0 0 0 3px var(--cyan); }
+.sf-step b { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.sf-pr .sf-topics { margin: 0 0 10px; }
+/* V335 · บันทึกผลการคุย: the buttons of questions 2 and 3 are the same size as the chips of question 1 (the chip height, 15.5px, radius 10px, 1px border) */
+#sfBox[data-sfk="list"] .sf-row3 .sf-opt, #sfBox[data-sfk="list"] #sfAns .sf-opt { min-height: 44px; height: 44px; margin: 0; padding: 0 4px; border-radius: 10px; border-width: 1px; font-size: 15.5px; line-height: 1.2; flex-direction: row; white-space: nowrap; }
+#sfBox[data-sfk="list"] .sf-row3 .sf-opt b { font-weight: 400; word-break: keep-all; }
+#sfBox[data-sfk="list"] .sf-row3 .sf-opt[aria-pressed="true"] b { font-weight: 600; }
+#sfBox[data-sfk="list"] .sf-ans3 .sf-opt small { display: none; }
+/* V336 · ผลิตภัณฑ์ที่นำเสนอ 8 หมวด: 2 columns on phones, 4 from 700px · the add tile ends the list of plans */
+.sf-pcats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+@media (min-width: 700px) { .sf-pcats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sf-pcats .sf-opt { margin: 0; min-height: 46px; padding: 6px 6px; font-size: 15.5px; }
+.sf-plan-g select { width: 100%; min-height: 46px; font-size: 16px; }
+.sf-add-tile { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 56px; margin: 4px 0 6px; border: 2px dashed var(--cyan); border-radius: var(--r); background: var(--surface); color: var(--head); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+.sf-add-tile span { font-size: 22px; line-height: 1; }
+.sf-add-tile:hover, .sf-add-tile:focus-visible { background: var(--cyan-soft); }
+/* V339 · the numbers of the sales path are at least 44px to tap (the 100-user simulation found 32px on phones) */
+.sf-step { min-width: 44px; justify-content: center; }

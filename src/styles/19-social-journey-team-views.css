@@ -1,0 +1,37 @@
+/* V284 · "โพสต์วันนี้" */.soc-note { margin: 10px 0 0; font-size: 14.5px; }
+/* V284 test · journey */.cf-minor { display: grid; gap: 4px; margin-top: 8px; }
+.cf-minor-b { text-align: left; min-height: 44px; color: var(--head); font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
+.cf-minor-b[aria-pressed="true"] { font-weight: 700; }
+.cf-minor-b small { color: var(--muted); font-size: 14.5px; text-decoration: none; }
+.cf-more { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; }
+.cf-more > summary { min-height: 48px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; cursor: pointer; font-size: 16px; font-weight: 600; color: var(--head); }
+.cf-more > summary small { font-weight: 400; color: var(--muted); }
+.cf-more[open] { padding-bottom: 12px; }
+/* V284 · earlier meetings not yet recorded stay in sight */
+.late-meet { margin-top: 16px; }
+.late-meet .lm-h { margin: 0 0 8px; font-size: 17px; font-weight: 700; color: var(--hot); }
+/* V284 · team table: the name column wide enough on a tablet; the progress bar hidden on narrow screens (the number stays) */
+table.team th:first-child, table.team td:first-child { min-width: 200px; }
+@media (min-width:561px){table.team td:first-child b, table.team td:first-child strong, table.team td:first-child a, table.team th:first-child, table.cc-t tbody th { white-space: nowrap; }}
+.cc-more { margin-top: 8px; }
+/* V283 · one dropdown look: white box, soft rounded corners, light border, a wide thin chevron on the right */
+select, .field select, .sel, .view-row .sel, .vp-btn { min-height: 52px; border: 1.5px solid var(--line); border-radius: 16px; background-color: var(--surface); background-image: var(--ic-chev); background-repeat: no-repeat; background-position: right 18px center; background-size: 24px 24px; padding-right: 56px; }
+.vp-btn .vp-caret { display: none; }
+.vpick.open .vp-btn { border-color: var(--cyan); }
+/* V283 · ticking several people */
+.vp-person { cursor: pointer; }
+.vp-cb { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--line); border-radius: 7px; background: var(--surface); }
+.vp-cb svg { width: 18px; height: 18px; opacity: 0; color: #fff; }
+.vp-person[aria-selected="true"] { background: var(--cyan-soft); }
+.vp-person[aria-selected="true"] .vp-cb { background: var(--head); border-color: var(--head); }
+.vp-person[aria-selected="true"] .vp-cb svg { opacity: 1; color: var(--surface); }
+.vp-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.vp-foot .vp-n { flex: 1 1 auto; font-size: 15.5px; color: var(--muted); }
+.vp-foot .btn { min-height: 44px; }
+.vp-opt svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+/* V282 · team views *//* V281 · tap areas of about 44 px: names in lists and task cards get a taller hit area without moving anything on screen */
+.lc-name { padding-block: 8px; margin-block: -8px; }
+.tk-title.linkbtn { padding-block: 10px; margin-block: -10px; }
+.tk-tab,
+.sug-all { min-height: 44px; }
+.tk-tab small, .tasks-box .sec-tag, .target-slim .sec-tag, .target-slim small { font-size: 15px; }

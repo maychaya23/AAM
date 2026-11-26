@@ -1,0 +1,115 @@
+/* V137 · compact header on phones only: logo and the signed-in user in one row (tablet and desktop unchanged) */
+@media (max-width: 599px) {
+  .top { flex-wrap: nowrap; gap: 12px; padding-block: 8px; min-height: 60px; }
+  .brand { flex: none; margin-right: auto; gap: 0; }
+  .brand > div:last-child { display: none; }
+  .mark { width: 40px; height: 40px; font-size: 14.5px; }
+  .user { flex: 0 1 auto; min-width: 0; gap: 8px; }
+  .user .av { width: 34px; height: 34px; flex: none; }
+  .user .av svg { width: 19px; height: 19px; }
+  .user > div:last-child { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .user b { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15.5px; line-height: 1.3; }
+  .user .role-btn { min-height: 30px; font-size: 15px; }
+  .user .role-menu { max-width: 100%; position: static; }
+  .role-menu .demo-panel { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 64px); left: 12px; right: 12px; width: auto; max-height: calc(100vh - 150px); }
+}
+/* V138 · เพิ่มช่องทางติดต่อ and the five answers */
+.ct-sec { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ct-sec.done { border-color: var(--green); background: var(--green-soft); }
+.ct-sec-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 17px; color: var(--head); }
+.ct-sec .ct-go { min-height: 52px; font-size: 17px; }
+.ct-sec .ct-have { align-self: flex-start; min-height: 44px; }
+.ct-sec .ct-edit { align-self: flex-start; min-height: 36px; }
+.ct-ask { display: flex; flex-direction: column; gap: 10px; }
+.ct-ask > b { font-size: 16.5px; }
+.ct-ask .ct-btns { margin: 0; }
+/* the "เพิ่มเพื่อนใน LINE" button only: LINE's own green, so it is recognised at a glance */
+.btn.line-btn, .btn.line-btn:hover { background: #06C755; border-color: #06C755; color: #FFFFFF; font-weight: 700; }
+.btn.line-btn:hover { filter: brightness(.94); }
+.btn.line-btn:focus-visible { outline: 3px solid #04A548; outline-offset: 2px; }
+/* Call Program sits at the top right, level with the page title, on the home and list pages */
+.page-head.ph-top { flex-wrap: nowrap; align-items: flex-start; }
+.page-head.ph-top > div:first-child { min-width: 0; }
+.page-head.ph-top .head-actions { flex: none; }
+/* the two choices of each channel side by side, the same size */
+.ct-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.ct-pair .btn { min-height: 56px; padding: 8px 10px; font-size: 16px; line-height: 1.3; white-space: normal; text-align: center; justify-content: center; }
+.ct-pair .ct-have { align-self: stretch; }
+.ct-sec.done { flex-direction: row; align-items: center; gap: 10px; padding: 12px; background: #F1F8EC; border-color: #CFE5BF; }
+.ct-ico { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; }
+.ct-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ct-ico.ln { background: #06C755; color: #FFFFFF; }
+.ct-ico.ph { background: var(--blue-soft); color: var(--head); }
+.ct-done-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ct-done-t b { font-size: 17px; color: var(--head); }
+.ct-done-t span { font-size: 15px; color: #2E7D32; font-weight: 600; line-height: 1.35; }
+.ct-sec.done .ct-edit { align-self: center; }
+.ct-edit { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 6px; border: 0; border-radius: 10px; background: none; color: var(--head); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.ct-edit:hover { background: rgba(0, 88, 169, .08); }
+.ct-edit svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.page-head.ph-two .head-actions .btn { min-width: 176px; justify-content: center; }
+/* V247 · only Call Program at the top of "รายชื่อของฉัน": on a phone it sits beside the title instead of on a row of its own */
+@media (max-width: 599px) { .page-head.ph-two { flex-wrap: nowrap; align-items: center; gap: 12px; } .page-head.ph-two > div:first-child { min-width: 0; flex: 1 1 auto; } .page-head.ph-two .head-actions { width: auto; flex: none; margin: 0; } .page-head.ph-two .head-actions .btn { min-width: 0; padding: 0 14px; } }
+/* V151: LINE done = soft green, phone done = soft blue (two different rows, not two green boxes) */
+.ct-sec.done.ph { background: #EAF4FD; border-color: #BFDDF6; }
+.ct-sec.done.ph .ct-done-t span { color: var(--head); }
+.ct-sec.done.ph .ct-ico.ph { background: var(--head); color: #FFFFFF; }
+/* V159 · person page top: everything starts on the same left line as the picture and the cards; even spacing */.pp .pp-head, .pp-head { margin-bottom: 12px; }
+.pp-contact-row { gap: 8px; margin: 0 0 16px; }
+.pp-contact-row .btn.sm.ghost[data-act="addContact"] { padding-left: 0; padding-right: 8px; min-height: 36px; }
+.lc-btn.ghost-btn { background: var(--surface); color: var(--head); border-color: var(--line); }
+/* V162 · contact record: compact head, Thai date box, sticky buttons */
+.tc-head { padding: 8px 12px; gap: 10px; }
+.tc-head .av { width: 38px; height: 38px; }
+.tc-head b { font-size: 18px; line-height: 1.3; }
+.tc-head span { font-size: 15.5px; }
+.tc-sub { margin: 2px 0 0; font-size: 15.5px; }
+.tc-f .pf-chips { flex-wrap: wrap; }
+.tc-f .pf-chip { min-height: 46px; }
+.tc-fu { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 16px; }
+.tc-fu svg, .th-date svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+#tcPage .tc-f, #tcPage .field { margin-bottom: 16px; }
+#tcBody .tc-f, #tcBody .field { margin-bottom: 14px; }
+.field.tc-f > label.lbl { display: inline-block; margin-bottom: 8px; font-size: 15.5px; font-weight: 600; color: var(--head); }
+.th-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.th-date { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--head); font-size: 16px; cursor: pointer; }
+.th-date.set { border-color: var(--cyan); background: var(--cyan-soft); font-weight: 600; }
+.th-date input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.tc-clear { min-height: 44px; font-size: 15px; }
+.tc-when .req, .tc-f .req { color: var(--red, #c62828); font-size: 15px; }
+#tcBody textarea, #tcPage textarea { min-height: 84px; resize: vertical; }
+.tc-foot .btn, #dlgForm .dlg-actions .btn { min-height: 50px; font-size: 16.5px; }
+.tc-foot { position: sticky; bottom: 0; z-index: 4; background: var(--surface); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); margin-top: 6px; }
+@media (max-width: 1100px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) { .tc-foot { bottom: calc(66px + env(safe-area-inset-bottom)); padding-bottom: 12px; } }
+.btn[disabled] { opacity: .6; pointer-events: none; }
+.lc-flash { animation: lcFlash 1.6s ease-out 1; }
+@keyframes lcFlash { 0%, 40% { box-shadow: 0 0 0 3px var(--cyan); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (min-width: 761px) { dialog.sheet { max-width: 560px; } }
+/* V163 · Call Program */
+.cp-open { position: relative; }
+.cp-badge { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; margin-left: 8px; border-radius: 99px; background: var(--green); color: var(--on-green); font-size: 15px; font-weight: 700; line-height: 1; }
+.cp-dlg { position: relative; }
+.cp-dlg h2 { padding-right: 44px; }
+.dlg-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--blue-soft); color: var(--head); font-size: 20px; cursor: pointer; z-index: 2; }
+.cp-sub { margin: -4px 0 14px; color: var(--muted); font-size: 15px; }
+.cp-list { display: grid; gap: 12px; }
+.cp-row { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--surface); }
+.cp-row > div:first-child, .cp-row { }
+.cp-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center; }
+.cp-ico { width: 42px; height: 42px; border-radius: 50%; background: var(--cyan-soft); color: var(--head); display: grid; place-items: center; grid-row: span 1; }
+.cp-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.cp-who { display: flex; flex-direction: column; min-width: 0; }
+.cp-who b { font-size: 18px; color: var(--head); overflow-wrap: anywhere; }
+.cp-who span { font-size: 15px; color: var(--muted); }
+.cp-left { font-size: 15px; color: var(--muted); white-space: nowrap; margin-top: 2px; }
+.cp-left b { font-size: 17px; color: var(--head); font-variant-numeric: tabular-nums; }
+.cp-left.soon b { color: var(--hot); }
+.cp-st { font-size: 15px; font-weight: 600; color: var(--muted); white-space: nowrap; margin-top: 2px; }
+.cp-st.ok { color: var(--green); }
+.cp-acts { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.cp-acts .btn { min-height: 50px; font-size: 16.5px; justify-content: center; }
+.cp-row.done .cp-acts { grid-template-columns: 1fr; }
+.muted-row { opacity: .65; }
+.cp-empty { text-align: center; padding: 18px 8px; color: var(--muted); }
+.co-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -6px 0 14px; font-size: 15.5px; color: var(--muted); }
+@media (min-width: 761px) { dialog.sheet .cp-dlg, form.cp-dlg { min-width: min(520px, 90vw); } }

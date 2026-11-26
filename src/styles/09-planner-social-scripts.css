@@ -1,0 +1,28 @@
+/* V164 · plan result: goal line, four cards, weekly average */.tc-meet { display: block; min-height: 44px; margin: -4px 0 8px; padding: 0; border: 0; background: none; font-size: 15.5px; text-align: left; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* V167 · planner: one start box; plan cards with a clear way in */
+.plan-start { text-align: center; padding: 28px 20px 22px; }
+.plan-start .ps-ico { width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 50%; background: var(--cyan-soft); color: var(--head); display: grid; place-items: center; }
+.plan-start .ps-ico svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.9; }
+.plan-start h2 { margin: 0 0 8px; font-size: 22px; }
+.plan-start .lead { margin: 0 auto 18px; max-width: 420px; }
+.plan-start .ps-go { width: 100%; max-width: 360px; min-height: 52px; font-size: 17px; justify-content: center; }
+.mp-n { font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+.mp-goal { font-size: 15.5px; color: var(--muted); }
+.mp-goal b { color: var(--head); }
+.mp-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mp-go { color: var(--blue); font-weight: 600; font-size: 15.5px; white-space: nowrap; }
+.step-nav .btn[data-gact="new"] { min-height: 52px; font-size: 17px; }
+.pc-list { display: grid; gap: 10px; margin-top: 4px; }
+.pc-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 56px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font: inherit; text-align: left; cursor: pointer; }
+.pc-name { font-size: 17px; font-weight: 600; color: var(--head); min-width: 0; overflow-wrap: anywhere; }
+.pc-go { color: var(--blue); font-weight: 600; font-size: 15.5px; white-space: nowrap; }
+#dlgForm .tc-head { margin-bottom: 14px; }
+/* V171 · social post of the day *//* V174 · สคริปต์ช่วยขาย */
+.sc-page { max-width: none; }
+/* V177 · monthly plan: month + FYP → tip → 4 boxes in a row *//* V178 · planner */
+.wd-btn { gap: 6px; min-height: 44px; }
+.wd-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; }
+.pt-risk { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mp-card.off { opacity: .6; }
+/* V179 · FYP ปัจจุบัน editable */
+.fy-note { margin: 6px 0 0; font-size: 15px; }

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'no install: static prototype'",
+  "buildCommand": "echo 'prebuilt: dist/index.html (python3 tools/build.py runs locally before each release)'",
+  "outputDirectory": "dist",
+  "cleanUrls": true
+}

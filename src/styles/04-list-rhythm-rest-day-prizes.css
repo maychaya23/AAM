@@ -1,0 +1,85 @@
+/* V248 · "รายชื่อของฉัน": one even rhythm between blocks (16px), nothing touching */
+.src-panel + .list-tools { margin-top: 16px; }
+.list-tools + .bday-row { margin: -4px 0 16px; }
+.page-head.ph-two { margin-bottom: 16px; }
+.page-head.ph-two + .list-pipe { margin-top: 0; }
+.list-pipe .pipe-hint { margin-top: 16px; }
+.src-panel .src-row { padding-top: 8px; padding-bottom: 8px; }
+@media (max-width: 599px) { .page-head.ph-two p { font-size: 15px; } .list-pipe .pipe { gap: 10px; } } /* the action sits on the right, also when it wraps */.celebrate .confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cel-card { position: relative; width: min(440px, 100%); background: var(--surface); border-radius: 20px; padding: 28px 24px 22px; text-align: center; box-shadow: 0 24px 60px rgba(0, 30, 60, .35); display: flex; flex-direction: column; gap: 10px; animation: pop .35s ease-out; }
+@keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.medal { width: 104px; height: 104px; margin: -70px auto 4px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #E4F28E, var(--green) 60%, #8FA800); border: 6px solid var(--surface); box-shadow: 0 0 0 4px var(--cyan); display: grid; place-items: center; }
+.medal span { font-family: var(--font-display); font-weight: 700; font-size: 34px; color: var(--on-green); }
+.cel-card h2 { font-size: 24px; }
+.cel-sub { margin: 0; font-size: 17px; }
+.cel-prog { display: flex; flex-direction: column; gap: 6px; font-size: 15.5px; color: var(--muted); }
+.cel-team { margin: 0; font-weight: 600; color: var(--head); background: var(--cyan-soft); border-radius: 10px; padding: 8px 12px; }
+.cel-btns { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.cel-btns .btn { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .cel-card { animation: none; } }
+
+
+/* rest-day calendar */
+/* prize wheel */
+.wheel-card { padding-top: 22px; }
+.toast { white-space: pre-line; }
+.home-find { display: flex; flex-direction: column; gap: 8px; }
+.home-find input { min-height: var(--tap); border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; background: var(--surface); font-size: 17px; width: 100%; box-sizing: border-box; }
+.home-find .find-rows { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 12px; }
+.find-none { margin: 0 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gift-box { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; cursor: pointer; margin: 2px auto 0; padding: 4px 18px 8px; border-radius: 20px; color: var(--muted); font: inherit; -webkit-tap-highlight-color: transparent; }
+.gift-box small { font-size: 16px; font-weight: 700; color: var(--head); }
+.gift-box:focus { outline: none; }
+.gift-box:focus-visible small { text-decoration: underline; text-underline-offset: 4px; }
+/* V336 · 3D gift box in the colours of the prize wheel; idle: floats and twinkles · opening: shake, lid off, light, then the prize */
+.gb { width: min(190px, 52vw); height: auto; display: block; overflow: visible; }
+.gb g, .gb path, .gb circle, .gb ellipse { transform-box: fill-box; transform-origin: center; }
+.gb-all { animation: gbFloat 2.4s ease-in-out infinite; }
+.gb-shadow { animation: gbShadow 2.4s ease-in-out infinite; }
+.gb-glow { animation: gbPulse 2.4s ease-in-out infinite; }
+.gb-lid { animation: gbPeek 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.gb-spark path { animation: gbTwinkle 1.8s ease-in-out infinite; }
+@keyframes gbFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes gbShadow { 0%, 100% { transform: scaleX(1); opacity: .18; } 50% { transform: scaleX(.86); opacity: .12; } }
+@keyframes gbPulse { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.04); } }
+@keyframes gbPeek { 0%, 70%, 100% { transform: translateY(0) rotate(0); } 78% { transform: translateY(-6px) rotate(-3deg); } 86% { transform: translateY(-2px) rotate(2deg); } }
+@keyframes gbTwinkle { 0%, 100% { opacity: .25; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.1); } }
+.gift-box.opening small { visibility: hidden; }
+.gift-box.opening .gb-all { animation: gbShake .55s ease-in-out; }
+.gift-box.opening .gb-lid { animation: gbLidOff .7s .5s cubic-bezier(.2, .7, .3, 1) forwards; }
+.gift-box.opening .gb-glow { animation: gbBurst .9s .55s ease-out forwards; }
+.gift-box.opening .gb-rays { animation: gbRays .8s .6s ease-out forwards; }
+@keyframes gbShake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-7deg) scale(1.04); } 40% { transform: rotate(6deg) scale(1.07); } 60% { transform: rotate(-5deg) scale(1.08); } 80% { transform: rotate(4deg) scale(1.08); } }
+@keyframes gbLidOff { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(46px, -120px) rotate(32deg); opacity: 0; } }
+@keyframes gbBurst { 0% { transform: scale(.9); opacity: .8; } 60% { transform: scale(1.35); opacity: 1; } 100% { transform: scale(1.5); opacity: .5; } }
+@keyframes gbRays { 0% { opacity: 0; transform: scale(.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: scale(1.25); } }
+.gb-won { position: relative; display: grid; place-items: center; width: 150px; height: 150px; margin: 4px auto 0; }
+.gb-won-glow { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(127, 211, 245, .85) 0, rgba(0, 174, 239, .28) 50%, rgba(188, 214, 49, 0) 70%); animation: gbPulse 2.4s ease-in-out infinite; }
+.gb-won .pz-big { position: relative; font-size: 84px; }
+.pz-pop { animation: gbPop .6s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes gbPop { 0% { transform: translateY(40px) scale(.2); opacity: 0; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gb *, .gift-box.opening *, .pz-pop, .gb-won-glow { animation: none !important; } }
+.stamps { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 10px; }
+.stamps .lbl { font-size: 15px; color: var(--muted); }
+.wheel-wrap { position: relative; width: min(300px, 72vw); margin: 10px auto 12px; }
+.wheel-rot { transition: transform 4.2s cubic-bezier(.15, .7, .2, 1); }
+.wheel-rot svg { display: block; width: 100%; height: auto; }
+.wheel-pointer { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 30px solid var(--head); z-index: 2; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .25)); }
+.wheel-res { min-height: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 8px; }
+.wheel-res b { font-size: 19px; color: var(--head); }
+.wheel-res span { font-size: 15.5px; color: var(--muted); }
+.wheel-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin-top: 12px; text-align: left; font-size: 15.5px; }
+.wheel-legend small { color: var(--muted); font-size: 14.5px; }
+.pz-big { font-size: 46px; line-height: 1; }
+@media (max-width: 560px) { .prize .panel-head .btn { width: 100%; } }
+
+/* V345 · wheel result: ยินดีด้วย → the prize picture → คุณได้รับ … → where to collect → 2 buttons */
+.wheel-card.done { padding-top: 26px; }
+.wheel-card.done .wheel-res { gap: 6px; margin: 0 0 14px; }
+.wheel-res .wr-hi { font-size: 24px; color: var(--head); }
+.wheel-res .wr-pic { font-size: 96px; line-height: 1.1; margin: 6px 0 4px; filter: drop-shadow(0 6px 10px rgba(0, 88, 169, .18)); }
+.wheel-res .wr-name { font-size: 20px; color: var(--head); text-align: center; }
+.wheel-res .wr-where { font-size: 15.5px; color: var(--muted); text-align: center; }
+.wheel-card.done .cel-btns { display: flex; flex-direction: column; gap: 10px; }
+.wheel-card.done .cel-btns .btn { width: 100%; justify-content: center; min-height: 52px; }

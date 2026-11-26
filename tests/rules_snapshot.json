@@ -1,0 +1,2127 @@
+{
+ "listed_greet_interested": [
+  "สนใจ · เปลี่ยนเป็นผู้มุ่งหวัง",
+  {
+   "listed": false,
+   "stage": 0,
+   "ended": false,
+   "status": "yes",
+   "hist": [
+    0
+   ],
+   "agreed": false,
+   "noAnswer": 0,
+   "later": 0,
+   "offers": [],
+   "tasks": [],
+   "evs": [],
+   "act": [
+    "call",
+    "สนใจ · เปลี่ยนเป็นผู้มุ่งหวัง",
+    "n1"
+   ]
+  }
+ ],
+ "prospect_needs_done": [
+  [
+   "meet",
+   "call",
+   "keep"
+  ],
+  {
+   "listed": false,
+   "stage": 1,
+   "ended": false,
+   "status": "yes",
+   "hist": [
+    0,
+    1
+   ],
+   "agreed": false,
+   "noAnswer": 0,
+   "later": 0,
+   "offers": [],
+   "tasks": [
+    [
+     "2026-11-02",
+     "appt",
+     "ไปพบตามนัด พี่ต้อม ร้านกาแฟ"
+    ]
+   ],
+   "evs": [
+    [
+     "2026-11-02",
+     "11:00",
+     "meet"
+    ]
+   ],
+   "act": [
+    "stage",
+    "ย้ายไปขั้น วิเคราะห์ข้อมูล (เข้าใจความต้องการแล้ว)",
+    ""
+   ]
+  }
+ ],
+ "prospect_meet": [
+  "สนใจ · นัดพบ",
+  {
+   "listed": false,
+   "stage": 0,
+   "ended": false,
+   "status": "yes",
+   "hist": [
+    0
+   ],
+   "agreed": false,
+   "noAnswer": 0,
+   "later": 0,
+   "offers": [],
+   "tasks": [],
+   "evs": [
+    [
+     "2026-11-02",
+     "11:00",
+     "meet"
+    ],
+    [
+     "2026-11-05",
+     "14:00",
+     "meet"
+    ]
+   ],
+   "act": [
+    "call",
+    "สนใจ · นัดพบ",
+    ""
+   ]
+  }
+ ],
+ "analysis_present_think": [
+  "สนใจ · เสนอแผนแล้ว · A 20,000/ปี (ขอคิดก่อน)",
+  {
+   "listed": false,
+   "stage": 2,
+   "ended": false,
+   "status": "yes",
+   "hist": [
+    0,
+    1,
+    2
+   ],
+   "agreed": false,
+   "noAnswer": 0,
+   "later": 0,
+   "offers": [
+    [
+     1,
+     "think"
+    ]
+   ],
+   "tasks": [
+    [
+     "2026-11-05",
+     "callback",
+     "ติดตามคำตอบหลังเสนอขาย"
+    ]
+   ],
+   "evs": [],
+   "act": [
+    "step",
+    "สนใจ · เสนอแผนแล้ว · A 20,000/ปี (ขอคิดก่อน)",
+    ""
+   ]
+  }
+ ],
+ "analysis_present_yes_skips": [
+  "สนใจ · เสนอแผนแล้ว · A 20,000/ปี (ตกลง)",
+  {
+   "listed": false,
+   "stage": 3,
+   "ended": false,
+   "status": "yes",
+   "hist": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "agreed": true,
+   "noAnswer": 0,
+   "later": 0,
+   "offers": [
+    [
+     1,
+     "yes"
+    ]
+   ],
+   "tasks": [],
+   "evs": [],
+   "act": [
+    "step",
+    "สนใจ · เสนอแผนแล้ว · A 20,000/ปี (ตกลง)",
+    ""
+   ]
+  }
+ ],
+ "present_think": [
+  "สนใจ · ขอพิจารณาเพิ่ม",
+  {
+   "listed": false,
+   "stage": 2,
+   "ended": false,
+   "status": "yes",
+   "hist": [
+    0,
+    1,
+    2
+   ],
+   "agreed": false,
+   "noAnswer": 0,
+   "later": 0,
+   "offers": [
+    [
+     1,
+     "think"
+    ]
+   ],
+   "tasks": [
+    [
+     "2026-11-06",
+     "callback",
+     "ติดตามคำตอบหลังเสนอขาย"
+    ]
+   ],
+   "evs": [],
+   "act": [
+    "call",
+    "สนใจ · ขอพิจารณาเพิ่ม",
+    ""
+   ]
+  }
+ ],
+ "present_again": [
+  "สนใจ · นัดคุยอีกครั้ง",
+  {
+   "listed": false,
+   "stage": 2,
+   "ended": false,
+   "status": "yes",
+   "hist": [
+    0,
+    1,
+    2
+   ],
+   "agreed": false,
+   "noAnswer": 0,
+   "later": 0,
+   "offers": [
+    [
+     1,
+     "think"
+    ]
+   ],
+   "tasks": [],
+   "evs": [
+    [
+     "2026-11-06",
+     "15:00",
+     "present"
+    ]
+   ],
+   "act": [
+    "call",
+    "สนใจ · นัดคุยอีกครั้ง",
+    ""
+   ]
+  }
+ ],
+ "present_agree": [
+  "สนใจ · ผู้มุ่งหวังตกลง · บีแอลเอ แฮปปี้ เฮลธ์ พรีเมียร์",
+  {
+   "listed": false,
+   "stage": 3,
+   "ended": false,
+   "status": "yes",
+   "hist": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "agreed": true,
+   "noAnswer": 0,
+   "later": 0,
+   "offers": [
+    [
+     1,
+     "yes"
+    ]
+   ],
+   "tasks": [],
+   "evs": [],
+   "act": [
+    "call",
+    "สนใจ · ผู้มุ่งหวังตกลง · บีแอลเอ แฮปปี้ เฮลธ์ พรีเมียร์",
+    ""
+   ]
+  }
+ ],
+ "busy": [
+  "ไม่สะดวกคุย",
+  {
+   "listed": false,
+   "stage": 2,
+   "ended": false,
+   "status": "yes",
+   "hist": [
+    0,
+    1,
+    2
+   ],
+   "agreed": false,
+   "noAnswer": 0,
+   "later": 0,
+   "offers": [
+    [
+     1,
+     "think"
+    ]
+   ],
+   "tasks": [
+    [
+     "2026-11-04",
+     "callback",
+     "ครั้งก่อนไม่สะดวกคุย · ติดต่อใหม่วันนี้"
+    ]
+   ],
+   "evs": [],
+   "act": [
+    "call",
+    "ไม่สะดวกคุย",
+    ""
+   ]
+  }
+ ],
+ "noanswer": [
+  "ยังไม่ตอบกลับ",
+  {
+   "listed": false,
+   "stage": 0,
+   "ended": false,
+   "status": "yes",
+   "hist": [
+    0
+   ],
+   "agreed": false,
+   "noAnswer": 1,
+   "later": 0,
+   "offers": [],
+   "tasks": [],
+   "evs": [
+    [
+     "2026-11-02",
+     "11:00",
+     "meet"
+    ]
+   ],
+   "act": [
+    "call",
+    "ยังไม่ตอบกลับ",
+    ""
+   ]
+  }
+ ],
+ "later_three_times_ends": [
+  [
+   "ยังไม่สนใจตอนนี้ ครั้งที่ 1 จาก 3 (ติดต่อใหม่ 2 ธ.ค.)",
+   "ยังไม่สนใจตอนนี้ ครั้งที่ 2 จาก 3 (ติดต่อใหม่ 2 ธ.ค.)",
+   "ปฏิเสธ (ยังไม่สนใจครบ 3 ครั้ง)"
+  ],
+  {
+   "listed": false,
+   "stage": 0,
+   "ended": true,
+   "status": "no",
+   "hist": [
+    0,
+    5
+   ],
+   "agreed": false,
+   "noAnswer": 0,
+   "later": 3,
+   "offers": [],
+   "tasks": [],
+   "evs": [
+    [
+     "2026-11-02",
+     "11:00",
+     "meet"
+    ]
+   ],
+   "act": [
+    "call",
+    "ปฏิเสธ (ยังไม่สนใจครบ 3 ครั้ง)",
+    ""
+   ]
+  }
+ ],
+ "refuse": [
+  "ปฏิเสธ (ไม่มีงบ)",
+  {
+   "listed": false,
+   "stage": 1,
+   "ended": true,
+   "status": "no",
+   "hist": [
+    0,
+    1,
+    5
+   ],
+   "agreed": false,
+   "noAnswer": 0,
+   "later": 0,
+   "offers": [],
+   "tasks": [],
+   "evs": [],
+   "act": [
+    "call",
+    "ปฏิเสธ (ไม่มีงบ)",
+    ""
+   ]
+  }
+ ],
+ "one_followup_per_person": [
+  [
+   "2026-11-09",
+   "callback",
+   "b"
+  ]
+ ],
+ "purge_declined_after_30_days": {
+  "gone": true,
+  "actsKept": true,
+  "tasks": 0,
+  "events": 0
+ },
+ "purge_keeps_recent": {
+  "kept": true,
+  "purgeAt": "2026-11-09"
+ },
+ "planner_chain": [
+  [
+   "a1",
+   {
+    "closes": 10,
+    "presents": 15,
+    "appts": 19,
+    "contacts": 95
+   },
+   {
+    "closes": 24,
+    "presents": 35,
+    "appts": 44,
+    "contacts": 220
+   }
+  ],
+  [
+   "a10",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a11",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a12",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a13",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a14",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a15",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a16",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a17",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a18",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a19",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a2",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a20",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a21",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a22",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a23",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a24",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a25",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a26",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a27",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a28",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a29",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a3",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a30",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a31",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a32",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a33",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a34",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a35",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a36",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a37",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a38",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a39",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a4",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a40",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a41",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a42",
+   {
+    "closes": 10,
+    "presents": 20,
+    "appts": 34,
+    "contacts": 227
+   },
+   {
+    "closes": 24,
+    "presents": 48,
+    "appts": 80,
+    "contacts": 534
+   }
+  ],
+  [
+   "a43",
+   {
+    "closes": 10,
+    "presents": 50,
+    "appts": 77,
+    "contacts": 257
+   },
+   {
+    "closes": 24,
+    "presents": 120,
+    "appts": 185,
+    "contacts": 617
+   }
+  ],
+  [
+   "a44",
+   {
+    "closes": 10,
+    "presents": 20,
+    "appts": 50,
+    "contacts": 200
+   },
+   {
+    "closes": 24,
+    "presents": 48,
+    "appts": 120,
+    "contacts": 480
+   }
+  ],
+  [
+   "a45",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a46",
+   {
+    "closes": 10,
+    "presents": 19,
+    "appts": 30,
+    "contacts": 100
+   },
+   {
+    "closes": 24,
+    "presents": 44,
+    "appts": 68,
+    "contacts": 227
+   }
+  ],
+  [
+   "a47",
+   {
+    "closes": 10,
+    "presents": 20,
+    "appts": 40,
+    "contacts": 134
+   },
+   {
+    "closes": 24,
+    "presents": 48,
+    "appts": 96,
+    "contacts": 320
+   }
+  ],
+  [
+   "a48",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a49",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a5",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a6",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a7",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a8",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "a9",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m1",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m10",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m11",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m12",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m13",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m14",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m15",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m16",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m1x",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m1y",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m1z",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m2",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m2x",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m3",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m4",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m5",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m6",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m7",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m8",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "m9",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "tm1",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "tm11",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "tm13",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "tm15",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "tm1b",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "tm3",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "tm5",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "tm7",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ],
+  [
+   "tm9",
+   {
+    "closes": 10,
+    "presents": 34,
+    "appts": 57,
+    "contacts": 190
+   },
+   {
+    "closes": 24,
+    "presents": 80,
+    "appts": 134,
+    "contacts": 447
+   }
+  ]
+ ],
+ "planner_goals": [
+  [
+   "a1",
+   []
+  ],
+  [
+   "a10",
+   []
+  ],
+  [
+   "a11",
+   []
+  ],
+  [
+   "a12",
+   []
+  ],
+  [
+   "a13",
+   []
+  ],
+  [
+   "a14",
+   []
+  ],
+  [
+   "a15",
+   []
+  ],
+  [
+   "a16",
+   []
+  ],
+  [
+   "a17",
+   []
+  ],
+  [
+   "a18",
+   []
+  ],
+  [
+   "a19",
+   []
+  ],
+  [
+   "a2",
+   [
+    {
+     "g": "ga22026",
+     "have": 520000,
+     "gap": 80000,
+     "total": {
+      "closes": 2,
+      "presents": 7,
+      "appts": 12,
+      "contacts": 40
+     },
+     "wd": 44,
+     "perDay": 1,
+     "level": "ok",
+     "months": [
+      [
+       "2026-11-01",
+       38182,
+       1,
+       3,
+       4,
+       14,
+       105
+      ],
+      [
+       "2026-12-01",
+       41818,
+       1,
+       4,
+       8,
+       26,
+       115
+      ]
+     ]
+    },
+    {
+     "g": "gsa220261001",
+     "have": 0,
+     "gap": 200000,
+     "total": {
+      "closes": 4,
+      "presents": 14,
+      "appts": 24,
+      "contacts": 80
+     },
+     "wd": 44,
+     "perDay": 2,
+     "level": "ok",
+     "months": [
+      [
+       "2026-11-01",
+       95455,
+       2,
+       6,
+       11,
+       35,
+       105
+      ],
+      [
+       "2026-12-01",
+       104545,
+       2,
+       8,
+       13,
+       45,
+       115
+      ]
+     ]
+    },
+    {
+     "g": "gsa220260101",
+     "have": 520000,
+     "gap": 0,
+     "total": {
+      "closes": 0,
+      "presents": 0,
+      "appts": 0,
+      "contacts": 0
+     },
+     "wd": 0,
+     "perDay": 0,
+     "level": "done",
+     "months": []
+    }
+   ]
+  ],
+  [
+   "a20",
+   []
+  ],
+  [
+   "a21",
+   []
+  ],
+  [
+   "a22",
+   []
+  ],
+  [
+   "a23",
+   []
+  ],
+  [
+   "a24",
+   []
+  ],
+  [
+   "a25",
+   []
+  ],
+  [
+   "a26",
+   []
+  ],
+  [
+   "a27",
+   []
+  ],
+  [
+   "a28",
+   []
+  ],
+  [
+   "a29",
+   []
+  ],
+  [
+   "a3",
+   [
+    {
+     "g": "ga32026",
+     "have": 250000,
+     "gap": 250000,
+     "total": {
+      "closes": 5,
+      "presents": 17,
+      "appts": 29,
+      "contacts": 97
+     },
+     "wd": 44,
+     "perDay": 3,
+     "level": "ok",
+     "months": [
+      [
+       "2026-11-01",
+       119318,
+       2,
+       8,
+       13,
+       44,
+       105
+      ],
+      [
+       "2026-12-01",
+       130682,
+       3,
+       9,
+       16,
+       53,
+       115
+      ]
+     ]
+    }
+   ]
+  ],
+  [
+   "a30",
+   []
+  ],
+  [
+   "a31",
+   []
+  ],
+  [
+   "a32",
+   []
+  ],
+  [
+   "a33",
+   []
+  ],
+  [
+   "a34",
+   []
+  ],
+  [
+   "a35",
+   []
+  ],
+  [
+   "a36",
+   []
+  ],
+  [
+   "a37",
+   []
+  ],
+  [
+   "a38",
+   []
+  ],
+  [
+   "a39",
+   []
+  ],
+  [
+   "a4",
+   []
+  ],
+  [
+   "a40",
+   []
+  ],
+  [
+   "a41",
+   []
+  ],
+  [
+   "a42",
+   [
+    {
+     "g": "ga422026",
+     "have": 90000,
+     "gap": 310000,
+     "total": {
+      "closes": 7,
+      "presents": 14,
+      "appts": 24,
+      "contacts": 160
+     },
+     "wd": 44,
+     "perDay": 4,
+     "level": "ok",
+     "months": [
+      [
+       "2026-11-01",
+       147955,
+       3,
+       6,
+       10,
+       66,
+       105
+      ],
+      [
+       "2026-12-01",
+       162045,
+       4,
+       8,
+       14,
+       94,
+       115
+      ]
+     ]
+    }
+   ]
+  ],
+  [
+   "a43",
+   [
+    {
+     "g": "gsa4320260701",
+     "have": 0,
+     "gap": 150000,
+     "total": {
+      "closes": 3,
+      "presents": 15,
+      "appts": 24,
+      "contacts": 80
+     },
+     "wd": 0,
+     "perDay": 0,
+     "level": "nowd",
+     "months": []
+    }
+   ]
+  ],
+  [
+   "a44",
+   []
+  ],
+  [
+   "a45",
+   []
+  ],
+  [
+   "a46",
+   [
+    {
+     "g": "gsa4620261201",
+     "have": 0,
+     "gap": 120000,
+     "total": {
+      "closes": 3,
+      "presents": 6,
+      "appts": 10,
+      "contacts": 34
+     },
+     "wd": 23,
+     "perDay": 2,
+     "level": "ok",
+     "months": [
+      [
+       "2026-12-01",
+       120000,
+       3,
+       6,
+       10,
+       34,
+       115
+      ]
+     ]
+    }
+   ]
+  ],
+  [
+   "a47",
+   []
+  ],
+  [
+   "a48",
+   []
+  ],
+  [
+   "a49",
+   []
+  ],
+  [
+   "a5",
+   []
+  ],
+  [
+   "a6",
+   []
+  ],
+  [
+   "a7",
+   []
+  ],
+  [
+   "a8",
+   []
+  ],
+  [
+   "a9",
+   []
+  ],
+  [
+   "m1",
+   [
+    {
+     "g": "gm12026",
+     "have": 600000,
+     "gap": 200000,
+     "total": {
+      "closes": 4,
+      "presents": 14,
+      "appts": 24,
+      "contacts": 80
+     },
+     "wd": 44,
+     "perDay": 2,
+     "level": "ok",
+     "months": [
+      [
+       "2026-11-01",
+       95455,
+       2,
+       6,
+       11,
+       35,
+       105
+      ],
+      [
+       "2026-12-01",
+       104545,
+       2,
+       8,
+       13,
+       45,
+       115
+      ]
+     ]
+    }
+   ]
+  ],
+  [
+   "m10",
+   []
+  ],
+  [
+   "m11",
+   []
+  ],
+  [
+   "m12",
+   []
+  ],
+  [
+   "m13",
+   []
+  ],
+  [
+   "m14",
+   []
+  ],
+  [
+   "m15",
+   []
+  ],
+  [
+   "m16",
+   []
+  ],
+  [
+   "m1x",
+   []
+  ],
+  [
+   "m1y",
+   []
+  ],
+  [
+   "m1z",
+   []
+  ],
+  [
+   "m2",
+   []
+  ],
+  [
+   "m2x",
+   []
+  ],
+  [
+   "m3",
+   []
+  ],
+  [
+   "m4",
+   []
+  ],
+  [
+   "m5",
+   []
+  ],
+  [
+   "m6",
+   []
+  ],
+  [
+   "m7",
+   []
+  ],
+  [
+   "m8",
+   []
+  ],
+  [
+   "m9",
+   []
+  ],
+  [
+   "tm1",
+   []
+  ],
+  [
+   "tm11",
+   []
+  ],
+  [
+   "tm13",
+   []
+  ],
+  [
+   "tm15",
+   []
+  ],
+  [
+   "tm1b",
+   []
+  ],
+  [
+   "tm3",
+   []
+  ],
+  [
+   "tm5",
+   []
+  ],
+  [
+   "tm7",
+   []
+  ],
+  [
+   "tm9",
+   []
+  ]
+ ]
+}

@@ -1,0 +1,30 @@
+/* ---------- V291 · Activity Planner pages 1 → 2 → 3 ---------- */.pl-h { margin: 0; font-size: 22px; color: var(--head); }
+.pl-q { margin-top: 18px; }
+.pl-ql { display: block; font-weight: 700; font-size: 17px; margin-bottom: 8px; color: var(--fg); }
+.pl-ql small { font-weight: 500; color: var(--muted); font-size: 14.5px; }
+.pl-form .goal-input { font-size: 22px; font-weight: 700; }
+.pl-form .fy-note { margin: 8px 0 0; }
+.pl-form .gp-end .quick { align-items: center; }
+.pl-form .gp-endd { min-height: 44px; border-radius: 10px; border-width: 1.5px; font-size: 15.5px; }
+.pl-res > .panel, .pl-res > .banner { margin-bottom: 12px; }
+.pl-sh { margin: 0 0 12px; font-size: 18px; }
+.pl-sh small { font-size: 15px; font-weight: 500; color: var(--muted); }
+.pl-note { margin: 10px 0 0; font-size: 14.5px; }
+.pl-save .gp-name { margin: 0; }
+/* page 3 */.pl-line { margin: 6px 0 0; font-size: 15px; }
+.pt-page > .pl-names { margin: 0 0 12px; }
+
+.pl-form .goal-input { font-size: 22px; font-weight: 700; }
+.pl-form .fy-note { margin: 8px 0 0; }
+.pl-form .gp-end .quick { align-items: center; }
+.pl-form .gp-endd { min-height: 44px; border-radius: 10px; border-width: 1.5px; font-size: 15.5px; }
+.pl-res > .panel, .pl-res > .banner { margin-bottom: 12px; }
+.pl-sh { margin: 0 0 12px; font-size: 18px; }
+.pl-sh small { font-size: 15px; font-weight: 500; color: var(--muted); }
+.pl-note { margin: 10px 0 0; font-size: 14.5px; }
+.pl-save .gp-name { margin: 0; }
+/* page 3 */.pl-line { margin: 6px 0 0; font-size: 15px; }
+.pt-page > .pl-names { margin: 0 0 12px; }
+
+/* ---------- V291 · home shortcuts: เพิ่มรายชื่อ · สร้างลิงค์/รูปภาพ (company system) ---------- */.pl-form .goal-input { display: block; width: 100%; min-height: 56px; padding: 0 14px; border: 1.5px solid var(--cyan); border-radius: 12px; background: var(--surface); color: var(--fg); }
+.gp-res.pl-res { border-top: 0; padding-top: 0; margin-top: 0; }
