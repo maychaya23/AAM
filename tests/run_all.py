@@ -22,10 +22,11 @@ STEPS = [
     ("ชีวิตดี 4 ด้าน (flow B, V309–V313)", [sys.executable, os.path.join(T, "life_check.py")]),
     ("ลิงก์สำรวจ 4 บัญชีชีวิต + แหล่งที่มาการ์ด (V341)", [sys.executable, os.path.join(T, "lw_link.py")]),
     ("สำรวจ 4 บัญชีชีวิต ทีละด้าน (V345)", [sys.executable, os.path.join(T, "lw_parts.py")]),
-    ("media · review · team dashboard", [sys.executable, os.path.join(T, "media_review_dash.py")]),
+    ("review · team dashboard", [sys.executable, os.path.join(T, "media_review_dash.py")]),
     ("Admin 3 หน้า · คลังของรางวัล (V352)", [sys.executable, os.path.join(T, "admin_prizes.py")]),
     ("เส้นทางการขายบนหน้าหลัก (V355)", [sys.executable, os.path.join(T, "home_pipe.py")]),
     ("ข้อมูลรายชื่อตามอุปกรณ์ · ตัวกรอง · ตาราง (V356)", [sys.executable, os.path.join(T, "v356.py")]),
+    ("ข้อมูลจำลอง · ความสอดคล้องเมื่อเพิ่ม แก้ ลบ (V358)", [sys.executable, os.path.join(T, "v358.py")]),
 ]
 if "--full" in sys.argv:
     STEPS.append(("smoke: every page × role × device", [sys.executable, os.path.join(T, "smoke.py")]))

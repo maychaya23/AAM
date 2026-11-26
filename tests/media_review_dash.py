@@ -1,14 +1,10 @@
-"""V292 · สร้างสื่อประชาสัมพันธ์ (go to the company system, come back, record the channels) · yearly policy review ·
+"""Yearly policy review ·
 team dashboard (periods, today's tasks, sales path by team and person) · the same layout on phone, tablet and desktop."""
 import asyncio, json
 from helpers import *
 
 SETNOI = """(k)=>{const S=JSON.parse(localStorage.getItem(k));const p=S.prospects.find(x=>x.name==='ป้าหน่อย ข้างบ้าน');p.policies[0].issuedAt='2025-11-25';p.policies.forEach(x=>{x.delivered=x.delivered||'2025-11-30'});localStorage.setItem(k,JSON.stringify(S))}"""
-SETURL = "(k)=>{const S=JSON.parse(localStorage.getItem(k));S.cfg=S.cfg||{off:{},campaigns:[]};S.cfg.mediaUrl='https://example.com/media';localStorage.setItem(k,JSON.stringify(S))}"
 
-
-def soc(st):
-    return [t for t in st["tasks"] if t["kind"] == "social" and t["agentId"] == "a1" and t["date"] == "2026-11-02"][0]
 
 
 async def main():
@@ -16,30 +12,6 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         ctx, pg = await open_app(b, "2026-11-02", touch=True)
-        # ---- สร้างสื่อประชาสัมพันธ์
-        card = pg.locator('.tk-card:has-text("สร้างสื่อประชาสัมพันธ์")')
-        C.ok(await card.count() == 1 and "สร้างสื่อ" in await card.inner_text(), "home: card สร้างสื่อประชาสัมพันธ์ · สร้างสื่อ")
-        C.ok(not await pg.locator(".hm-tiles").count() and await pg.locator('#main [data-act="addProspect"]').count() == 1, "home: V291 tiles gone, เพิ่มรายชื่อ once")
-        await card.locator('[data-act="doTask"]').click(); await pg.wait_for_timeout(300)
-        C.ok(await pg.locator('[data-soc="go"]').count() == 1 and await pg.locator('[data-soc="rec"]').count() == 1 and not await pg.locator(".soc-chip, #capText").count(), "start page: ไปสร้างสื่อ + โพสต์แล้ว บันทึกเลย (no topics or text)")
-        await pg.click('[data-soc="go"]'); await pg.wait_for_timeout(300)
-        C.ok(not soc(json.loads(await get_state(pg))).get("out"), "no company link yet: nothing marked as gone out")
-        await close_dialog(pg)
-        await pg.evaluate(SETURL, STORE_KEY); await pg.reload(); await pg.wait_for_timeout(700); await clean(pg)
-        await pg.locator('.tk-card:has-text("สร้างสื่อประชาสัมพันธ์") [data-act="doTask"]').click(); await pg.wait_for_timeout(300)
-        async with ctx.expect_page() as pop:
-            await pg.click('[data-soc="go"]')
-        await (await pop.value).close(); await pg.wait_for_timeout(300)
-        C.ok(soc(json.loads(await get_state(pg))).get("out") == "2026-11-02", "ไปสร้างสื่อ: the task waits to be recorded")
-        cd = await pg.locator('.tk-card:has-text("สร้างสื่อประชาสัมพันธ์")').inner_text()
-        C.ok("รอบันทึก" in cd and "บันทึกการโพสต์" in cd, "card: รอบันทึก · บันทึกการโพสต์", cd)
-        await pg.evaluate("document.dispatchEvent(new Event('visibilitychange'))"); await pg.wait_for_timeout(300)
-        C.ok(await text_of(pg, "dialog[open] h2") == "บันทึกการโพสต์", "back in AAM: the record page opens by itself")
-        C.ok(await pg.locator('[data-soc="save"]').is_disabled(), "บันทึก needs at least one channel")
-        C.ok(await pg.locator(".ch-btn .ch-i svg").count() == 5, "5 channels, each with its icon")
-        await pg.click('[data-soch="line"]'); await pg.click('[data-soch="fb"]'); await pg.click('[data-soc="save"]'); await pg.wait_for_timeout(400)
-        t = soc(json.loads(await get_state(pg)))
-        C.ok(t["status"] == "done" and t.get("ch") == ["fb", "line"] and "out" not in t, "saved: done · Facebook, LINE", t.get("ch"))
         # ---- yearly review
         await person(pg, "ป้าหน่อย ข้างบ้าน")
         nc = await text_of(pg, "#nowCard")

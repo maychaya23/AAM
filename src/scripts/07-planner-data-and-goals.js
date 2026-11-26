@@ -260,7 +260,7 @@
   if (!ROLES.includes(S.role)) { S.role = "agent"; S.view = ROLE_USER.agent; } // V347 · a saved BDM (removed role) opens as an agent
   S.demoQuarter = false; S.demoReview = false; // demo switches were removed from the prototype
   ensureLines(); ensureHistory(); purgeContacts(); purgeDeclined(); ensureStatus(); ensurePlans(); rollYear(); ensureGoals(); ensureTasks();
-  S.tasks.forEach((t) => { if (t.kind === "add") t.title = "เพิ่มรายชื่อคนที่นึกถึง"; if (t.kind === "social") t.title = "สร้างสื่อประชาสัมพันธ์"; });
+  S.tasks.forEach((t) => { if (t.kind === "add") t.title = "เพิ่มรายชื่อคนที่นึกถึง"; });
   save();
 
   function findP(id) { return S.prospects.find((p) => p.id === id); }

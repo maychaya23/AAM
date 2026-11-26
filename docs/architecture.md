@@ -39,7 +39,7 @@
 | 20-record-rules-and-forms.js | **กฎการขาย `recordContact`** · ตัวเลือกขั้นถัดไป `nextOpts` · หน้าบันทึกผลการพบ/การนำเสนอ (`cf`) | `recordContact`, `nextOpts`, `cfBody`, `cfTap` |
 | 21-actions-dialogs-needs.js | เลื่อนขั้น `setStage` · ข้อความเลื่อนขั้น · วิเคราะห์ความต้องการ ข้อเสนอ กรมธรรม์ | `setStage`, `promote`, `hasContact` |
 | 22-customer-knowledge.js | "ข้อมูลลูกค้า" 3 ส่วน (บันทึกอัตโนมัติ) · **ส่วนที่ 2 ครบ 3 ข้อ → วิเคราะห์ข้อมูล** · ผลการแนะนำ · หน้าต่าง `openDialog` | `knowField`, `stageByNeeds`, `NEEDS_MIN`, `openDialog` |
-| 23-social-posts.js | **สร้างสื่อประชาสัมพันธ์** (หน้าเริ่ม · บันทึกช่องทาง · `socByCh`) · นัดหมาย (`dlgEvent` มีจุดประสงค์ ทบทวนกรมธรรม์) · LINE / vCard · ตั้งค่าของ Admin | `dlgSocial`, `dlgSocRec`, `SOC_CH`, `chIco`, `socByCh`, `dlgEvent`, `ctLink` |
+| 23-social-posts.js | นัดหมาย (`dlgEvent` มีจุดประสงค์ ทบทวนกรมธรรม์) · LINE / vCard · วันเกิด · ตั้งค่าของ Admin (ชื่อไฟล์คงเดิม · สร้างสื่อประชาสัมพันธ์ถูกตัดออกใน V358) | `dlgEvent`, `ctLink`, `dlgBday`, `vBoost` |
 | 22b-stage-forms.js | **ฟอร์มทีละขั้น** (V324): เส้นทางการขายด้านบน · ขั้นรายชื่อ "บันทึกผลการคุย" 3 คำถาม · ขั้นผู้มุ่งหวัง "ข้อมูลผู้มุ่งหวัง" 3 ส่วน (ใช้ `knowField` และกฎเดิม `recordContact`) · แสดงในหน้า greet | `sfPath`, `sfListPage`, `sfListSave`, `sfKnFor`, `sfKnOpen`, `sfKnPage`, `sfKnDone` |
 | 23b-life-check.js | **ชีวิตดี 4 ด้าน** (V309–V313): การ์ดในหน้าสคริปต์ · แบบทดสอบเต็มจอทีละด้าน · ภาพประกอบ 64 ข้อ · หน้าเช็กสมดุลชีวิตแบบคู่มือ · รูปผล · ไม่บันทึกข้อมูล | `LC_ACC`, `lcCard`, `lcStart`, `lwDraw`, `lwSummary`, `lcRadar`, `lcBalance`, `lwImage` |
 | 24-event-wiring-and-boot.js | ตัวรับคลิกทั้งหมด (`switch` ของ `data-act`) · เริ่มแอป · test hook `?aamtest` · ปิด closure | |
@@ -59,7 +59,7 @@
 | 18 | **การ์ด "ตอนนี้" · หัวแบบย่อ · กล่องแก้ไข · ความคืบหน้า "ข้อ X จาก Y"** |
 | 19 | ตารางทีม · ตัวเลือกมุมมอง (ส่วนโพสต์วันนี้ไม่ได้ใช้แล้ว) |
 | 20 | Planner 3 หน้า (ตั้งเป้า → ดูแผน → แผนที่ใช้อยู่) |
-| 21 | **V292: สร้างสื่อ · ทบทวนกรมธรรม์ · Dashboard ทีม · กฎหน้าจอเหมือนกันทุกอุปกรณ์** |
+| 21 | **V292: ทบทวนกรมธรรม์ · Dashboard ทีม · กฎหน้าจอเหมือนกันทุกอุปกรณ์** |
 
 ## โมเดลข้อมูล (`S` ใน localStorage key `aam-state-v31`)
 
@@ -70,7 +70,8 @@
 | `events[]` | นัดหมาย: `id, agentId, prospectId, date, time, type (meet/present/deliver/…), title` |
 | `acts[]` | ประวัติการติดต่อและเหตุการณ์: `id, agentId, prospectId, kind (call/meet/stage/…), result, note, date` |
 | `plans`, `cfg`, `badges`, `prizes`, `cp` | Planner · ตั้งค่า · รางวัล · Call Program |
-| task `social`: `out`, `ch[]` · prospect `reviewedAt` · task `review` · event `type: "review"` | V292 · ออกไปสร้างสื่อแล้วรอบันทึก · ช่องทางที่โพสต์ · วันที่ทบทวนกรมธรรม์ล่าสุด · ภารกิจนัดทบทวน |
+| prospect `reviewedAt` · task `review` · event `type: "review"` | V292 · วันที่ทบทวนกรมธรรม์ล่าสุด · ภารกิจนัดทบทวน |
+| prospect `demo` · `know.dob` · `know.fam[]` (rel, name, sex, dob, age) | V356–V358 · ป้ายข้อมูลตัวอย่าง · วันเกิดเต็ม (= `care.bday` วัน/เดือน) · สมาชิกครอบครัว · task `social` ไม่มีแล้ว |
 | `role`, `view` | บทบาทและมุมมองที่เลือก (ต้นแบบเท่านั้น) |
 
 - **`listed`:** `true` = ยังเป็นรายชื่อ, `false` = เป็นผู้มุ่งหวังแล้ว

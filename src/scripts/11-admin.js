@@ -2,7 +2,7 @@
   // V296 · the admin pages use the same date range as every other page (from–to)
   let rwFilter = "wait";
   const adRange = () => curRange();
-  // every day a person recorded something: names added, contacts, meetings, plan steps, posts
+  // every day a person recorded something: names added, contacts, meetings, plan steps
   function workDays() {
     const m = new Map(), add = (id, d) => { if (!id || !d) return; (m.get(id) || m.set(id, []).get(id)).push(d); };
     S.acts.forEach((a) => { if (a.kind !== "note" && a.kind !== "notice") add(a.agentId, a.date); });
@@ -22,8 +22,7 @@
     return { names: ps.filter((p) => inR(p.created)).length, total: ps.length,
       contacts: S.acts.filter((a) => ids.includes(a.agentId) && isContactAct(a) && inR(a.date)).length,
       appts: S.events.filter((e) => ids.includes(e.agentId) && isMeetAppt(e) && inR(e.date)).length,
-      presents: presentsIn(ids, r.from, r.to), closes: reached(3), tasksDone: tk.filter((t) => t.status === "done").length, tasks: tk.length,
-      posts: S.tasks.filter((t) => ids.includes(t.agentId) && t.kind === "social" && t.status === "done" && inR(t.doneDate)).length, ch: socByCh(ids, r.from, r.to) }; // V292 · posts by channel
+      presents: presentsIn(ids, r.from, r.to), closes: reached(3), tasksDone: tk.filter((t) => t.status === "done").length, tasks: tk.length };
   }
   function monthsBack(n) { const out = []; for (let i = n - 1; i >= 0; i--) { const d = new Date(TODAY.getFullYear(), TODAY.getMonth() - i, 1), e = new Date(d.getFullYear(), d.getMonth() + 1, 0); out.push({ mk: iso(d), from: iso(d), to: iso(e) > todayISO ? todayISO : iso(e) }); } return out; }
   function usersByMonth(ids, wd, n) {
@@ -98,7 +97,7 @@
   // add / edit one prize: a full page (no popup) · back bottom-left, save bottom-right · remove at the end, asked once more on the page
   function pzForm() {
     const f = pzEdit, isNew = !f.k;
-    const icons = PZ_ICONS.map((k) => '<button type="button" class="pz-ic" data-pz="ico" data-ico="' + k + '" aria-pressed="' + (f.ico === k) + '" aria-label="ไอคอน ' + k + '">' + rwSvg(k) + "</button>").join("");
+    const icons = PZ_ICONS.map((k) => '<button type="button" class="pz-ic" data-pz="ico" data-ico="' + k + '" aria-pressed="' + (f.ico === k) + '" aria-label="ไอคอน ' + k + '">' + pzIcoVis(k) + "</button>").join("");
     const uses = PZ_USE.map(([k, t, sub]) => '<button type="button" class="pz-ck" data-pz="use" data-u="' + k + '" aria-pressed="' + f.uses.includes(k) + '"><i aria-hidden="true"></i><span><b>' + t + "</b><small>" + sub + "</small></span></button>").join("");
     const other = pzGrand(), grandNote = f.uses.includes("grand") && other && other.k !== f.k ? '<p class="pz-hint warm">บันทึกแล้ว ' + esc(other.name) + " จะไม่ใช่รางวัลครบ 100 รายชื่ออีก</p>" : "";
     return '<div class="page-head"><div><h1>' + (isNew ? "เพิ่มของรางวัล" : "แก้ไขของรางวัล") + "</h1><p>" + (isNew ? "ของรางวัลใหม่ ใช้กับทุกเขต" : esc(prizeOf(f.k).name)) + '</p></div></div><div class="pz-form">' +
@@ -163,12 +162,12 @@
     const lineOf = (u) => { const um = userById(umOf(u)), tm = tmOf(u) && userById(tmOf(u)); return [TEAMS[u.team], tm ? tm.name : "(ขึ้นตรงกับเขต)", um ? um.name : ""]; }; // V347 · no BDM column
     const sumRows = [["รายงาน AAM"], ["ระดับ", nodeName(node, true)], ["ช่วงเวลา", r.label + " (" + r.from + " ถึง " + r.to + ")"], ["ออกรายงานเมื่อ", todayISO], [],
       ["ผู้ใช้งานทั้งหมด (คน)", ids.length], ["ใช้งานในช่วงนี้ (คน)", act], ["% การใช้งาน", pct(act, ids.length)], [],
-      ["รายชื่อใหม่", w.names], ["รายชื่อสะสม", w.total], ["เป้าหมายบริษัท (รายชื่อ)", 100 * ids.length], ["ติดต่อ (ครั้ง)", w.contacts], ["นัดพบ (นัด)", w.appts], ["เสนอขาย (ราย)", w.presents], ["ปิดการขาย (ราย)", w.closes], ["ภารกิจสำเร็จ", w.tasksDone + "/" + w.tasks], ["สร้างสื่อประชาสัมพันธ์ (ครั้ง)", w.posts]].concat(SOC_CH.map(([k, l]) => ["  โพสต์ทาง " + l + " (ครั้ง)", w.ch[k] || 0]));
+      ["รายชื่อใหม่", w.names], ["รายชื่อสะสม", w.total], ["เป้าหมายบริษัท (รายชื่อ)", 100 * ids.length], ["ติดต่อ (ครั้ง)", w.contacts], ["นัดพบ (นัด)", w.appts], ["เสนอขาย (ราย)", w.presents], ["ปิดการขาย (ราย)", w.closes], ["ภารกิจสำเร็จ", w.tasksDone + "/" + w.tasks]];
     const mo = usersByMonth(ids, wd, 12);
     const moRows = [["เดือน", "ผู้ใช้ทั้งหมด", "ใช้งาน (Active)", "% ใช้งาน", "เริ่มใช้ครั้งแรก", "ไม่ได้ใช้เดือนนี้"]].concat(mo.map((x) => [monthName(x.mk), x.total, x.active, pct(x.active, x.total), x.neu, x.away]));
-    const pplRows = [["เขต", "TM", "UM", "ชื่อ", "บทบาท", "สถานะ", "กิจกรรมล่าสุด", "รายชื่อสะสม", "รายชื่อใหม่", "ติดต่อ", "นัดพบ", "เสนอขาย", "ปิดการขาย", "ภารกิจสำเร็จ", "สร้างสื่อประชาสัมพันธ์"].concat(SOC_CH.map(([, l]) => "โพสต์ " + l))].concat(ids.map((id) => {
+    const pplRows = [["เขต", "TM", "UM", "ชื่อ", "บทบาท", "สถานะ", "กิจกรรมล่าสุด", "รายชื่อสะสม", "รายชื่อใหม่", "ติดต่อ", "นัดพบ", "เสนอขาย", "ปิดการขาย", "ภารกิจสำเร็จ"]].concat(ids.map((id) => {
       const u = userById(id), x = workOf([id], r), l = lastWork(wd, id);
-      return lineOf(u).concat([u.name, u.role === "manager" ? "UM" : "Agent", activeIn(wd, id, r.from, r.to) ? "ใช้งาน" : l ? "ไม่ได้ใช้ในช่วงนี้" : "ยังไม่เริ่มใช้", l, x.total, x.names, x.contacts, x.appts, x.presents, x.closes, x.tasksDone + "/" + x.tasks, x.posts].concat(SOC_CH.map(([k]) => x.ch[k] || 0)));
+      return lineOf(u).concat([u.name, u.role === "manager" ? "UM" : "Agent", activeIn(wd, id, r.from, r.to) ? "ใช้งาน" : l ? "ไม่ได้ใช้ในช่วงนี้" : "ยังไม่เริ่มใช้", l, x.total, x.names, x.contacts, x.appts, x.presents, x.closes, x.tasksDone + "/" + x.tasks]);
     }));
     const przRows = [["วันที่", "ชื่อ", "เขต", "ทีม UM", "ได้จาก", "เหตุผล", "รางวัล", "สถานะ", "วันที่ส่งมอบ"]].concat((S.prizes || []).filter((z) => ids.includes(z.agentId) && z.date >= r.from && z.date <= r.to).map((z) => { const u = userById(z.agentId); return [z.date, u.name, TEAMS[u.team], nodeName("um:" + umOf(u), true), prizeSource(z), String(prizeWhy(z)).replace(/<[^>]+>/g, ""), prizeOf(z.item).name, z.status === "given" ? "ส่งแล้ว" : "รอส่งมอบ", z.givenDate || ""]; }));
     const wb = X.utils.book_new(), add = (rows, name, cols) => { const ws = X.utils.aoa_to_sheet(rows); ws["!cols"] = cols.map((wch) => ({ wch })); X.utils.book_append_sheet(wb, ws, name); };

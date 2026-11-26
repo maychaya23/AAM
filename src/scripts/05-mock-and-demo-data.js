@@ -45,7 +45,7 @@
     const soon = pad(Math.min(21, new Date().getHours() + 1)) + ":00";
     let k = 0;
     const P = (o) => {
-      const p = Object.assign({ id: "d" + (++k), agentId: "a1", source: SOURCES[0], temp: "warm", stage: 0, listed: true, created: d(-5), last: null, lastResult: null, note: "", age: "", job: "", met: "", phone: "", line: "", cSaved: false, cLine: false, status: "new", snoozeUntil: "", noAnswer: 0 }, o);
+      const p = Object.assign({ id: "d" + (++k), agentId: "a1", demo: true, source: SOURCES[0], temp: "warm", stage: 0, listed: true, created: d(-5), last: null, lastResult: null, note: "", age: "", job: "", met: "", phone: "", line: "", cSaved: false, cLine: false, status: "new", snoozeUntil: "", noAnswer: 0 }, o);
       st.prospects.push(p);
       if (p.last) st.acts.push({ id: "da" + k, agentId: p.agentId, prospectId: p.id, kind: p.actKind || "call", result: p.lastResult, date: p.last });
       delete p.actKind; // V296 · sample people met in person record a meeting, not a call
@@ -64,7 +64,7 @@
     const may = P({ name: "น้องเมย์ ร้านดอกไม้", created: d(-4), cLine: true, last: d(-1), lastResult: CALL_BACK });
     cb(may, 0, "ขอให้ติดต่อกลับวันนี้");
     // ผู้มุ่งหวัง
-    const tom = P({ name: "พี่ต้อม ร้านกาแฟ", listed: false, status: "yes", temp: "hot", cSaved: true, cLine: true, created: d(-10), history: h([0, -4]), last: d(-4), lastResult: "สนใจ · นัดพบ", know: { marital: "สมรส", kids: "1 คน" } });
+    const tom = P({ name: "พี่ต้อม ร้านกาแฟ", listed: false, status: "yes", temp: "hot", cSaved: true, cLine: true, created: d(-10), history: h([0, -4]), last: d(-4), lastResult: "สนใจ · นัดพบ", know: { marital: "สมรส", sex: "ชาย", fam: [{ id: "fmt1", rel: "คู่สมรส", name: "คุณแพรว", sex: "หญิง", dob: "", age: 33 }, { id: "fmt2", rel: "บุตร", name: "น้องภู", sex: "ชาย", dob: "", age: 2 }] } });
     ev2(tom, 0, soon, "first"); // meeting today → "วันนี้" box and today's tasks
     P({ name: "น้องแพร คอนโด", listed: false, status: "yes", temp: "hot", cSaved: true, created: d(-12), history: h([0, -3]), last: d(-3), lastResult: "สนใจ · คุยแล้ว" }); // talked, never met → suggest "นัดพบแนะนำตัว"
     const keng = P({ name: "คุณเก่ง อู่ซ่อมรถ", listed: false, status: "yes", cSaved: true, created: d(-18), history: h([0, -9]), last: d(-5), lastResult: "สนใจ · พบแล้ว", job: "เจ้าของกิจการ" });
@@ -79,7 +79,7 @@
           { id: "fmb3", rel: "บุตร", name: "น้องเมฆ", sex: "ชาย", dob: "", age: 7 }, { id: "fmb4", rel: "มารดา", name: "คุณแม่", sex: "หญิง", dob: "", age: 71 }] } }); // enough data → suggest "นัดเสนอแผน"
     P({ name: "คุณนุ่น ร้านขนม", listed: false, status: "yes", cSaved: true, created: d(-16), history: h([0, -10], [1, -4]), last: d(-4), lastResult: "สนใจ · คุยเรื่องความต้องการแล้ว", age: 34, topics: ["การออมเงิน", "สุขภาพ"], // V330 · at วิเคราะห์ข้อมูล the 3 parts have been through (อายุ is required)
       know: { marital: "โสด", sex: "หญิง", hasLife: "มี", have: ["คุ้มครองสุขภาพ"], want: ["สะสมทรัพย์"], saving: ["เงินฝาก"], pols: [{ id: "polnun1", type: "สุขภาพ", co: "บริษัท ก", sum: 300000, prem: 12000, plan: "", from: "", to: "" }] } });
-    const bank = P({ name: "คุณแบงค์ วิศวกร", listed: false, status: "yes", cSaved: true, created: d(-22), history: h([0, -14], [1, -5]), last: d(-5), lastResult: "สนใจ · นัดเสนอแผน", age: 38, topics: ["ลูกและการศึกษา", "ภาษี"], know: { kids: "1 คน", hasLife: "ไม่มี", income: "300,001–600,000", deps: "1–2 คน", want: ["คุ้มครองชีวิตแบบตลอดชีพ"] } });
+    const bank = P({ name: "คุณแบงค์ วิศวกร", listed: false, status: "yes", cSaved: true, created: d(-22), history: h([0, -14], [1, -5]), last: d(-5), lastResult: "สนใจ · นัดเสนอแผน", age: 38, topics: ["ลูกและการศึกษา", "ภาษี"], know: { sex: "ชาย", marital: "สมรส", hasLife: "ไม่มี", income: "300,001–500,000", deps: "1–2 คน", want: ["คุ้มครองชีวิต", "เพื่อการศึกษา"], fam: [{ id: "fmk1", rel: "คู่สมรส", name: "คุณฝ้าย", sex: "หญิง", dob: "", age: 36 }, { id: "fmk2", rel: "บุตร", name: "น้องข้าวหอม", sex: "หญิง", dob: "", age: 4 }] } });
     ev2(bank, 1, "10:00", "present"); // presentation booked tomorrow → not suggested
     // เสนอขาย
     P({ name: "เจ๊ปุ้ย ตลาดนัด", listed: false, status: "yes", cSaved: true, created: d(-40), history: h([0, -34], [1, -28], [2, -16]), last: d(-16), lastResult: "สนใจ · เสนอแผนแล้ว", temp: "warm" }); // asked to think → "นัดติดตามผลการเสนอขาย"
@@ -132,7 +132,7 @@
     P({ actKind: "meet", name: "พี่จุ๋ม ตลาดเช้า", listed: false, status: "no", temp: "cold", cSaved: true, created: d(-50), history: h([0, -45], [5, -28]), last: d(-28), lastResult: "ไม่สนใจ", declined: ["ยังไม่พร้อม"] }); // ปฏิเสธ 28 วัน → เตือนก่อนลบ
     // a1 · quiet prospect: วิเคราะห์ข้อมูล, nothing for 20 days and nothing booked → ผู้มุ่งหวังห่างหาย
     P({ actKind: "meet", name: "คุณโต้ง บริษัทขนส่ง", listed: false, status: "yes", cSaved: true, created: d(-45), history: h([0, -35], [1, -20]), last: d(-20), lastResult: "สนใจ · คุยเรื่องความต้องการแล้ว", age: 47, topics: ["ครอบครัว", "การเกษียณ"],
-      know: { marital: "สมรส", sex: "ชาย", kids: "2 คน", head: "ใช่", hasLife: "มี", have: ["คุ้มครองชีวิต"], want: ["เตรียมเกษียณ (บำนาญ)"], income: "1,000,001–3,000,000", saving: ["เงินฝาก", "กองทุนรวม"], pols: [{ id: "poltong1", type: "ชีวิต", co: "บริษัท ข", sum: 1000000, prem: 25000, plan: "", from: "", to: "" }] } });
+      know: { marital: "สมรส", sex: "ชาย", head: "ใช่", fam: [{ id: "fmg1", rel: "คู่สมรส", name: "คุณนิด", sex: "หญิง", dob: "", age: 45 }, { id: "fmg2", rel: "บุตร", name: "น้องปราง", sex: "หญิง", dob: "", age: 16 }, { id: "fmg3", rel: "บุตร", name: "น้องบอล", sex: "ชาย", dob: "", age: 13 }], hasLife: "มี", have: ["คุ้มครองชีวิต"], want: ["เตรียมเกษียณ (บำนาญ)"], income: "1,000,001–3,000,000", saving: ["เงินฝาก", "กองทุนรวม"], pols: [{ id: "poltong1", type: "ชีวิต", co: "บริษัท ข", sum: 1000000, prem: 25000, plan: "", from: "", to: "" }] } });
     // a1 · applications going through the company (ปิดการขาย): documents asked, under review, approved
     const appP = (name, n, status, plan, prem) => { const x = P({ actKind: "meet", name, listed: false, status: "yes", cSaved: true, created: d(n - 40), history: h([0, n - 35], [1, n - 25], [2, n - 12], [3, n]), last: d(n), lastResult: "สนใจ · ตกลง" });
       const o = off(x, 1, n - 12, "save", plan, prem, "yes"); x.agreed = o.id; x.apps = [{ id: "dp" + (++k), plan, appNo: "AP" + (690000 + k), premium: +prem, status, upd: thDate(d(n + 1), { day: "numeric", month: "short" }) }]; return x; };
@@ -177,6 +177,75 @@
       for (let j = 0; j < pf[8]; j++) mine.push(P({ agentId: ag, name: cname(), listed: false, status: "yes", cSaved: true, created: d(-60), history: h([0, -45], [1, -18 - j * 4]), last: d(-18 - j * 4), lastResult: "สนใจ · คุยเรื่องความต้องการแล้ว" }));
       for (let j = 0; j < pf[6]; j++) { const pp = mine[j % mine.length]; st.acts.push({ id: "dc" + ag + "_" + j, agentId: ag, prospectId: pp.id, kind: "call", result: j < pf[7] ? "ได้นัดหมาย" : cpick(["คุยแล้ว", NO_REPLY, BUSY]), date: d(-(1 + Math.floor(cr() * 85))) }); }
       mine.filter((x) => (x.history || []).length >= 3).forEach((x) => { const o = off(x, 1, -daysBetween(x.history[2].start, todayISO), "health", "บีแอลเอ แฮปปี้ เฮลธ์ พรีเมียร์", "22000", (x.history || []).length >= 4 ? "yes" : "think"); if (o.reply === "yes") x.agreed = o.id; });
+    });
+    /* ---------- V358 · every other unit and area: names in every situation, so the team views, Admin and the filters all have data ----------
+       profile per user: [names waiting, ผู้มุ่งหวัง, วิเคราะห์, เสนอขาย, ปิดการขาย, ออกกรมธรรม์, declined, paused, days since last activity]
+       "new" = has not started (no names) · "away" = nothing recorded for over two weeks · "fresh" (10th number) = started this month (Admin: เริ่มใช้ครั้งแรกในช่วงนี้) */
+    const gr = rng(358), gpick = (a) => a[Math.floor(gr() * a.length)];
+    // a bare nickname ("หมิว", "คุณหมิว") gets a surname, so a sample name never equals a short name someone types in
+    const gname = () => { if (gr() >= 0.75) return "คุณ" + gpick(FIRST) + " " + gpick(LAST); const pre = gpick(NICK_PRE), nk = gpick(NICK), tg = gpick(NICK_TAG); return (pre + nk + " " + (tg || (pre === "" || pre === "คุณ" ? gpick(LAST) : ""))).trim(); };
+    const GEN = { busy: [9, 5, 4, 3, 2, 3, 2, 1, 0], steady: [6, 4, 3, 2, 1, 2, 1, 1, 1], starter: [8, 2, 1, 0, 0, 0, 1, 0, 0], closer: [4, 3, 3, 4, 3, 4, 1, 1, 0], away: [5, 2, 1, 1, 0, 1, 0, 1, 22], fresh: [3, 1, 0, 0, 0, 0, 0, 0, 2, 1], none: null };
+    const GEN_ORDER = ["busy", "steady", "starter", "closer", "steady", "away", "busy", "fresh", "steady", "none", "closer", "starter"];
+    const done = new Set(st.prospects.map((x) => x.agentId));
+    AGENTS.filter((u) => !done.has(u.id)).forEach((u, i) => {
+      const pf = GEN[GEN_ORDER[i % GEN_ORDER.length]]; if (!pf) return; // "none": this user has not started yet (Admin: ยังไม่เริ่มใช้)
+      const quiet = pf[8], mine = [], R = ["สนใจ · นัดพบ", "สนใจ · คุยเรื่องความต้องการแล้ว", "สนใจ · เสนอแผนแล้ว", "สนใจ · ตกลง", "สนใจ · ออกกรมธรรม์แล้ว"];
+      for (let st0 = -1; st0 <= 4; st0++) for (let j = 0; j < pf[st0 + 1]; j++) {
+        const created = pf[9] ? -(quiet + 3 + Math.floor(gr() * 5)) : -(quiet + 8 + Math.floor(gr() * 200)), path = [];
+        if (st0 >= 0) for (let q = 0; q <= st0; q++) path.push([q, Math.min(-quiet - 1, created + Math.round((q + 1) * (-created - quiet - 2) / (st0 + 2)))]);
+        const last = st0 < 0 ? (gr() < 0.5 ? d(-(quiet + 1 + Math.floor(gr() * 12))) : null) : d(Math.max(path[path.length - 1][1], -(quiet + 1 + Math.floor(gr() * 8))));
+        mine.push(P({ agentId: u.id, name: gname(), source: SOURCES[Math.floor(gr() * 3)], listed: st0 < 0, status: st0 < 0 ? "new" : "yes", temp: st0 >= 2 ? "hot" : gpick(["warm", "warm", "hot", "cold"]), cSaved: gr() < 0.75, cLine: gr() < 0.45,
+          created: d(created), history: st0 >= 0 ? h(...path) : undefined, last, lastResult: st0 < 0 ? (last ? gpick([NO_REPLY, BUSY, CALL_BACK]) : null) : R[st0], actKind: st0 >= 1 ? "meet" : "call", job: gpick(JOBS) }));
+      }
+      for (let j = 0; j < pf[6]; j++) { const n0 = 3 + Math.floor(gr() * 25); mine.push(P({ agentId: u.id, name: gname(), listed: false, status: "no", temp: "cold", cSaved: true, created: d(-n0 - 40), history: h([0, -n0 - 30], [5, -n0]), last: d(-n0), lastResult: "ไม่สนใจ", declined: [gpick(["มีประกันพอแล้ว", "ยังไม่มีงบ", "ยังไม่พร้อม"])] })); }
+      for (let j = 0; j < pf[7]; j++) { const sn = 10 + Math.floor(gr() * 60); const x = P({ agentId: u.id, name: gname(), listed: false, status: "later", temp: "cold", cSaved: true, created: d(-60), history: h([0, -45]), last: d(-30 + j), lastResult: "ยังไม่สนใจตอนนี้", snoozeUntil: d(sn), laterCount: 1 }); cb(x, sn, "ครบกำหนดติดต่อใหม่"); }
+      // calls over the last 60 days, meetings ahead, proposals and policies that match each step
+      const live = mine.filter((x) => x.status !== "no");
+      for (let j = 0; j < live.length * 2; j++) { const pp = live[j % live.length], n0 = quiet + 1 + Math.floor(gr() * (pf[9] ? 4 : 55)); st.acts.push({ id: "dg" + u.id + "_" + j, agentId: u.id, prospectId: pp.id, kind: "call", result: gpick(["ได้นัดหมาย", "คุยแล้ว", NO_REPLY, BUSY]), date: d(-n0) }); }
+      if (!quiet) mine.filter((x) => x.history && x.history.length >= 1 && x.history.length <= 3 && x.status === "yes").slice(0, 3).forEach((x, j) => ev2(x, j * 2 + 1, ["10:00", "13:30", "16:00"][j], ["first", "needs", "present"][Math.min(2, x.history.length - 1)]));
+      mine.filter((x) => (x.history || []).length >= 3 && x.status === "yes").forEach((x) => {
+        const cat = gpick(["health", "save", "retire", "protect"]), plan = { health: "บีแอลเอ แฮปปี้ เฮลธ์ พรีเมียร์", save: "บีแอลเอ เซฟวิ่ง 168", retire: "บีแอลเอ เพนชั่น 888", protect: "ห่วงรัก พรีเมียร์ 99/20" }[cat], prem = String(12 + Math.floor(gr() * 40)) + "000";
+        const o = off(x, 1, -daysBetween(x.history[2].start, todayISO), cat, plan, prem, x.history.length >= 4 ? "yes" : gpick(["think", "adjust", "think"]), cat === "protect" ? "1000000" : "");
+        if (o.reply !== "yes") return; x.agreed = o.id;
+        if (x.history.length >= 5) { const isd = x.history[4].start; x.policies = [{ offerId: o.id, cat, plan, premium: prem, mode: "y", issuedAt: isd, deliverAt: iso(addDays(parse(isd), 5)), delivered: gr() < 0.7 ? iso(addDays(parse(isd), 5)) : "" }]; }
+      });
+    });
+    /* ---------- V358 · the new fields on every sample name: birthday (day/month/year) or age, sex, marital status, family members,
+       income, occupation, province and interests · more is known the further along the sales path a name is (a new name: little) ---------- */
+    const kr = rng(3581), kp = (a) => a[Math.floor(kr() * a.length)], kch = (x) => kr() < x;
+    const MEM = { ชาย: ["สมชาย", "ธนา", "วิชัย", "ก้อง", "ภูมิ", "ต้นกล้า", "เมฆ", "ภู", "ปลื้ม", "บอล", "เจมส์", "กาย"], หญิง: ["สุดา", "นิด", "ปุ๊ก", "มิว", "ใบเตย", "ข้าวหอม", "น้ำฝน", "แพรว", "ส้ม", "ปราง", "มายด์", "พิม"] };
+    const AREA_PROV = { t1: ["กรุงเทพมหานคร", "นนทบุรี"], t2: ["กรุงเทพมหานคร", "ปทุมธานี"], t3: ["กรุงเทพมหานคร", "สมุทรปราการ"], t4: ["กรุงเทพมหานคร", "นครปฐม"] };
+    const bdOf = (p) => p.care && p.care.bday; // a customer's birthday already on the person page: the full date keeps the same day and month
+    const dobFor = (age, md) => { let m, dd; if (md) { m = +md.slice(0, 2) - 1; dd = +md.slice(3); } else { do { m = Math.floor(kr() * 12); dd = 1 + Math.floor(kr() * 28); } while (m === TODAY.getMonth()); } // random birthdays avoid this month (the birthday cards stay as designed)
+      let y = TODAY.getFullYear() - age; if (new Date(TODAY.getFullYear(), m, dd) > TODAY) y -= 1; return iso(new Date(y, m, dd)); };
+    const occPick = (job) => { const g = Object.keys(OCC).find((x) => OCC[x].includes(job)) || kp(Object.keys(OCC).slice(0, 7)); return [g, kp(OCC[g])]; };
+    st.prospects.filter((p) => !p.know).forEach((p) => {
+      const step = p.status === "no" ? 1 : p.listed ? -1 : (p.history || []).filter((x) => x.st < 5).length - 1; // -1 a name · 0 ผู้มุ่งหวัง · 1+ วิเคราะห์ onward
+      const u = userById(p.agentId) || {}, kn = (p.know = {});
+      kn.sex = /^(ป้า|เจ๊|น้า)/.test(p.name) ? "หญิง" : /^ลุง/.test(p.name) ? "ชาย" : kch(0.55) ? "หญิง" : "ชาย";
+      if (step < 0 && !kch(0.35)) return; // a new name: often nothing but the name yet
+      const age = +p.age || (/^(ป้า|ลุง)/.test(p.name) ? 55 + Math.floor(kr() * 12) : /^น้อง/.test(p.name) ? 22 + Math.floor(kr() * 9) : 26 + Math.floor(kr() * 30));
+      p.age = age;
+      if (bdOf(p) || kch(step >= 1 ? 0.7 : 0.4)) { kn.dob = dobFor(age, bdOf(p)); (p.care = p.care || { events: [] }).bday = kn.dob.slice(5); }
+      if (step < 0) return;
+      const [og, oc] = occPick(p.job); kn.occGroup = og; kn.occ = oc;
+      kn.prov = kp(AREA_PROV[u.team] || [kp(PROVINCES), "กรุงเทพมหานคร"]);
+      kn.marital = age < 27 ? kp(["โสด", "โสด", "สมรส"]) : kp(["สมรส", "สมรส", "สมรส", "โสด", "หย่าร้าง", age > 55 ? "หม้าย" : "สมรส"]);
+      if (step < 1 && !kch(0.4)) return;
+      kn.edu = kp(KNOW_OPT.edu);
+      kn.income = kch(0.88) ? kp(age < 30 ? KNOW_OPT.income.slice(0, 3) : age > 55 ? KNOW_OPT.income.slice(0, 4) : KNOW_OPT.income.slice(0, 5).concat([KNOW_OPT.income[2], KNOW_OPT.income[5]])) : undefined;
+      if (kn.income === undefined) delete kn.income;
+      const fam = [], other = kn.sex === "ชาย" ? "หญิง" : "ชาย", mem = (rel, sex, a) => fam.push(Object.assign({ id: "fm" + p.id + "_" + fam.length, rel, name: (rel === "บิดา" ? "คุณพ่อ" : rel === "มารดา" ? "คุณแม่" : rel === "คู่สมรส" ? "คุณ" : "น้อง") + kp(MEM[sex]), sex }, kch(0.5) ? { dob: dobFor(a), age: "" } : { dob: "", age: a }));
+      if (kn.marital === "สมรส") mem("คู่สมรส", other, Math.max(20, age + Math.floor(kr() * 9) - 4));
+      if (kn.marital !== "โสด" && age >= 26) { const nk = kp(age > 50 ? [0, 1, 2, 2] : [0, 1, 1, 2, 2, 3]); for (let c = 0; c < nk; c++) mem("บุตร", kp(["ชาย", "หญิง"]), Math.max(1, Math.min(age - 22, 2 + Math.floor(kr() * (age - 24))))); }
+      if (age < 50 && kch(0.4)) { const pr = kp(["บิดา", "มารดา", "มารดา"]); mem(pr, pr === "บิดา" ? "ชาย" : "หญิง", age + 24 + Math.floor(kr() * 8)); }
+      if (fam.length) kn.fam = fam;
+      kn.want = Array.from(new Set([kp(KNOW_OPT.want), ...(kch(0.5) ? [kp(KNOW_OPT.want)] : [])]));
+      kn.have = kch(0.45) ? [kp(KNOW_OPT.have)] : [];
+      kn.hasLife = kn.have.includes("คุ้มครองชีวิต") ? "มี" : kch(0.3) ? "มี" : "ไม่มี";
+      if (kn.hasLife === "มี" && !kn.have.includes("คุ้มครองชีวิต")) kn.have.push("คุ้มครองชีวิต");
+      kn.head = kn.marital === "สมรส" ? kp(["ใช่", "ไม่ใช่"]) : "ใช่";
+      kn.saving = [kp(KNOW_OPT.saving)]; kn.welfare = [kp(["ประกันสังคม", "ประกันสังคม", "ประกันกลุ่มบริษัท", "กบข."])];
     });
     // stage numbers come from each history's last live step
     st.prospects.forEach((p) => { if (p.history && p.stage === STG.PROSPECT) { const live = p.history.filter((x) => x.st < STG.ENDED); p.stage = live[live.length - 1].st; } });
@@ -230,9 +299,7 @@
     const yest = iso(addDays(TODAY, -1));
     AGENTS.forEach((ag, i) => {
       if (DEMO_AGENTS.includes(ag.id)) return;
-      const t = S.tasks.filter((x) => x.agentId === ag.id && x.kind !== "add" && x.kind !== "social").sort((a, b) => a.time.localeCompare(b.time));
-      const soc = S.tasks.find((x) => x.agentId === ag.id && x.kind === "social");
-      if (soc && i % 2) { soc.status = "done"; soc.doneDate = todayISO; soc.result = "โพสต์แล้ว"; }
+      const t = S.tasks.filter((x) => x.agentId === ag.id && x.kind !== "add").sort((a, b) => a.time.localeCompare(b.time));
       t.slice(0, ag.id === "a1" ? 2 : 1 + (i % 3)).forEach((x) => { x.status = "done"; x.doneDate = todayISO; x.result = x.kind === "appt" ? "พบแล้ว เก็บข้อมูลครบ" : CALL_BACK; });
       const call = t.find((x) => x.kind === "call" && x.status !== "done");
       if (call) { call.status = "doing"; call.attempts = 1; call.result = NO_REPLY + " 1 ครั้ง"; }

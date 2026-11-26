@@ -13,6 +13,12 @@ async def main(b):
         # V357 · trophy button → รางวัลของฉัน page; the home page has no rewards card
         C.ok(await pg.locator("#main .rw-card").count() == 0 and await pg.locator("#prizeBtn:not([hidden])").count() == 1, "%s: no rewards card on หน้าหลัก · trophy button in the top bar" % tag)
         C.ok(await pg.locator("#prizeBtn .pz-dot").count() == 1, "%s: green dot when a spin is waiting" % tag)
+        C.ok(await pg.locator("#userBox .av").count() == 0 and "ตัวแทน" in await text_of(pg, "#userBox"), "%s: no person icon · name and position stay (V358)" % tag)
+        await pg.click("#prizeBtn"); await pg.wait_for_timeout(400)
+        C.ok(await pg.locator(".celebrate .wheel-card").count() == 1 and await pg.locator(".wheel-legend .pz-emo").count() == 4, "%s: gift button opens the wheel · 4 prizes as emoji (V358)" % tag)
+        await pg.click('[data-wh="spin"]'); await pg.wait_for_timeout(5500)
+        await pg.evaluate("document.querySelectorAll('.celebrate').forEach(e=>e.remove())"); await nav(pg, "home")
+        C.ok(await pg.locator("#prizeBtn .pz-dot").count() == 0, "%s: no dot once the spin is used" % tag)
         await pg.click("#prizeBtn"); await pg.wait_for_timeout(300)
         C.ok(await text_of(pg, "#main h1") == "รางวัลของฉัน" and await pg.locator("#main .rw-card .rw-road").count() == 1 and await pg.get_attribute("#prizeBtn", "aria-current") == "page", "%s: รางวัลของฉัน opens as its own page" % tag)
         # survey buttons: share left, start right, same row

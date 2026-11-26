@@ -1,75 +1,3 @@
-  const mediaUrl = () => (cfg().mediaUrl || "").trim();
-  /* V292 · สร้างสื่อประชาสัมพันธ์: the company system makes the link or picture and the agent posts it there;
-     AAM only opens that system and, back here, records where it was posted (channel names only, never the link or the text) */
-  const SOC_CH = [["fb", "Facebook"], ["line", "LINE"], ["ig", "Instagram"], ["tt", "TikTok"], ["other", "อื่น ๆ"]];
-  const CH_SVG = {
-    fb: '<path d="M15 3.5h-2.2A3.3 3.3 0 0 0 9.5 6.8V21M6.5 11h8"/>',
-    line: '<path d="M12 4c4.9 0 8.8 3 8.8 6.8 0 3.7-3.9 6.7-8.8 6.7-.6 0-1.2 0-1.8-.1L6.5 20l.6-3.4C4.6 15.4 3.2 13.2 3.2 10.8 3.2 7 7.1 4 12 4z"/>',
-    ig: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".7" fill="currentColor"/>',
-    tt: '<path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.4 2.1 4 4.5 4.2"/>',
-    other: '<circle cx="6" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18" cy="12" r="1.4" fill="currentColor"/>'
-  };
-  const chIco = (k, cls) => '<span class="ch-i ch-' + k + (cls ? " " + cls : "") + '" aria-hidden="true"><svg viewBox="0 0 24 24">' + (CH_SVG[k] || CH_SVG.other) + "</svg></span>";
-  const chName = (k) => (SOC_CH.find((x) => x[0] === k) || [k, k])[1];
-  const chNames = (a) => (a || []).map(chName).join(", ");
-  // posts in a period, and how many went to each channel (one post can go to several)
-  const socDone = (ids, from, to) => S.tasks.filter((t) => ids.includes(t.agentId) && t.kind === "social" && t.status === "done" && t.doneDate >= from && t.doneDate <= to);
-  function socByCh(ids, from, to) { const o = { n: 0 }; SOC_CH.forEach(([k]) => (o[k] = 0)); o.none = 0; socDone(ids, from, to).forEach((t) => { o.n++; if (!(t.ch || []).length) o.none++; (t.ch || []).forEach((k) => (o[k] = (o[k] || 0) + 1)); }); return o; }
-  let socTk = null, socSel = [];
-  // page 1: three short steps and one main button that opens the company system
-  function dlgSocial(tk) {
-    if (tk.agentId !== me().id) { toast("บันทึกได้เฉพาะเจ้าของภารกิจ"); return; }
-    if (tk.status === "done" || tk.out) return dlgSocRec(tk);
-    socTk = tk;
-    openDialog("สร้างสื่อประชาสัมพันธ์",
-      '<div class="soc-start"><ol class="soc-steps"><li><i>1</i>สร้างลิงก์หรือรูปภาพในระบบของบริษัท</li><li><i>2</i>โพสต์ในช่องทางของคุณ</li><li><i>3</i>กลับมาที่นี่ บอกว่าโพสต์ที่ไหน</li></ol>' +
-      '<button type="button" class="btn add-one soc-go" data-soc="go">ไปสร้างสื่อ<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>' +
-      '<button type="button" class="linkbtn soc-now" data-soc="rec">โพสต์แล้ว บันทึกเลย ›</button></div>' +
-      '<p class="muted soc-note">ใช้เฉพาะสื่อที่บริษัทอนุมัติ · ไม่ระบุผลตอบแทนหรือเงื่อนไขของแบบประกัน</p>', null);
-    const acts = dlgForm.querySelector(".dlg-actions"); if (acts) acts.remove();
-  }
-  // page 2: where was it posted? several channels can be picked; saved only with at least one
-  function dlgSocRec(tk) {
-    if (tk.agentId !== me().id) { toast("บันทึกได้เฉพาะเจ้าของภารกิจ"); return; }
-    socTk = tk; socSel = (tk.ch || []).slice();
-    openDialog("บันทึกการโพสต์", '<div id="socRec">' + socRecHtml() + "</div>", null);
-    const acts = dlgForm.querySelector(".dlg-actions"); if (acts) acts.remove();
-  }
-  function socRecHtml() {
-    return '<p class="cv-q">โพสต์ที่ไหนบ้าง? <small>เลือกได้หลายช่องทาง</small></p><div class="ch-grid">' +
-      SOC_CH.map(([k, l]) => '<button type="button" class="ch-btn" data-soch="' + k + '" aria-pressed="' + socSel.includes(k) + '">' + chIco(k) + "<span>" + l + "</span></button>").join("") + "</div>" +
-      (socSel.length ? '<div class="ch-sum" role="status"><span class="ch-dots">' + socSel.map((k) => chIco(k, "sm")).join("") + "</span><span>โพสต์แล้ว · " + chNames(socSel) + "</span></div>" : "") +
-      '<div class="step-nav eq"><button class="btn" type="button" data-close>ย้อนกลับ</button><button class="btn add-one" type="button" data-soc="save"' + (socSel.length ? "" : " disabled") + ">บันทึก</button></div>";
-  }
-  dlgForm.addEventListener("click", (e) => {
-    if (!socTk) return;
-    const b = e.target.closest("[data-soc],[data-soch]"); if (!b || !dlgForm.contains(b)) return;
-    const tk = socTk;
-    if (b.dataset.soch) { const k = b.dataset.soch; socSel = socSel.includes(k) ? socSel.filter((x) => x !== k) : SOC_CH.map((x) => x[0]).filter((x) => x === k || socSel.includes(x)); $("#socRec").innerHTML = socRecHtml(); return; }
-    const a = b.dataset.soc;
-    if (a === "go") {
-      const url = mediaUrl();
-      if (!url) return toast("ยังไม่ได้เชื่อมระบบสร้างสื่อของบริษัท · Admin ใส่ลิงก์ได้ที่ \"ตั้งค่าการกระตุ้น\" · โพสต์แล้วกด \"โพสต์แล้ว บันทึกเลย\"");
-      tk.out = todayISO; if (tk.status === "todo") tk.status = "doing"; save();
-      try { window.open(url, "_blank", "noopener"); } catch (err) {}
-      dlg.close(); render(); return;
-    }
-    if (a === "rec") return dlgSocRec(tk);
-    if (a === "later") { delete tk.out; if (tk.status === "doing") tk.status = "todo"; save(); dlg.close(); render(); toast("ไว้ทำทีหลัง · ภารกิจยังอยู่ในวันนี้"); return; }
-    if (a === "save" && socSel.length) {
-      const at = new Date(), was = tk.status === "done";
-      Object.assign(tk, { status: "done", doneDate: was ? tk.doneDate : todayISO, doneAt: was ? tk.doneAt : pad(at.getHours()) + ":" + pad(at.getMinutes()), ch: socSel.slice(), result: "โพสต์แล้ว · " + chNames(socSel) });
-      delete tk.out; delete tk.prep;
-      save(); dlg.close(); socTk = null; render(); toast(was ? "แก้ช่องทางแล้ว" : "บันทึกการโพสต์แล้ว");
-    }
-  });
-  dlg.addEventListener("close", () => { socTk = null; });
-  // back from the company system (another tab or app): the record page opens by itself
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState !== "visible" || dlg.open || S.role !== "agent" && S.role !== "manager" && S.role !== "tm") return;
-    const tk = S.tasks.find((t) => t.kind === "social" && t.out === todayISO && t.status !== "done" && t.agentId === me().id);
-    if (tk) dlgSocRec(tk);
-  });
   function copyText(txt, ok) { try { navigator.clipboard.writeText(txt).then(() => toast(ok), () => toast("คัดลอกไม่ได้ ให้กดค้างที่ข้อความเพื่อเลือก")); } catch (err) { toast("คัดลอกไม่ได้ ให้กดค้างที่ข้อความเพื่อเลือก"); } }
   // V169 · the home task "เพิ่มช่องทางติดต่อ": one name opens the contact popup straight away; several names → pick one, then the same popup
   function dlgPickContact(list) {
@@ -486,7 +414,6 @@
   function cfgHtml() {
     const c = cfg(), sw = (k, t, sub) => '<button type="button" class="cfg-row" data-cfg="tog" data-k="' + k + '" aria-pressed="' + isOn(k) + '"><span><b>' + t + "</b><small>" + sub + '</small></span><span class="cfg-sw" aria-hidden="true"></span></button>';
     return '<div id="cfgBody" class="cfg-page">' +
-      '<div class="lbl muted cfg-h">ระบบสร้างสื่อของบริษัท <small>ปุ่ม "ไปสร้างสื่อ" ในหน้า "สร้างสื่อประชาสัมพันธ์"</small></div><div class="cfg-add"><label class="lbl">ลิงก์ (https://…)<input id="cfgMedia" type="url" inputmode="url" autocomplete="off" placeholder="https://" value="' + esc(c.mediaUrl || "") + '"></label><button class="btn primary" type="button" data-cfg="media">บันทึกลิงก์</button></div>' +
       '<div class="lbl muted cfg-h">จังหวะเป้าและทีม</div><div class="cfg-list">' + CFG_ITEMS().filter((x) => !x[0].startsWith("s:")).map(([k, t, sub]) => sw(k, t, sub)).join("") + "</div>" +
       '<div class="lbl muted cfg-h">ตามช่วงเวลาของปี <small>การ์ดในภารกิจวันนี้</small></div><div class="cfg-list">' + CFG_ITEMS().filter((x) => x[0].startsWith("s:")).map(([k, t, sub]) => sw(k, t, sub)).join("") + "</div>" +
       '<div class="lbl muted cfg-h">แคมเปญบริษัท <small>แสดงเป็นการ์ดในภารกิจวันนี้ของตัวแทนช่วงวันที่กำหนด</small></div>' +
@@ -502,7 +429,6 @@
     const b = e.target.closest("#main [data-cfg]"); if (!b) return;
     const c = cfg(), k = b.dataset.cfg;
     if (k === "tog") { const key = b.dataset.k; if (c.off[key]) delete c.off[key]; else c.off[key] = true; toast((isOn(key) ? "เปิด" : "ปิด") + " " + b.querySelector("b").textContent + " แล้ว"); }
-    if (k === "media") { const u = $("#cfgMedia").value.trim(); if (u && !/^https:\/\/\S+\.\S+/.test(u)) { toast("ลิงก์ต้องขึ้นต้นด้วย https://"); return $("#cfgMedia").focus(); } c.mediaUrl = u; toast(u ? "บันทึกลิงก์ระบบสร้างสื่อแล้ว" : "ลบลิงก์แล้ว"); }
     if (k === "del") { c.campaigns = c.campaigns.filter((x) => x.id !== b.dataset.id); toast("ลบแคมเปญแล้ว"); }
     if (k === "add") {
       const name = $("#cfgName").value.trim(), from = $("#cfgFrom").value, to = $("#cfgTo").value, msg = $("#cfgMsg").value.trim();

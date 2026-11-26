@@ -3,11 +3,10 @@
   const LATE_SHOW = 5; // earlier tasks shown when the box opens, before "แสดงทั้งหมด"
   document.addEventListener("toggle", (e) => { if (e.target.id === "lateBox") lateOpen = e.target.open; }, true);
   // V187 · today's tasks in 5 tabs; each task sits in one group only (no double count)
-  const TK_TABS = [["all", "ทั้งหมด"], ["meet", "นัดหมาย"], ["call", "ติดต่อ"], ["add", "เพิ่มรายชื่อ"], ["soc", "สร้างสื่อประชาสัมพันธ์"]];
+  const TK_TABS = [["all", "ทั้งหมด"], ["meet", "นัดหมาย"], ["call", "ติดต่อ"], ["add", "เพิ่มรายชื่อ"]];
   function tkGroup(t) {
     if (t.kind === "appt" || t.kind === "review") return "meet";
     if (t.kind === "add" || t.kind === "collect") return "add";
-    if (t.kind === "social") return "soc";
     return "call"; // first, call, callback, follow, present, care, next
   }
   // order inside a tab: overdue → booked time (by time) → due today → general work with no time
@@ -46,7 +45,7 @@
 
     const sorted = tasks.slice().sort((a, b) => RANK[taskState(a)] - RANK[taskState(b)] || a.date.localeCompare(b.date) || (a.time || "99").localeCompare(b.time || "99"));
     // recommend TASK_SHOW: the most urgent overdue task plus the next ones still on time
-    const extra = (t) => t.kind === "add" || t.kind === "social" || (t.kind === "care" && t.care === "bday"), main = sorted.filter((t) => !extra(t));
+    const extra = (t) => t.kind === "add" || (t.kind === "care" && t.care === "bday"), main = sorted.filter((t) => !extra(t));
     const late = main.filter((t) => taskState(t) === "overdue"), onTime = main.filter((t) => taskState(t) === "doing" || taskState(t) === "todo");
     const dg = ids.length === 1 && S.plans[ids[0]] ? dailyGoal(ids[0]) : null;
     if (dg && dg.items) {
@@ -69,9 +68,9 @@
     const ptOpen = Math.max(0, pt.total - pt.done), allN = open.length + ptOpen; // V280 · the plan card counts like every task, so all numbers agree
     const tabN = (k) => (k === "all" ? allN : open.filter((t) => tkGroup(t) === k).length);
     if (!TK_TABS.some(([k]) => k === tkTab)) tkTab = "all";
-    const shown0 = restToday ? open.filter((t) => t.kind === "appt") : tkTab !== "all" ? open.filter((t) => tkGroup(t) === tkTab) : showAllTasks ? open : open.filter((t) => picks.includes(t) || t.kind === "social"); // V171 · today's post always shows
-    const gi = (t) => ["meet", "call", "add", "soc"].indexOf(tkGroup(t));
-    const custFirst = (t) => (t.prospectId && t.kind !== "social" ? 0 : 1); // V280 · tasks about a customer always come before general ones
+    const shown0 = restToday ? open.filter((t) => t.kind === "appt") : tkTab !== "all" ? open.filter((t) => tkGroup(t) === tkTab) : showAllTasks ? open : open.filter((t) => picks.includes(t));
+    const gi = (t) => ["meet", "call", "add"].indexOf(tkGroup(t));
+    const custFirst = (t) => (t.prospectId ? 0 : 1); // V280 · tasks about a customer always come before general ones
     const shown = shown0.slice().sort((a, b) => custFirst(a) - custFirst(b) || tkRank(a) - tkRank(b) || (a.time || "99").localeCompare(b.time || "99") || tkNear(b) - tkNear(a) || a.date.localeCompare(b.date) || gi(a) - gi(b));
     // V281 · work left from earlier days: one folded box under today's list, one card per person (that person's most urgent earlier task,
     // so an old meeting can still be recorded even when the same person also has a task today)
@@ -105,7 +104,7 @@
         '<div class="src-tasks">' + tasksHtml + "</div>" + targetSlim + prizeTease(ids[0]) + planStrip(ids[0]) + listPipe(ps, true) + "</div>" // V355 · the sales path also at the bottom of the home page (รายชื่อ keeps its own)
       // V282 · UM / TM team view: who needs help comes first (team table, coaching), today's work as a short summary; the task cards belong to each agent
         // V292 · UM / TM team view: one dashboard with a period (วันนี้ / เดือนนี้ / ไตรมาสนี้ / ปีนี้); the older cards stay under "ดูรายงานเพิ่ม"
-        // V294 · UM / TM team view share one layout: no search, no สร้างสื่อ, no "ดูรายงานเพิ่ม"
+        // V294 · UM / TM team view share one layout: no search, no "ดูรายงานเพิ่ม"
         : '<div class="home">' + (questUnit() ? questBar(questUnit()) : "") + teamDash(ids) + "</div>");
   }
   /* ---------- V292 · team dashboard (UM / TM team view) ----------
@@ -236,16 +235,6 @@
   }
   function taskRow(t) {
     const st = taskState(t), k = taskInfo(t), p = t.prospectId && findP(t.prospectId);
-    if (t.kind === "social") {
-      // V292 · one card, three states: make it (company system) → waiting to record where it was posted → posted, with the channels
-      const out = st !== "done" && t.out === todayISO;
-      const btnS = st === "done" ? '<button class="btn sm ghost" type="button" data-act="doTask" data-id="' + t.id + '">ดู</button>'
-        : '<button class="btn sm primary" type="button" data-act="doTask" data-id="' + t.id + '">' + (out ? "บันทึกการโพสต์" : "สร้างสื่อ") + "</button>";
-      const det = st === "done" ? '<span class="chip ok">โพสต์แล้ว</span> ' + ((t.ch || []).length ? '<span class="ch-dots">' + t.ch.map((k) => chIco(k, "sm")).join("") + "</span>" + chNames(t.ch) : esc((t.result || "").replace(/^โพสต์แล้ว · /, "")))
-        : out ? '<span class="chip warm">รอบันทึก</span> โพสต์แล้วกลับมาบันทึกช่องทาง' : "สร้างในระบบของบริษัท แล้วโพสต์";
-      return tkCard("share", "present", "สร้างสื่อประชาสัมพันธ์", det, btnS, st);
-    }
-
     if (t.kind === "add") {
       const btnA = st === "done" ? '<button class="btn sm ghost" type="button" data-view="prospects">ดูรายชื่อ</button>' : '<button class="btn sm primary" type="button" data-act="doTask" data-id="' + t.id + '">' + k.action + "</button>";
       return tkCard(k.icon, k.cls, esc(say(t.title)), (st === "done" ? '<span class="chip ok">สำเร็จแล้ว</span> ' : (st === "overdue" ? '<span class="tk-late">เลยกำหนด</span> · ' : "") + '<span class="nw">เป้าหมาย ' + t.target + ' ราย</span> · ') + '<span class="nw">เพิ่มแล้ว <b>' + (t.progress || 0) + "/" + t.target + "</b> ราย</span>", btnA, st);

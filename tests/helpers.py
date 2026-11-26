@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 APP = os.path.abspath(ARGS[0]) if ARGS else os.path.join(ROOT, "dist", "index.html")
 URL = "file://" + APP
-STORE_KEY = "aam-state-v31"
+STORE_KEY = "aam-state-v32"
 PHONE, TABLET, TABLET_WIDE = (390, 844), (820, 1180), (1180, 820)
 
 

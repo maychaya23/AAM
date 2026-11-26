@@ -30,6 +30,9 @@ async def main():
       # V354 · prospects are not called "ลูกค้า" · no emoji stickers · ตั้งค่าการกระตุ้น is a page
       for bad in ["ลูกค้าสนใจไหม", "บันทึกความสนใจของลูกค้า", "ได้พบลูกค้าตามนัด", "เจอลูกค้าโดยไม่ได้นัด", "ครั้งก่อนลูกค้าไม่สะดวกคุย", "ลูกค้าตอบว่า", "🎡", "🔍", "💙", "🚀", "🏆", 'openDialog("ตั้งค่าการกระตุ้น"']:
         if bad in src: fails.append(f"{w}: '{bad}' is back (V354)")
+      # V358 · สร้างสื่อประชาสัมพันธ์ is removed: no task, tab, dialog, Admin link setting or Excel column
+      for bad in ["สร้างสื่อประชาสัมพันธ์", "ระบบสร้างสื่อ", "dlgSocial", "mediaUrl", 'kind: "social"', "SOC_CH"]:
+        if bad in src: fails.append(f"{w}: '{bad}' is back (V358 · สร้างสื่อ removed)")
       if 'class="btn sm primary" type="button" data-recopen' in src: fails.append(f"{w}: duplicate 'ดูผลการแนะนำ' in ส่วนที่ 3 is back")
       # 2 · plan page: the monthly-mission box is gone
       await pg.evaluate("document.querySelector('[data-view=\"planner\"]').click()"); await pg.wait_for_timeout(300)
@@ -68,7 +71,7 @@ async def main():
       await pg.evaluate("document.querySelector('[data-view=\"script\"]').click()"); await pg.wait_for_timeout(300)
       if await pg.locator('#scriptFor').count(): fails.append(f"{w}: script page 'ใช้กับลูกค้า' field is back")  # V257
       # 5 · V261: UM/TM use one "ของฉัน | ภาพรวมทีม" switch; the planner's 3 tabs and WHAM's own switch are gone
-      await pg.evaluate("(()=>{const S=JSON.parse(localStorage.getItem('aam-state-v31'));S.role='manager';S.view='m1';localStorage.setItem('aam-state-v31',JSON.stringify(S))})()"); await pg.reload(); await pg.wait_for_timeout(500)
+      await pg.evaluate("(()=>{const S=JSON.parse(localStorage.getItem('aam-state-v32'));S.role='manager';S.view='m1';localStorage.setItem('aam-state-v32',JSON.stringify(S))})()"); await pg.reload(); await pg.wait_for_timeout(500)
       # V296 · no WHAM menu for any role
       if await pg.locator('#sideNav [data-view="wham"], #tabNav [data-view="wham"]').count(): fails.append(f"{w}: WHAM menu is back")
       for v in ("planner",):
@@ -78,9 +81,9 @@ async def main():
       # 6 · V347: no BDM role any more — not in the role picker, and a saved BDM opens as an agent
       if await pg.locator('[data-role="bdm"]').count(): fails.append(f"{w}: BDM is back in the role picker")
       if "BDM" in await pg.evaluate("document.body.innerText"): fails.append(f"{w}: the word BDM is shown")
-      await pg.evaluate("(()=>{const S=JSON.parse(localStorage.getItem('aam-state-v31'));S.role='bdm';S.view='all';localStorage.setItem('aam-state-v31',JSON.stringify(S))})()"); await pg.reload(); await pg.wait_for_timeout(500)
+      await pg.evaluate("(()=>{const S=JSON.parse(localStorage.getItem('aam-state-v32'));S.role='bdm';S.view='all';localStorage.setItem('aam-state-v32',JSON.stringify(S))})()"); await pg.reload(); await pg.wait_for_timeout(500)
       await pg.evaluate("document.querySelectorAll('.celebrate').forEach(e=>e.remove())")
-      if await pg.evaluate("JSON.parse(localStorage.getItem('aam-state-v31')).role") != "agent": fails.append(f"{w}: a saved BDM did not open as an agent")
+      if await pg.evaluate("JSON.parse(localStorage.getItem('aam-state-v32')).role") != "agent": fails.append(f"{w}: a saved BDM did not open as an agent")
       # V262: the plain "ดูข้อมูลของ" select is gone (searchable picker instead)
       for r0 in ("manager",):
         await pg.evaluate("(r)=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());document.querySelector('[data-role=\"'+r+'\"]').click()}", r0); await pg.wait_for_timeout(400)
@@ -88,7 +91,7 @@ async def main():
         for v in ("home", "prospects", "calendar"):
           await pg.evaluate("v=>document.querySelector('[data-view=' + JSON.stringify(v) + ']').click()", v); await pg.wait_for_timeout(300)
           if await pg.locator('#viewSel').count() or "ดูข้อมูลของ" in await pg.evaluate("document.querySelector('#main').innerText"): fails.append(f"{w}: old 'ดูข้อมูลของ' select is back on {v}")
-      await pg.evaluate("(()=>{const S=JSON.parse(localStorage.getItem('aam-state-v31'));S.role='agent';S.view='all';localStorage.setItem('aam-state-v31',JSON.stringify(S))})()")
+      await pg.evaluate("(()=>{const S=JSON.parse(localStorage.getItem('aam-state-v32'));S.role='agent';S.view='all';localStorage.setItem('aam-state-v32',JSON.stringify(S))})()")
       if errs: fails.append(f"{w}: errors {errs[:2]}")
       # V282 · UM/TM team view: no "เพิ่มรายชื่อ" button
       if w == 390:

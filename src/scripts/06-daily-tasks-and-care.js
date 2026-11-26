@@ -34,7 +34,6 @@
         recommend(ag.id).forEach((t) => S.tasks.push(Object.assign({ id: "t" + (S.seq++), agentId: ag.id, date: todayISO, status: "todo", result: "" }, t)));
       ensureCollect(ag.id);
       topUpCalls(ag.id);
-      ensureSocial(ag.id);
       ensureReview(ag.id);
       ensureCare(ag.id);
     });
@@ -120,15 +119,6 @@
       S.tasks.push({ id: "t" + (S.seq++), agentId: id, date: todayISO, time: "", kind: "review", prospectId: p.id, title: "นัดทบทวนกรมธรรม์ " + p.name, reason: "ครบรอบ " + thDate(reviewNext(p), { day: "numeric", month: "short", year: "numeric" }), status: "todo", result: "" });
     });
   }
-  // V171 · one social post a day: once posted, nothing more today; an open one moves to today instead of piling up
-  function ensureSocial(id) {
-    const mine = S.tasks.filter((t) => t.agentId === id && t.kind === "social");
-    if (mine.some((t) => t.status === "done" && t.doneDate === todayISO)) return;
-    const open = mine.find((t) => t.status !== "done");
-    if (open) { if (open.date !== todayISO) { open.date = todayISO; delete open.socK; delete open.socTone; delete open.capText; delete open.prep; delete open.out; } open.title = "สร้างสื่อประชาสัมพันธ์"; return; }
-    S.tasks.push({ id: "t" + (S.seq++), agentId: id, date: todayISO, time: "", kind: "social", prospectId: null, title: "สร้างสื่อประชาสัมพันธ์", reason: "", status: "todo", result: "" });
-  }
-
   /* daily call list: today's contact goal turned into the actual people to phone, picked by plain rules */
   // newest first, the same way everywhere: the day added, then the moment added, then the running number
   const idNum = (p) => parseInt(String(p.id).replace(/\D/g, ""), 10) || 0;
@@ -230,7 +220,6 @@
       follow: (() => { const fp = t.prospectId && findP(t.prospectId), l = fp && fp.stage >= STG.APPLY ? "อัปเดตสถานะใบคำขอ" : "ติดตามผลการเสนอขาย"; /* V249 · the same words as the card */ return { label: l, icon: "repeat", cls: "follow", action: fp && fp.stage >= STG.APPLY ? "อัปเดตสถานะ" : "ติดตามผล" }; })(),
       add: { label: "เป้าหมาย " + (t.target || 3) + " ราย", icon: "prospects", cls: "add", action: "เพิ่มรายชื่อ" },
       care: { label: t.care === "bday" ? "อวยพรวันเกิด" : t.care === "event" ? "ดูแลก่อนเหตุการณ์สำคัญ" : "ทักทายถามข่าว", icon: "user", cls: "present", action: "บันทึกการติดต่อลูกค้า" },
-      social: { label: "สร้างสื่อประชาสัมพันธ์", icon: "share", cls: "present", action: "โพสต์แล้ว" },
       review: { label: "ครบรอบกรมธรรม์ · ทบทวนประจำปี", icon: "cal", cls: "meet", action: "นัดทบทวน" },
       next: { label: t.sub || "ขั้นตอนถัดไป", icon: { meet: "meet", app: "check", deliver: "meet", present: "board" }[t.step] || "user", cls: { meet: "meet", app: "done", deliver: "meet", present: "present" }[t.step] || "add", action: "ทำต่อ" }
     }[t.kind];

@@ -10,7 +10,6 @@ select:hover, .field input:hover, .field textarea:hover, .home-find input:hover 
 select:focus-visible, .field input:focus-visible, .field textarea:focus-visible, .home-find input:focus-visible { border-color: var(--cyan); outline: none; box-shadow: 0 0 0 3px var(--cyan-soft); }
 .field input, .home-find input { min-height: 48px; border-radius: 10px; font-size: 16.5px; }
 .has-err input:not([type="radio"]), .has-err select, .has-err textarea { border-color: var(--hot); }
-.soc-go { width: 100%; margin: 4px 0 12px; text-decoration: none; }
 .cap { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); line-height: 1.55; }
 .cap small { font-size: 15px; color: var(--muted); font-weight: 600; }
 .cap[aria-checked="true"] { border-color: var(--cyan); background: var(--cyan-soft); }

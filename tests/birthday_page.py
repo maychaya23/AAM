@@ -12,9 +12,12 @@ async def main(b):
     C.ok(not await pg.locator(".bday-strip, .bday-name").count() and "🎂" not in await text_of(pg, ".tasks-box"), "the old orange name buttons and 🎂 are gone")
     C.ok("ตราประทับ" not in await text_of(pg, "#main") and not await pg.locator(".stamps, .stamp-dots").count(), "V299 · no ตราประทับ (stamp card) on the home page")
     C.ok(not await pg.locator("#main .rw-card").count(), "V357 · รางวัลของฉัน is no longer a card on the home page")
-    await pg.click("#prizeBtn"); await pg.wait_for_timeout(400)
+    await pg.click("#prizeBtn"); await pg.wait_for_timeout(400)  # V358 · a spin is waiting: the gift button opens the wheel first
+    await pg.evaluate("document.querySelectorAll('.celebrate').forEach(e=>e.remove())")
+    if not await pg.locator(".rw-card").count():  # the wheel opened: go to the รางวัลของฉัน page itself
+        await pg.goto(pg.url.split("#")[0] + "#myprize"); await pg.reload(); await pg.wait_for_timeout(900); await pg.evaluate("document.querySelectorAll('.celebrate').forEach(e=>e.remove())")
     rw = await text_of(pg, ".rw-card")
-    C.ok("เกียรติบัตร" not in rw and await pg.locator(".rw-card .rw-road .rw-ms").count() == 4 and not any(e in rw for e in ["🎁", "🎡", "🏅", "🔑"]), "V300 · รางวัลของฉัน: road 25/50/75/100, line icons, no certificate", rw[:120])
+    C.ok("เกียรติบัตร" not in rw and await pg.locator(".rw-card .rw-road .rw-ms").count() == 4 and not any(e in rw for e in ["🎁", "🎡", "🏅"]), "V300 · รางวัลของฉัน: road 25/50/75/100, line icons, no certificate", rw[:120])
     await nav(pg, "home")
     t0 = await text_of(pg, ".tk-prog-txt")
     await pg.click('[data-act="bdayPage"]'); await pg.wait_for_timeout(500)

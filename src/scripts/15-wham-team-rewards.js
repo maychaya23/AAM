@@ -78,9 +78,12 @@
     return ws[ws.length - 1].p;
   }
   const pzTake = (p) => { if (p && p.stock != null) p.stock = Math.max(0, p.stock - 1); };
-  // the prize's picture: Admin's photo if there is one, otherwise its line icon
-  const pzVis = (p, cls) => p.img ? '<img class="pz-img' + (cls ? " " + cls : "") + '" src="' + p.img + '" alt="">' : rwSvg(p.ico || "gift");
-  const rwTile = (k, tone) => { const p = prizeCat().find((x) => x.k === k); return '<span class="rw-ti' + (tone ? " " + tone : "") + (p && p.img ? " ph" : "") + '">' + (p ? pzVis(p) : rwSvg(k)) + "</span>"; };
+  // V358 · the wheel prizes show as emoji again (on the wheel and in every prize list): 🩵 ใส่ใจ · 🔑 พวงกุญแจ · ☕ บัตรกาแฟ · 🥤 แก้วน้ำ
+  const PZ_EMO = { heart: "🩵", key: "🔑", coffee: "☕", cup: "🥤" };
+  const pzIcoVis = (k) => PZ_EMO[k] ? '<span class="pz-emo" aria-hidden="true">' + PZ_EMO[k] + "</span>" : rwSvg(k);
+  // the prize's picture: Admin's photo if there is one, otherwise its emoji or line icon
+  const pzVis = (p, cls) => p.img ? '<img class="pz-img' + (cls ? " " + cls : "") + '" src="' + p.img + '" alt="">' : pzIcoVis(p.ico || "gift");
+  const rwTile = (k, tone) => { const p = prizeCat().find((x) => x.k === k); return '<span class="rw-ti' + (tone ? " " + tone : "") + (p && p.img ? " ph" : "") + '">' + (p ? pzVis(p) : pzIcoVis(k)) + "</span>"; };
   const SPIN_AT = [25, 50, 75];
   // the wheel: one slice per prize that can still be won, repeated so the wheel has at least 6 slices
   function wheelSlots() { const pool = pzPool("wheel"); if (!pool.length) return []; const rep = Math.max(1, Math.ceil(6 / pool.length)); let out = []; for (let i = 0; i < rep; i++) out = out.concat(pool); return out; }
@@ -90,6 +93,7 @@
     return '<svg viewBox="0 0 300 300" aria-hidden="true"><defs><clipPath id="whc"><circle cx="0" cy="0" r="25"/></clipPath></defs>' + slots.map((z, i) => {
       const a0 = i * A, mid = a0 + A / 2, ci = i % 4 === 0 && i === slots.length - 1 ? 1 : i % 4, y = C - 88;
       const pic = z.img ? '<g transform="translate(' + C + " " + y + ')"><circle r="27" fill="#fff"/><image href="' + z.img + '" x="-25" y="-25" width="50" height="50" preserveAspectRatio="xMidYMid slice" clip-path="url(#whc)"/></g>'
+        : PZ_EMO[z.ico] ? '<g transform="translate(' + C + " " + y + ')"><circle r="27" fill="#fff"/><text y="1" text-anchor="middle" dominant-baseline="central" font-size="32">' + PZ_EMO[z.ico] + "</text></g>"
         : '<g transform="translate(' + (C - 18) + " " + (y - 18) + ') scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (RW_ICO[z.ico] || RW_ICO.gift) + "</g>";
       return '<path d="M' + C + " " + C + " L" + pt(a0, R) + " A" + R + " " + R + " 0 0 1 " + pt(a0 + A, R) + ' Z" fill="' + cols[ci] + '" stroke="#fff" stroke-width="3"/>' +
         '<g transform="rotate(' + mid + " " + C + " " + C + ')">' + pic + "</g>";

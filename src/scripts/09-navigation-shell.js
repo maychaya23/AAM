@@ -33,9 +33,9 @@
     $("#tabNav").style.setProperty("--tabs", items.length);
     $("#tabNav").innerHTML = items.map(({ v, cnt }) => '<button type="button" data-view="' + v.id + '"' + (v.id === navCur() ? ' aria-current="page"' : "") + ">" + ico(v.id) + "<span>" + v.th + "</span>" + cnt + "</button>").join("");
     const u = me();
-    // V357 · รางวัลของฉัน: a trophy button beside the name on every page (not Admin) · a green dot when a spin or a gift box waits
+    // V358 · gift button (was a trophy, V357) beside the name on every page (not Admin) · a green dot when a spin or a gift box waits
     prizeBtnSync();
-    $("#userBox").innerHTML = '<div class="av">' + ico({ agent: "user", manager: "team", tm: "team", admin: "shield" }[u.role]) + "</div><div><b>" + esc(staffName(u)) + "</b>" + roleMenu() + "</div>";
+    $("#userBox").innerHTML = "<div><b>" + esc(staffName(u)) + "</b>" + roleMenu() + "</div>";
   }
   function navCur() { return current === "person" ? personBack : current === "greet" ? (greetBack === "person" ? personBack : greetBack) : current; }
   function go(v) { current = v; try { if (v !== "person" && v !== "greet") { localStorage.setItem("aam-view2", v); localStorage.removeItem("aam-page"); } else localStorage.setItem("aam-page", JSON.stringify(v === "person" ? { v, id: personId, back: personBack } : { v, id: greetId, back: greetBack, pback: personBack, mode: recMode, meet: !!(cfPage && cfPage.meet), step: cfPage ? cfPage.step : "", task: ((tcPage && tcPage.task) || (cfPage && cfPage.task) || {}).id || "" })); } catch (e) {} render(); window.scrollTo(0, 0); }
@@ -163,7 +163,7 @@
     if (tb) { const own = S.role === "admin" ? null : me().id, bg = own ? ((S.badges || {})[own]) || {} : {}, wait = (bg.spins || []).length + (((bg.sales || {}).boxes) || []).length;
       tb.hidden = !own; tb.setAttribute("aria-current", current === "myprize" ? "page" : "false");
       tb.setAttribute("aria-label", "รางวัลของฉัน" + (wait ? " · มีสิทธิ์รอใช้ " + wait : ""));
-      tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6M10 17h4"/></svg>' + (wait ? '<span class="pz-dot" aria-hidden="true"></span>' : ""); }
+      tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + RW_ICO.gift + "</svg>" + (wait ? '<span class="pz-dot" aria-hidden="true"></span>' : ""); }
   }
   function render() {
     if (S.role === "admin" && !ADMIN_PAGES.includes(current)) current = "rewards"; // V352 · Admin has no home page

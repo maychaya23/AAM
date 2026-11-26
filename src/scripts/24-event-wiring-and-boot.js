@@ -3,6 +3,8 @@
     const vtb = e.target.closest("[data-vtab]"); if (vtb) { setViewTab(vtb.dataset.vtab); pDetail = null; gStep = null; gDraft = null; gView = null; render(); return; }
     const tkt = e.target.closest("[data-tktab]"); if (tkt) { tkTab = tkt.dataset.tktab; showAllTasks = false; render(); const nt = document.querySelector('.tk-tab[aria-selected="true"]'); if (nt) nt.scrollIntoView({ block: "nearest", inline: "nearest" }); return; }
     const nav = e.target.closest("[data-view]"); if (nav) { if (nav.dataset.view === "planner") { gStep = null; gDraft = null; gCalc = false; gView = null; } pDetail = null; return go(nav.dataset.view); } // V182 · the menu always opens the planner's first page
+    // V358 · the gift button: a spin waiting → the wheel · a gift box waiting → open it · otherwise → รางวัลของฉัน
+    if (e.target.closest("#prizeBtn")) { const id = me().id, bg = ((S.badges || {})[id]) || {}; if ((bg.spins || []).length) return spinWheel(id); if ((((bg.sales || {}).boxes) || []).length) return openGift(id); pDetail = null; return go("myprize"); }
     const role = e.target.closest("[data-role]");
     if (role) { demoOpen = false; S.role = role.dataset.role; S.view = role.dataset.role === "manager" || role.dataset.role === "tm" ? ROLE_USER[role.dataset.role] : "all"; S.viewTeam = "all"; save(); render(); const n = visibleAgents().length; toast("สลับเป็น " + ROLE_LABEL[S.role] + (S.role === "agent" ? ": เห็นเฉพาะข้อมูลของตนเอง" : S.role === "admin" ? ": เห็นข้อมูลทุกเขต " + TEAM_NAMES.length + " เขต " + n + " คน" : ": เห็นข้อมูล" + nodeName(rootNode(), true) + " " + n + " คน"), true); return; }
     if (e.target.closest("[data-empty]")) { const r = S.role; S = emptySeed(); S.role = r; demoOpen = false; save(); render(); return toast("ล้างข้อมูลทั้งหมดแล้ว เริ่มจากศูนย์", true); }
@@ -151,7 +153,6 @@
       case "doTask": {
         const tk = S.tasks.find((x) => x.id === id);
         if (tk.kind === "add") return dlgFive(Math.max(1, tk.target - (tk.progress || 0)));
-        if (tk.kind === "social") return dlgSocial(tk);
         if (tk.kind === "care") return dlgAfter(findP(tk.prospectId), tk);
         if (tk.kind === "review") return dlgEvent(findP(tk.prospectId), "review"); // V292
         if (tk.kind === "collect") return tk.prospectId ? dlgContact(findP(tk.prospectId)) : dlgPickContact(noChannel(tk.agentId));
@@ -307,7 +308,9 @@
     if (current !== "person" || (e.target.id !== "careDay" && e.target.id !== "careMon")) return;
     const p = findP(personId); if (!p) return;
     const d = +$("#careDay").value, m = +$("#careMon").value, c = careOf(p);
-    if (d && m) { const max = new Date(2024, m, 0).getDate(); c.bday = pad(m) + "-" + pad(Math.min(d, max)); save(); toast("บันทึกวันเกิดแล้ว"); render(); }
+    if (d && m) { const max = new Date(2024, m, 0).getDate(); c.bday = pad(m) + "-" + pad(Math.min(d, max));
+      const kn = p.know; if (kn && kn.dob) { kn.dob = kn.dob.slice(0, 5) + c.bday; p.age = ageFromDob(kn.dob); } // V358 · the full birthday keeps its year and takes the new day and month
+      save(); toast("บันทึกวันเกิดแล้ว"); render(); }
     else if (!d && !m) { c.bday = ""; save(); render(); }
   });
   main.addEventListener("change", (e) => { if (current === "person" && e.target.id === "ppNote") { const p = findP(personId); if (p) { p.note = cleanNote(e.target.value); save(); toast("บันทึกโน้ตแล้ว"); } } });

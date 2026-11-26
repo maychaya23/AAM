@@ -164,7 +164,7 @@
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-kfam]"), dl = e.target.closest("[data-kfamdel]"), clr = e.target.closest("[data-kdobclr]"); if (!a && !dl && !clr) return;
     const p = findP(personId); if (!p || masked(p)) return;
-    if (clr) { delete knowOf(p).dob; dobDraft = { id: null, d: "", m: "", y: "" }; save(); knowRedraw(p); knowFlash("dob"); return; }
+    if (clr) { const was = knowOf(p).dob; delete knowOf(p).dob; if (was && careOf(p).bday === was.slice(5)) careOf(p).bday = ""; dobDraft = { id: null, d: "", m: "", y: "" }; save(); knowRedraw(p); knowFlash("dob"); return; }
     if (a) return dlgFam(p, a.dataset.kfam === "new" ? null : a.dataset.kfam);
     // remove asks once more on the same page (no confirm box)
     if (dl.dataset.sure !== "1") { dl.dataset.sure = "1"; dl.textContent = "แตะอีกครั้งเพื่อยืนยันลบ"; return; }
@@ -178,8 +178,8 @@
     dobDraft[part] = e.target.value;
     const iso = dobIso(dobDraft.d, dobDraft.m, dobDraft.y);
     if (iso === null) { toast("วันเกิดไม่ถูกต้อง"); return; }
-    if (iso) { kn.dob = iso; p.age = ageFromDob(iso); kn.updated = todayISO; save(); knowRedraw(p); knowFlash("dob"); }
-    else if (kn.dob) { delete kn.dob; save(); knowRedraw(p); }
+    if (iso) { kn.dob = iso; p.age = ageFromDob(iso); kn.updated = todayISO; careOf(p).bday = iso.slice(5); /* V358 · one birthday per person: the reminder (day and month) follows the full date */ save(); knowRedraw(p); knowFlash("dob"); }
+    else if (kn.dob) { if (careOf(p).bday === kn.dob.slice(5)) careOf(p).bday = ""; delete kn.dob; save(); knowRedraw(p); }
   });
   function knowField(p, k) {
     if (k === "pname") return '<div class="kn-f field"><label for="kn_pname">' + KNOW_LBL[k] + '</label><input id="kn_pname" data-knt="pname" maxlength="40" autocomplete="off" value="' + esc(p.name) + '"></div>';
@@ -658,7 +658,7 @@
     return '<div class="ct-confirm"><b>แอดเพื่อนใน LINE เรียบร้อยแล้วใช่ไหม</b><span>ถ้าแอป LINE ไม่เปิด ให้เปิดแอป LINE เอง แล้วไปที่ เพิ่มเพื่อน</span></div>' +
       '<div class="ct-btns"><button type="button" class="btn" data-ct="back">ยังไม่ได้</button><button type="button" class="btn primary" data-ct="doneLine">แอดแล้ว</button></div>';
   }
-  /* weekly social post: the agent shares a company post on their own account, AAM only keeps that it was done */
+  /* บันทึกการติดต่อลูกค้า: after-sale contact with a customer */
   let af = null;
   function dlgAfter(p, task) {
     if (!p || masked(p)) { toast("บันทึกได้เฉพาะตัวแทนเจ้าของรายชื่อ"); return; }
@@ -783,7 +783,3 @@
       }, "บันทึกรายชื่อ");
     setTimeout(() => { const f = $("#ref0"); if (f) f.focus(); }, 0);
   }
-  // topics by time of year, with a ready caption; nothing about returns or terms beyond the policy
-  /* captions to copy for a social post, by time of year; written as ดิฉัน/ค่ะ and switched to ผม/ครับ for male agents.
-     Nothing about returns, tax amounts or policy terms; Admin can add the company's own approved captions. */
-

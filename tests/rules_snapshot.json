@@ -442,90 +442,90 @@
    "a11",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 20,
+    "contacts": 100
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 47,
+    "contacts": 235
    }
   ],
   [
    "a12",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 25,
+    "contacts": 84
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 57,
+    "contacts": 190
    }
   ],
   [
    "a13",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 17,
+    "appts": 27,
+    "contacts": 90
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 40,
+    "appts": 62,
+    "contacts": 207
    }
   ],
   [
    "a14",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 20,
+    "contacts": 80
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 47,
+    "contacts": 188
    }
   ],
   [
    "a15",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 17,
+    "appts": 27,
+    "contacts": 135
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 40,
+    "appts": 62,
+    "contacts": 310
    }
   ],
   [
    "a16",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 25,
+    "contacts": 100
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 57,
+    "contacts": 228
    }
   ],
   [
@@ -547,30 +547,30 @@
    "a18",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 17,
+    "appts": 27,
+    "contacts": 90
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 40,
+    "appts": 62,
+    "contacts": 207
    }
   ],
   [
    "a19",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 20,
+    "contacts": 80
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 47,
+    "contacts": 188
    }
   ],
   [
@@ -607,15 +607,15 @@
    "a21",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 25,
+    "contacts": 100
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 57,
+    "contacts": 228
    }
   ],
   [
@@ -637,45 +637,45 @@
    "a23",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 20,
+    "contacts": 80
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 47,
+    "contacts": 188
    }
   ],
   [
    "a24",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 17,
+    "appts": 27,
+    "contacts": 108
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 40,
+    "appts": 62,
+    "contacts": 248
    }
   ],
   [
    "a25",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 25,
+    "contacts": 72
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 57,
+    "contacts": 163
    }
   ],
   [
@@ -697,30 +697,30 @@
    "a27",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 17,
+    "appts": 27,
+    "contacts": 78
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 40,
+    "appts": 62,
+    "contacts": 178
    }
   ],
   [
    "a28",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 20,
+    "contacts": 100
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 47,
+    "contacts": 235
    }
   ],
   [
@@ -757,15 +757,15 @@
    "a30",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 25,
+    "contacts": 84
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 57,
+    "contacts": 190
    }
   ],
   [
@@ -787,15 +787,15 @@
    "a32",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 20,
+    "contacts": 45
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 47,
+    "contacts": 105
    }
   ],
   [
@@ -817,30 +817,30 @@
    "a34",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 25,
+    "contacts": 72
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 57,
+    "contacts": 163
    }
   ],
   [
    "a35",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 17,
+    "appts": 27,
+    "contacts": 78
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 40,
+    "appts": 62,
+    "contacts": 178
    }
   ],
   [
@@ -877,75 +877,75 @@
    "a38",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 25,
+    "contacts": 84
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 57,
+    "contacts": 190
    }
   ],
   [
    "a39",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 17,
+    "appts": 27,
+    "contacts": 108
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 40,
+    "appts": 62,
+    "contacts": 248
    }
   ],
   [
    "a4",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 17,
+    "appts": 27,
+    "contacts": 108
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 40,
+    "appts": 62,
+    "contacts": 248
    }
   ],
   [
    "a40",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 20,
+    "contacts": 58
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 47,
+    "contacts": 135
    }
   ],
   [
    "a41",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 17,
+    "appts": 27,
+    "contacts": 90
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 40,
+    "appts": 62,
+    "contacts": 207
    }
   ],
   [
@@ -1057,15 +1057,15 @@
    "a49",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 20,
+    "contacts": 58
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 47,
+    "contacts": 135
    }
   ],
   [
@@ -1087,15 +1087,15 @@
    "a6",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 20,
+    "contacts": 58
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 47,
+    "contacts": 135
    }
   ],
   [
@@ -1117,15 +1117,15 @@
    "a8",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 25,
+    "contacts": 84
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 57,
+    "contacts": 190
    }
   ],
   [
@@ -1192,30 +1192,30 @@
    "m12",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 17,
+    "appts": 27,
+    "contacts": 90
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 40,
+    "appts": 62,
+    "contacts": 207
    }
   ],
   [
    "m13",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 17,
+    "appts": 27,
+    "contacts": 108
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 40,
+    "appts": 62,
+    "contacts": 248
    }
   ],
   [
@@ -1237,15 +1237,15 @@
    "m15",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 20,
+    "contacts": 67
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 47,
+    "contacts": 157
    }
   ],
   [
@@ -1282,15 +1282,15 @@
    "m1y",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 25,
+    "contacts": 100
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 57,
+    "contacts": 228
    }
   ],
   [
@@ -1312,60 +1312,60 @@
    "m2",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 16,
+    "appts": 25,
+    "contacts": 84
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 37,
+    "appts": 57,
+    "contacts": 190
    }
   ],
   [
    "m2x",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 17,
+    "appts": 27,
+    "contacts": 78
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 40,
+    "appts": 62,
+    "contacts": 178
    }
   ],
   [
    "m3",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 17,
+    "appts": 27,
+    "contacts": 108
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 40,
+    "appts": 62,
+    "contacts": 248
    }
   ],
   [
    "m4",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 17,
+    "appts": 27,
+    "contacts": 108
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 40,
+    "appts": 62,
+    "contacts": 248
    }
   ],
   [
@@ -1432,15 +1432,15 @@
    "m9",
    {
     "closes": 10,
-    "presents": 34,
-    "appts": 57,
-    "contacts": 190
+    "presents": 17,
+    "appts": 27,
+    "contacts": 90
    },
    {
     "closes": 24,
-    "presents": 80,
-    "appts": 134,
-    "contacts": 447
+    "presents": 40,
+    "appts": 62,
+    "contacts": 207
    }
   ],
   [

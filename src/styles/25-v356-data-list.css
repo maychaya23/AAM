@@ -76,9 +76,19 @@ button.brand:active .mark { transform: scale(.96); }
 .lws-btns .lws-share svg { flex: none; width: 20px; height: 20px; }
 @media (max-width: 340px) { .lws-btns { grid-template-columns: 1fr; } }
 
-/* V357 · trophy button in the top bar → รางวัลของฉัน (all roles but Admin) */
-.hd-prize { position: relative; width: 46px; height: 46px; flex: none; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.55); background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; }
-.hd-prize svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.hd-prize[aria-current="page"] { background: #fff; color: #0058A9; border-color: #fff; }
+/* V358 · gift button in the top bar (same size, white circle and style as the old person icon) → wheel / gift box / รางวัลของฉัน */
+.hd-prize { position: relative; width: 42px; height: 42px; flex: none; border-radius: 50%; border: 0; background: #fff; color: var(--blue); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.hd-prize svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hd-prize[aria-current="page"] { box-shadow: 0 0 0 3px #00AEEF; }
 .hd-prize:focus-visible { outline: 3px solid #BCD631; outline-offset: 2px; }
-.hd-prize .pz-dot { position: absolute; top: 2px; right: 2px; width: 13px; height: 13px; border-radius: 50%; background: #BCD631; border: 2px solid #0058A9; }
+.hd-prize .pz-dot { position: absolute; top: -1px; right: -1px; width: 13px; height: 13px; border-radius: 50%; background: #BCD631; border: 2px solid #0058A9; }
+/* V358 · wheel prizes as emoji */
+.pz-emo { font-size: 26px; line-height: 1; font-style: normal; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.wheel-legend .wl-i .pz-emo { font-size: 22px; width: 26px; text-align: center; flex: none; }
+.pz-big .pz-emo { font-size: 1em; }
+.pz-ic .pz-emo { font-size: 24px; }
+.rw-hw .rw-ti .pz-emo,
+.rw-pz .rw-ti .pz-emo { font-size: 22px; }
+
+/* V358 · person page: the new fields in one place */
+.pf-facts { margin: 0 0 6px; line-height: 1.6; }

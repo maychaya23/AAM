@@ -17,7 +17,7 @@
 .pc-name { font-size: 17px; font-weight: 600; color: var(--head); min-width: 0; overflow-wrap: anywhere; }
 .pc-go { color: var(--blue); font-weight: 600; font-size: 15.5px; white-space: nowrap; }
 #dlgForm .tc-head { margin-bottom: 14px; }
-/* V171 · social post of the day *//* V174 · สคริปต์ช่วยขาย */
+/* V174 · สคริปต์ช่วยขาย */
 .sc-page { max-width: none; }
 /* V177 · monthly plan: month + FYP → tip → 4 boxes in a row *//* V178 · planner */
 .wd-btn { gap: 6px; min-height: 44px; }

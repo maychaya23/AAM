@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const STORE_KEY = "aam-state-v31"; // V256 · new sample data; the previous key ("aam-state-v30") stays in the browser untouched as a backup
+  const STORE_KEY = "aam-state-v32"; // V358 · new sample data with the new fields; the user chose to replace older data in every browser automatically
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pad = (n) => String(n).padStart(2, "0");

@@ -97,12 +97,27 @@
     p.last = todayISO; save(); render(); toast("เปิดโอกาสขายใหม่แล้ว · ประวัติเดิมยังอยู่ครบ");
   }
   // V321 · "สรุปลูกค้า": รวมสิ่งที่เคยคุยและสนใจไว้ที่เดียว จากข้อมูลที่มีอยู่แล้วในระบบ (ไม่ได้เก็บข้อมูลใหม่)
+  // V358 · the new fields on the person page: age (birthday) · sex · marital status · family · income · interests
+  function profFacts(p) {
+    const kn = p.know || {}, a = ageOf(p), fam = famOf(p), kids = fam.filter((m) => m.rel === "บุตร").length, out = [];
+    if (a != null) out.push("อายุ " + a + " ปี" + (kn.dob ? " (เกิด " + thDate(kn.dob, { day: "numeric", month: "short", year: "numeric" }) + ")" : ""));
+    if (kn.sex && kn.sex !== "ไม่ระบุ") out.push(esc(kn.sex));
+    if (kn.marital) out.push(esc(kn.marital));
+    if (kids) out.push("บุตร " + kids + " คน");
+    const inc = INC_OLD[kn.income] || kn.income; if (inc) out.push("รายได้ " + esc(inc) + " บาท/ปี");
+    const fl = fam.map((m) => { const ma = memAge(m); return esc(m.name || m.rel) + " (" + esc(m.rel) + (ma != null ? " " + ma + " ปี" : "") + ")"; });
+    const want = catNow(kn.want);
+    return (out.length ? '<p class="pf-facts"><b>ข้อมูลส่วนตัว:</b> ' + out.join(" · ") + "</p>" : "") + (fl.length ? '<p class="pf-facts"><b>ครอบครัว:</b> ' + fl.join(" · ") + "</p>" : "") +
+      (want.length ? '<p class="pf-facts"><b>สนใจผลิตภัณฑ์:</b> ' + want.map(esc).join(", ") + "</p>" : "");
+  }
   function insightsCard(p) {
-    if (masked(p) || p.listed || isEnded(p) || isClient(p) || statusOf(p) === "no") return "";
+    if (masked(p) || p.listed || isEnded(p) || statusOf(p) === "no") return "";
+    const facts = profFacts(p);
+    if (isClient(p)) return facts ? '<section class="panel insights-card"><div class="panel-head"><div><h2>ข้อมูลลูกค้า</h2></div></div>' + facts + "</section>" : "";
     const pr = prof(p), topics = pr.topics || [], interests = pr.interests || [];
     const n = knowCount(p), total = KNOW_ALL.length, missing = total - n;
-    if (!topics.length && !interests.length && !missing) return "";
-    return '<section class="panel insights-card"><div class="panel-head"><div><h2>สรุปข้อมูล</h2></div></div>' +
+    if (!facts && !topics.length && !interests.length && !missing) return "";
+    return '<section class="panel insights-card"><div class="panel-head"><div><h2>สรุปข้อมูล</h2></div></div>' + facts +
       (interests.length ? '<p style="margin:0 0 6px"><b>สนใจเป็นพิเศษ:</b> ' + interests.map(esc).join(", ") + "</p>" : "") +
       (topics.length ? '<p style="margin:0 0 6px"><b>เคยคุยเรื่อง:</b> ' + topics.map(esc).join(", ") + "</p>" : "") +
       '<p class="muted" style="margin:0">' + (missing > 0 ? "ข้อมูลยังขาดอีก " + missing + " จาก " + total + " รายการ · ดูที่ \"รู้จักผู้มุ่งหวังมากขึ้น\" ด้านล่าง" : "เก็บข้อมูลครบแล้ว") + "</p></section>";

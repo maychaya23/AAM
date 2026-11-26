@@ -19,7 +19,7 @@
     // V247 · "เพิ่มรายชื่อ" moved into the Pipeline box of "เส้นทางการขาย"; Call Program stays alone at the top right
     return head("", cpBtn()) +
       listPipe(all) + srcBox(all) +
-      '<div class="toolbar list-tools"><input class="search" id="pSearch" type="search" placeholder="ค้นหาชื่อ หรืออาชีพ" value="' + esc(pq) + '" aria-label="ค้นหารายชื่อ">' +
+      '<div class="toolbar list-tools"><input class="search" id="pSearch" type="search" placeholder="ค้นหาชื่อ อาชีพ จังหวัด หรือชื่อคนในครอบครัว" value="' + esc(pq) + '" aria-label="ค้นหารายชื่อ">' +
       '<select class="sel" id="pSrc" aria-label="แหล่งที่มา"><option value="all">ทุกแหล่งที่มา</option>' + SOURCES.map((s) => "<option" + (pSrc === s ? " selected" : "") + ">" + s + "</option>").join("") + "</select></div>" +
       pfBar() + flagRow(all) +
       '<div id="plist">' + prospectCards(all) + "</div>";
@@ -67,12 +67,14 @@
     return '<div class="pipe-hint' + (ok ? " ok" : "") + '"><span><b>' + (ok ? "Pipeline ไม่แห้ง" : "อย่าปล่อยให้ Pipeline แห้ง") + "</b> " + msg + (n <= 90 ? ' <span class="muted">· 90 วันสุดท้าย เหลือ ' + n + " วัน</span>" : "") + "</span>" + act + "</div>";
   }
   let pSort = "new";
+  // V358 · search: name and occupation, plus (own names only) province, marital status and family members' names
+  const pSearchText = (p) => { const kn = (!masked(p) && p.know) || {}; return [pName(p), p.job, kn.occ, kn.occGroup, kn.prov, kn.marital].concat((kn.fam || []).map((m) => m.name)).filter(Boolean).join(" ").toLowerCase(); };
   function prospectCards(all) {
     all = all || S.prospects.filter(inScope);
     const q = pq.trim().toLowerCase();
     // a stage shows the live deals in it (the same people its count shows); pick a status chip to see the parked or declined ones too
     const stageOk = (p) => pStage === "all" || (pStage === "no" ? intGroup(p) === "no" : (pStage === "names" ? p.listed : !p.listed && !isEnded(p) && p.stage === +pStage) && active(p));
-    const list = all.filter((p) => (pBday ? bdayThisMonth(p) : pFlag === "stall" ? isStall(p) : pFlag === "purge" ? isPurge(p) : stageOk(p)) && (pSrc === "all" || p.source === pSrc) && (!q || (pName(p) + (p.job || "")).toLowerCase().includes(q)))
+    const list = all.filter((p) => (pBday ? bdayThisMonth(p) : pFlag === "stall" ? isStall(p) : pFlag === "purge" ? isPurge(p) : stageOk(p)) && (pSrc === "all" || p.source === pSrc) && (!q || pSearchText(p).includes(q)))
       .sort(byNewest);
     // V356 · the filters of the ตัวกรอง page: how many match, and how many could not be checked (a box not filled in)
     const base = list.length, fl = list.filter((p) => pfOk(p, pF)), miss = pfOn(pF) ? list.filter((p) => pfMiss(p, pF)).length : 0;
@@ -96,14 +98,14 @@
   const pfGroups = () => [["sex", "เพศ", ["ชาย", "หญิง"]], ["inc", "รายได้ต่อปี (บาท)", KNOW_OPT.income], ["mar", "สถานภาพ", KNOW_OPT.marital], ["kids", "บุตร", ["มีบุตร", "ไม่มีบุตร"]], ["want", "ความสนใจในผลิตภัณฑ์", KNOW_OPT.want]];
   const PF_AGES = [["", 29, "ต่ำกว่า 30"], [30, 55, "30–55"], [56, "", "56 ขึ้นไป"]];
   const pfOn = (f) => !!(f.ageMin !== "" || f.ageMax !== "" || f.sex.length || f.inc.length || f.mar.length || f.kids.length || f.want.length);
-  const pfVal = (p, k) => k === "sex" ? knowVal(p, "sex") : k === "inc" ? knowVal(p, "income") : k === "mar" ? knowVal(p, "marital") : k === "want" ? catNow(knowVal(p, "want")) : k === "kids" ? (kidsOf(p) == null ? "" : kidsOf(p) > 0 ? "มีบุตร" : "ไม่มีบุตร") : "";
+  const pfVal = (p, k) => masked(p) ? "" : k === "sex" ? knowVal(p, "sex") : k === "inc" ? knowVal(p, "income") : k === "mar" ? knowVal(p, "marital") : k === "want" ? catNow(knowVal(p, "want")) : k === "kids" ? (kidsOf(p) == null ? "" : kidsOf(p) > 0 ? "มีบุตร" : "ไม่มีบุตร") : "";
   // same group: any of the ticked · different groups: all of them
   function pfOk(p, f) {
     if (!pfOn(f)) return true;
-    if (f.ageMin !== "" || f.ageMax !== "") { const a = ageOf(p); if (a == null || (f.ageMin !== "" && a < +f.ageMin) || (f.ageMax !== "" && a > +f.ageMax)) return false; }
+    if (f.ageMin !== "" || f.ageMax !== "") { const a = (masked(p) ? null : ageOf(p)); if (a == null || (f.ageMin !== "" && a < +f.ageMin) || (f.ageMax !== "" && a > +f.ageMax)) return false; }
     return pfGroups().every(([k]) => { if (!f[k].length) return true; const v = pfVal(p, k); return Array.isArray(v) ? v.some((x) => f[k].includes(x)) : f[k].includes(v); });
   }
-  const pfMiss = (p, f) => ((f.ageMin !== "" || f.ageMax !== "") && ageOf(p) == null) || pfGroups().some(([k]) => f[k].length && (Array.isArray(pfVal(p, k)) ? !pfVal(p, k).length : !pfVal(p, k)));
+  const pfMiss = (p, f) => ((f.ageMin !== "" || f.ageMax !== "") && (masked(p) ? null : ageOf(p)) == null) || pfGroups().some(([k]) => f[k].length && (Array.isArray(pfVal(p, k)) ? !pfVal(p, k).length : !pfVal(p, k)));
   const pfAgeLbl = (f) => f.ageMin !== "" && f.ageMax !== "" ? "อายุ " + f.ageMin + "–" + f.ageMax + " ปี" : f.ageMin !== "" ? "อายุ " + f.ageMin + " ปีขึ้นไป" : "อายุไม่เกิน " + f.ageMax + " ปี";
   const filterIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>';
   const cardsIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>';
@@ -158,9 +160,9 @@
     const th = (k, t) => { const c = cols.find((x) => x[0] === k); return c ? '<th scope="col"><button type="button" class="pt-sort" data-act="pTSort" data-v="' + k + '" aria-label="เรียงตาม' + t + '">' + t + ' <span aria-hidden="true">' + (pTSort.k === k ? (pTSort.dir > 0 ? "↑" : "↓") : "↕") + "</span></button></th>" : '<th scope="col">' + t + "</th>"; };
     const inc = (v) => v ? v.replace(/,000,000/g, " ล้าน").replace(/,000/g, "K").replace(/^ไม่เกิน /, "≤ ").replace(/^มากกว่า /, "> ") : "—";
     return '<div class="pt-wrap tbl-wrap"><table class="pt"><thead><tr>' + th("name", "ชื่อ") + th("stage", "ขั้น") + th("age", "อายุ") + '<th scope="col">เพศ</th><th scope="col">รายได้/ปี</th><th scope="col">ครอบครัว</th><th scope="col">สนใจ</th>' + th("last", "ติดต่อล่าสุด") + '<th scope="col"><span class="sr-only">ทำต่อ</span></th></tr></thead><tbody>' +
-      rows.map(({ p, inf }) => { const so = statusOf(p), [bc, bt] = cardBadge(p), a = ageOf(p), kids = kidsOf(p), mar = knowVal(p, "marital"), want = catNow(knowVal(p, "want"));
+      rows.map(({ p, inf }) => { const so = statusOf(p), [bc, bt] = cardBadge(p), hid = masked(p), a = hid ? null : ageOf(p), kids = hid ? null : kidsOf(p), mar = hid ? "" : knowVal(p, "marital"), want = hid ? [] : catNow(knowVal(p, "want")); // V358 · a team member's name: personal data stays hidden
         return "<tr" + (so === "no" ? ' class="is-no"' : ' data-open="' + p.id + '" tabindex="0"') + '><th scope="row" class="pt-name"><b>' + esc(pName(p)) + '</b><small>' + esc(srcLabel(p)) + "</small></th>" +
-          '<td><span class="chip ' + bc + '">' + bt + "</span></td><td class=\"n\">" + (a == null ? "—" : a) + "</td><td>" + (knowVal(p, "sex") || "—") + "</td><td>" + inc(knowVal(p, "income")) + "</td>" +
+          '<td><span class="chip ' + bc + '">' + bt + "</span></td><td class=\"n\">" + (a == null ? "—" : a) + "</td><td>" + ((!hid && knowVal(p, "sex")) || "—") + "</td><td>" + inc(hid ? "" : knowVal(p, "income")) + "</td>" +
           "<td>" + ([mar, kids == null ? "" : kids ? "บุตร " + kids : "ไม่มีบุตร"].filter(Boolean).join(" · ") || "—") + "</td><td>" + (want.length ? want.map((w) => w.replace(/^คุ้มครอง/, "").replace(" (บำนาญ)", "")).join(" · ") : "—") + "</td>" +
           "<td>" + (p.last ? daysTxt(daysAgo(p.last)) : "—") + '</td><td class="pt-act">' + cardBtn(p, inf, so) + "</td></tr>"; }).join("") + "</tbody></table></div>";
   }

@@ -64,7 +64,7 @@ async def main(b):
     await pg.evaluate("()=>{__aam.prizeCat().find(p=>p.k==='key').stock=2; __aam.spinWheel('a1')}"); await pg.wait_for_timeout(200)
     await pg.click('[data-wh="spin"]'); await pg.wait_for_timeout(4600)
     C.ok(await pg.evaluate("__aam.prizeCat().find(p=>p.k==='key').stock") == 1 and await pg.evaluate("__aam.S.prizes.slice(-1)[0].item") == "key", "a win takes one piece off")
-    C.ok("พวงกุญแจ" in (await text_of(pg, ".wr-name") or "") and await pg.locator(".wr-pic svg").count() == 1, "result: the prize's line icon (no emoji) and name")
+    C.ok("พวงกุญแจ" in (await text_of(pg, ".wr-name") or "") and await pg.locator(".wr-pic .pz-emo").count() == 1, "result: the prize emoji 🔑 and name (V358)")
     await clean(pg)
     # usage page
     await role(pg, "admin"); await nav(pg, "users")
