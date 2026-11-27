@@ -30,6 +30,7 @@ STEPS = [
     ("ขั้น 5 ปิดการขาย · ขั้น 6 ออกกรมธรรม์ (V360)", [sys.executable, os.path.join(T, "v360.py")]),
     ("เครื่องมือชวนคุย · สำรวจความคิดเห็นด้านประกันชีวิต (V361)", [sys.executable, os.path.join(T, "v361.py")]),
     ("Responsive ทุกหน้า ทุกบทบาท 7 ขนาดจอ (V362)", [sys.executable, os.path.join(T, "v362.py")]),
+    ("Navigation ทุกหน้า + หน้าเต็มไม่ล็อกเมนู (V363)", [sys.executable, os.path.join(T, "v363.py")]),
 ]
 if "--full" in sys.argv:
     STEPS.append(("smoke: every page × role × device", [sys.executable, os.path.join(T, "smoke.py")]))

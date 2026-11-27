@@ -54,7 +54,10 @@ async def main(b):
         C.ok(await text_of(pg, ".lws-note") == "แบบทดสอบ 64 ข้อ แบ่งเป็น 4 ด้าน ด้านละ 16 ข้อ ตอบเพียง “ใช่” หรือ “ไม่ใช่” ใช้เวลาประมาณ 8–10 นาที", "%s: intro note text (V344)" % label)
         C.ok(not await pg.locator(".lws-done").count() and await text_of(pg, ".lws-hero h1") == "ชีวิตคุณสมดุลแค่ไหน?" and "ส่งข้อมูลแล้ว" in (await pg.evaluate("document.getElementById('toast').textContent")), "%s: sent → back to สำรวจ 4 บัญชีชีวิต + toast, no thank-you page (V344)" % label)
         await pg.goto(pg.url.split("#")[0]); await pg.wait_for_timeout(500); await pg.evaluate("document.querySelectorAll('.celebrate').forEach(e=>e.remove())")
-        p = await prospect(pg, "ทดสอบ ลิงก์%s" % label)
+        for _ in range(15):  # V363 · the link's answer arrives after the page loads: wait for it (was a fixed 0.5s, flaky)
+            p = await prospect(pg, "ทดสอบ ลิงก์%s" % label)
+            if p and p.get("tasks"): break
+            await pg.wait_for_timeout(200)
         C.ok(p and p["listed"] and any("แบบสำรวจ 4 บัญชีชีวิต" in t[2] for t in p["tasks"]), "%s: the name is in the list with a call-back task today" % label, p)
         kp = await pg.evaluate("([k,n])=>{const p=JSON.parse(localStorage.getItem(k)).prospects.find(x=>x.name===n);return p&&[p.know.prov,p.lws.prov]}", [STORE_KEY, "คุณทดสอบ ลิงก์%s" % label])
         C.ok(kp and kp[0] and kp[0] == kp[1], "%s: จังหวัด goes to the data form (know.prov)" % label, kp)

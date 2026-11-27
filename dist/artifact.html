@@ -2956,11 +2956,8 @@ button.brand:active .mark { transform: scale(.96); }
   .main { padding-left: 32px; padding-right: max(32px, env(safe-area-inset-right, 0px)); }
   /* a comfortable reading width, centred in the space next to the menu */
   #main > * { max-width: 1280px; margin-left: auto; margin-right: auto; }
-  #main[data-page="greet"] > *, #main[data-page="script"] .sv-page, #main[data-page="surveys"] .sv-page { max-width: 1080px; }
-  #main[data-page="script"] .sv-page { margin-left: auto; margin-right: auto; }
 
   .home-solo .late-box, .home-solo .late-meet { border-top: 2px dashed var(--line); padding-top: 14px; margin-top: 16px; }
-
 
   /* planner: the target on the left, the result on the right */
   .pl-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 22px; align-items: start; }
@@ -2974,11 +2971,8 @@ button.brand:active .mark { transform: scale(.96); }
   .sc-tool { flex-direction: column; align-items: flex-start; min-height: 200px; }
   .sc-tool .sc-go { display: none; }
 
-  /* pop-ups and full-page forms: a centred window sized to its content (not the whole screen) */
-  dialog.as-page, dialog.as-page.sheet { inset: 0; margin: auto; width: min(820px, calc(100vw - 64px)); max-width: 820px; height: auto; max-height: calc(100vh - 64px); border-radius: 18px; box-shadow: 0 24px 64px rgba(8, 26, 44, .28); background: var(--bg); }
-  dialog.as-page.in-frame { inset: 0; margin: auto; width: min(820px, calc(100vw - 64px)); height: fit-content; max-height: calc(100vh - 64px); border-radius: 18px; z-index: 40; }
-  dialog.as-page::backdrop, dialog.as-page.in-frame::backdrop { background: rgba(8, 26, 44, .5); }
-  dialog.as-page #dlgForm { padding: 24px 28px 28px; }
+  /* V363 · full-page forms sit in the content area (beside the menu, under the header) like every page: the menu and logo stay usable */
+  dialog.as-page.in-frame #dlgForm { max-width: 1280px; padding: 24px 32px 64px; } /* the same container and side padding as Home */
 }
 
 /* home (agent and UM/TM "กิจกรรมของฉัน") from 1280px: today's work on the left, target · rewards · plan · sales path on the right
@@ -2999,10 +2993,14 @@ button.brand:active .mark { transform: scale(.96); }
   .shell { grid-template-columns: 272px minmax(0, 1fr); }
   .main { padding-left: 40px; padding-right: max(40px, env(safe-area-inset-right, 0px)); }
   #main > * { max-width: 1440px; }
-  #main[data-page="greet"] > * { max-width: 1160px; }
   .home-solo { grid-template-columns: minmax(0, 1.8fr) minmax(360px, 1fr); }
   .sf-kn .sf-fields { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  dialog.as-page.in-frame #dlgForm { max-width: 1440px; padding: 24px 40px 64px; }
 }
+
+/* V363 · a full page's title is the same size as a page title (Home's "หน้าหลัก") */
+dialog.as-page #dlgForm > h2 { font-size: 30px; font-weight: 700; }
+@media (max-width: 560px) { dialog.as-page #dlgForm > h2 { font-size: 25px; } }
 </style>
 
 <div class="shell">
@@ -8745,7 +8743,10 @@ window.addEventListener("error", function (e) {
     dlgForm.classList.remove("ct-dlg", "cp-dlg", "pol-dlg", "bd-page");
     dlgSubmit = onSubmit;
     dlg.classList.toggle("in-frame", asPage); if (asPage) pgFrame(); // V292 · a full page keeps the header and the menu in view
-    if (!dlg.open) dlg.showModal();
+    // V363 · a full page is not modal: it sits in the content area like any page, so the menu, the logo and the gift button stay usable
+    // (a modal locked the whole screen: the Call Program page could not be left from the menu). Confirmations stay modal.
+    if (dlg.open && dlg.matches(":modal") === asPage) dlg.close();
+    if (!dlg.open) { if (asPage) dlg.show(); else dlg.showModal(); }
     // V270 · the browser focuses the first control on open; when that is a chip (radio/checkbox) its focus ring sits on top of the
     // "selected" border and looks like a double border, so the title takes the focus instead (a text box first keeps it, ready to type)
     const af = document.activeElement; if (af && dlg.contains(af) && af.matches("input[type=radio], input[type=checkbox], button")) { /* V289 · also a button: iPhone drew a ring around "ย้อนกลับ" */ const h = dlgForm.querySelector("h2"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
@@ -10548,9 +10549,10 @@ window.addEventListener("error", function (e) {
   document.addEventListener("click", (e) => {
     const vtb = e.target.closest("[data-vtab]"); if (vtb) { setViewTab(vtb.dataset.vtab); pDetail = null; gStep = null; gDraft = null; gView = null; render(); return; }
     const tkt = e.target.closest("[data-tktab]"); if (tkt) { tkTab = tkt.dataset.tktab; showAllTasks = false; render(); const nt = document.querySelector('.tk-tab[aria-selected="true"]'); if (nt) nt.scrollIntoView({ block: "nearest", inline: "nearest" }); return; }
-    const nav = e.target.closest("[data-view]"); if (nav) { if (nav.dataset.view === "planner") { gStep = null; gDraft = null; gCalc = false; gView = null; } if (nav.dataset.view === "script" || nav.dataset.view === "surveys") { scTool = null; svPage = null; svFrom = null; svEd = null; svQ = null; } pDetail = null; return go(nav.dataset.view); } // V182 · the menu always opens the planner's first page
+    const nav = e.target.closest("[data-view]"); if (nav && dlg.open && !dlg.contains(nav)) dlg.close(); // V363 · leaving a full page from the menu / logo
+    if (nav) { if (nav.dataset.view === "planner") { gStep = null; gDraft = null; gCalc = false; gView = null; } if (nav.dataset.view === "script" || nav.dataset.view === "surveys") { scTool = null; svPage = null; svFrom = null; svEd = null; svQ = null; } pDetail = null; return go(nav.dataset.view); } // V182 · the menu always opens the planner's first page
     // V358 · the gift button: a spin waiting → the wheel · a gift box waiting → open it · otherwise → รางวัลของฉัน
-    if (e.target.closest("#prizeBtn")) { const id = me().id, bg = ((S.badges || {})[id]) || {}; if ((bg.spins || []).length) return spinWheel(id); if ((((bg.sales || {}).boxes) || []).length) return openGift(id); pDetail = null; return go("myprize"); }
+    if (e.target.closest("#prizeBtn")) { if (dlg.open) dlg.close(); const id = me().id, bg = ((S.badges || {})[id]) || {}; if ((bg.spins || []).length) return spinWheel(id); if ((((bg.sales || {}).boxes) || []).length) return openGift(id); pDetail = null; return go("myprize"); }
     const role = e.target.closest("[data-role]");
     if (role) { demoOpen = false; S.role = role.dataset.role; S.view = role.dataset.role === "manager" || role.dataset.role === "tm" ? ROLE_USER[role.dataset.role] : "all"; S.viewTeam = "all"; save(); render(); const n = visibleAgents().length; toast("สลับเป็น " + ROLE_LABEL[S.role] + (S.role === "agent" ? ": เห็นเฉพาะข้อมูลของตนเอง" : S.role === "admin" ? ": เห็นข้อมูลทุกเขต " + TEAM_NAMES.length + " เขต " + n + " คน" : ": เห็นข้อมูล" + nodeName(rootNode(), true) + " " + n + " คน"), true); return; }
     if (e.target.closest("[data-empty]")) { const r = S.role; S = emptySeed(); S.role = r; demoOpen = false; save(); render(); return toast("ล้างข้อมูลทั้งหมดแล้ว เริ่มจากศูนย์", true); }
@@ -10879,6 +10881,8 @@ window.addEventListener("error", function (e) {
   })();
   // V337 · default: a first visit (nothing saved in this browser yet) shows the sample data, the same as the button ใส่ข้อมูลตัวอย่าง (saved data is never replaced)
   function demoReset() { demoOpen = false; const r = S.role; S = seed(); purgeContacts(); ensureStatus(); rollYear(); ensureGoals(); ensureSurveys(); S.role = r; save(); render(); }
+  // V363 · a full page (not modal) closes with Esc like before
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dlg.open && !dlg.matches(":modal")) { e.preventDefault(); dlg.close(); } });
   ensureSurveys(); save(); // V361 · the sample questionnaires and survey results are added once, next to the data already saved (nothing is replaced)
   if (firstVisit) setTimeout(demoReset, 0);
   // V341 · a survey link (#lw-<agent id>) opens the prospect's own page, full screen, on top of everything

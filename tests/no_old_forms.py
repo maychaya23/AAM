@@ -58,7 +58,7 @@ async def sweep(b, size, label):
     ids = await pg.evaluate("(ids)=>[...document.querySelectorAll('[data-act=doTask]')].map(b=>b.dataset.id).filter(id=>{const t=window.__aam.S.tasks.find(x=>x.id===id);return t&&ids.includes(t.prospectId)})", list(kinds))
     bad = []
     for i in ids:
-        await reset(pg)
+        await reset(pg); await clean(pg)  # V363 · pages are no longer modal, so the reset really runs and its celebration shows: close it
         btn = pg.locator('[data-act="doTask"][data-id="%s"]' % i).first
         if not await btn.count(): continue
         await btn.scroll_into_view_if_needed(); await btn.click(); await pg.wait_for_timeout(200)

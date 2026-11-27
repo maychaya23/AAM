@@ -2,9 +2,10 @@
   document.addEventListener("click", (e) => {
     const vtb = e.target.closest("[data-vtab]"); if (vtb) { setViewTab(vtb.dataset.vtab); pDetail = null; gStep = null; gDraft = null; gView = null; render(); return; }
     const tkt = e.target.closest("[data-tktab]"); if (tkt) { tkTab = tkt.dataset.tktab; showAllTasks = false; render(); const nt = document.querySelector('.tk-tab[aria-selected="true"]'); if (nt) nt.scrollIntoView({ block: "nearest", inline: "nearest" }); return; }
-    const nav = e.target.closest("[data-view]"); if (nav) { if (nav.dataset.view === "planner") { gStep = null; gDraft = null; gCalc = false; gView = null; } if (nav.dataset.view === "script" || nav.dataset.view === "surveys") { scTool = null; svPage = null; svFrom = null; svEd = null; svQ = null; } pDetail = null; return go(nav.dataset.view); } // V182 · the menu always opens the planner's first page
+    const nav = e.target.closest("[data-view]"); if (nav && dlg.open && !dlg.contains(nav)) dlg.close(); // V363 · leaving a full page from the menu / logo
+    if (nav) { if (nav.dataset.view === "planner") { gStep = null; gDraft = null; gCalc = false; gView = null; } if (nav.dataset.view === "script" || nav.dataset.view === "surveys") { scTool = null; svPage = null; svFrom = null; svEd = null; svQ = null; } pDetail = null; return go(nav.dataset.view); } // V182 · the menu always opens the planner's first page
     // V358 · the gift button: a spin waiting → the wheel · a gift box waiting → open it · otherwise → รางวัลของฉัน
-    if (e.target.closest("#prizeBtn")) { const id = me().id, bg = ((S.badges || {})[id]) || {}; if ((bg.spins || []).length) return spinWheel(id); if ((((bg.sales || {}).boxes) || []).length) return openGift(id); pDetail = null; return go("myprize"); }
+    if (e.target.closest("#prizeBtn")) { if (dlg.open) dlg.close(); const id = me().id, bg = ((S.badges || {})[id]) || {}; if ((bg.spins || []).length) return spinWheel(id); if ((((bg.sales || {}).boxes) || []).length) return openGift(id); pDetail = null; return go("myprize"); }
     const role = e.target.closest("[data-role]");
     if (role) { demoOpen = false; S.role = role.dataset.role; S.view = role.dataset.role === "manager" || role.dataset.role === "tm" ? ROLE_USER[role.dataset.role] : "all"; S.viewTeam = "all"; save(); render(); const n = visibleAgents().length; toast("สลับเป็น " + ROLE_LABEL[S.role] + (S.role === "agent" ? ": เห็นเฉพาะข้อมูลของตนเอง" : S.role === "admin" ? ": เห็นข้อมูลทุกเขต " + TEAM_NAMES.length + " เขต " + n + " คน" : ": เห็นข้อมูล" + nodeName(rootNode(), true) + " " + n + " คน"), true); return; }
     if (e.target.closest("[data-empty]")) { const r = S.role; S = emptySeed(); S.role = r; demoOpen = false; save(); render(); return toast("ล้างข้อมูลทั้งหมดแล้ว เริ่มจากศูนย์", true); }
@@ -333,6 +334,8 @@
   })();
   // V337 · default: a first visit (nothing saved in this browser yet) shows the sample data, the same as the button ใส่ข้อมูลตัวอย่าง (saved data is never replaced)
   function demoReset() { demoOpen = false; const r = S.role; S = seed(); purgeContacts(); ensureStatus(); rollYear(); ensureGoals(); ensureSurveys(); S.role = r; save(); render(); }
+  // V363 · a full page (not modal) closes with Esc like before
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dlg.open && !dlg.matches(":modal")) { e.preventDefault(); dlg.close(); } });
   ensureSurveys(); save(); // V361 · the sample questionnaires and survey results are added once, next to the data already saved (nothing is replaced)
   if (firstVisit) setTimeout(demoReset, 0);
   // V341 · a survey link (#lw-<agent id>) opens the prospect's own page, full screen, on top of everything

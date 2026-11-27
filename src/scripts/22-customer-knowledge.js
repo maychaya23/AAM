@@ -489,7 +489,10 @@
     dlgForm.classList.remove("ct-dlg", "cp-dlg", "pol-dlg", "bd-page");
     dlgSubmit = onSubmit;
     dlg.classList.toggle("in-frame", asPage); if (asPage) pgFrame(); // V292 · a full page keeps the header and the menu in view
-    if (!dlg.open) dlg.showModal();
+    // V363 · a full page is not modal: it sits in the content area like any page, so the menu, the logo and the gift button stay usable
+    // (a modal locked the whole screen: the Call Program page could not be left from the menu). Confirmations stay modal.
+    if (dlg.open && dlg.matches(":modal") === asPage) dlg.close();
+    if (!dlg.open) { if (asPage) dlg.show(); else dlg.showModal(); }
     // V270 · the browser focuses the first control on open; when that is a chip (radio/checkbox) its focus ring sits on top of the
     // "selected" border and looks like a double border, so the title takes the focus instead (a text box first keeps it, ready to type)
     const af = document.activeElement; if (af && dlg.contains(af) && af.matches("input[type=radio], input[type=checkbox], button")) { /* V289 · also a button: iPhone drew a ring around "ย้อนกลับ" */ const h = dlgForm.querySelector("h2"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
