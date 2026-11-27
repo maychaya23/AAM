@@ -235,6 +235,7 @@
       kn.edu = kp(KNOW_OPT.edu);
       kn.income = kch(0.88) ? kp(age < 30 ? KNOW_OPT.income.slice(0, 3) : age > 55 ? KNOW_OPT.income.slice(0, 4) : KNOW_OPT.income.slice(0, 5).concat([KNOW_OPT.income[2], KNOW_OPT.income[5]])) : undefined;
       if (kn.income === undefined) delete kn.income;
+      else { const ii = KNOW_OPT.income.indexOf(kn.income); kn.famInc = KNOW_OPT.income[Math.min(5, ii + (kn.marital === "สมรส" ? 1 : 0))]; } // V359 · family income: the same range, one up when married
       const fam = [], other = kn.sex === "ชาย" ? "หญิง" : "ชาย", mem = (rel, sex, a) => fam.push(Object.assign({ id: "fm" + p.id + "_" + fam.length, rel, name: (rel === "บิดา" ? "คุณพ่อ" : rel === "มารดา" ? "คุณแม่" : rel === "คู่สมรส" ? "คุณ" : "น้อง") + kp(MEM[sex]), sex }, kch(0.5) ? { dob: dobFor(a), age: "" } : { dob: "", age: a }));
       if (kn.marital === "สมรส") mem("คู่สมรส", other, Math.max(20, age + Math.floor(kr() * 9) - 4));
       if (kn.marital !== "โสด" && age >= 26) { const nk = kp(age > 50 ? [0, 1, 2, 2] : [0, 1, 1, 2, 2, 3]); for (let c = 0; c < nk; c++) mem("บุตร", kp(["ชาย", "หญิง"]), Math.max(1, Math.min(age - 22, 2 + Math.floor(kr() * (age - 24))))); }

@@ -17,6 +17,8 @@ async def main(b):
     C.ok(all(sum(1 for x in P if f(x)) >= 50 for f in [lambda x: kn(x).get("dob"), lambda x: kn(x).get("marital"), lambda x: kn(x).get("fam"), lambda x: kn(x).get("income"), lambda x: kn(x).get("want")]), "birthday, marital status, family, income and interests filled in on many names")
     C.ok({kn(x).get("marital") for x in P} >= {"โสด", "สมรส", "หย่าร้าง", "หม้าย"} and len({kn(x).get("income") for x in P if kn(x).get("income")}) == 6, "all marital options and all 6 income ranges appear")
     C.ok(all(kn(x)["dob"][5:] == x["care"]["bday"] for x in P if kn(x).get("dob") and (x.get("care") or {}).get("bday")), "one birthday per person (full date = the birthday reminder)")
+    inc6 = ["ไม่เกิน 300,000", "300,001–500,000", "500,001–1,000,000", "1,000,001–3,000,000", "3,000,001–5,000,000", "มากกว่า 5,000,000"]
+    C.ok(sum(1 for x in P if kn(x).get("famInc")) >= 50 and all(kn(x)["famInc"] in inc6 for x in P if kn(x).get("famInc")), "V359 · รายได้ครอบครัวต่อปี uses the same 6 ranges")
     C.ok(all(x.get("demo") for x in P), "every sample name is marked as sample data (can be told apart from real data)")
     C.ok(not any(t["kind"] == "social" for t in st["tasks"]), "no สร้างสื่อ tasks")
     # ---- every role sees data at once
