@@ -14,7 +14,7 @@ async def main(b):
     C = Check("lw_link")
     for size, label in ((PHONE, "phone"), (TABLET_WIDE, "tablet")):
         ctx, pg = await open_app(b, size=size)
-        await nav(pg, "script"); await pg.wait_for_timeout(200)
+        await open_lw(pg); await pg.wait_for_timeout(200)
         C.ok("สำรวจ 4 บัญชีชีวิต" in await text_of(pg, ".lw-card h2") and (await text_of(pg, ".lw-card .muted")).startswith("ชีวิตคุณสมดุลแค่ไหน? สำรวจ 4 บัญชีชีวิต เพื่อค้นหาจุดแข็ง"), "%s: the card: new intro text (V343)" % label)
         C.ok(await text_of(pg, '.lw-card .lws-go[data-lwsact="all"]') == "เริ่มทำแบบสำรวจ" and await text_of(pg, '.lw-card .lws-share[data-lwsact="share"]') == "ส่งลิงก์ให้เพื่อน" and not await pg.locator(".lws-ways, #lwsLink, [data-lwsact=peek]").count(), "%s: the card: same 2 buttons as the prospect page, old link boxes gone" % label)
         await pg.evaluate("window.__cp='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:(t)=>{window.__cp=t;return Promise.resolve()}}})")

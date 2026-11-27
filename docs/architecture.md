@@ -30,7 +30,8 @@
 | 11-admin.js | หน้า Admin: ภาพรวม ผู้ใช้ รางวัล รายงาน Excel | `vUsers`, `vRewards` |
 | 12-prospect-list.js | หน้ารายชื่อ · การ์ดรายชื่อ | `vProspects`, `listCard`, `cardBadge`, `masked0` |
 | 13-calendar.js | ปฏิทิน · นัดหมาย · นัดที่แนะนำ | `vCalendar`, `evDone` |
-| 14-sales-scripts.js | สคริปต์ช่วยขาย (ตัวแทนเท่านั้น) | `vScript` |
+| 14-sales-scripts.js | เครื่องมือชวนคุย: หน้ารวม 3 เครื่องมือ (V361) · ทางเข้าสำรวจ 4 บัญชีชีวิต (การ์ดเดิม `lcCard`) | `vScript`, `scTool`, `SC_TOOLS` |
+| 14b-opinion-survey.js | V361 · สำรวจความคิดเห็นด้านประกันชีวิต: แบบสำรวจของบริษัท/ของฉัน · ทำ บันทึกค้าง ทำต่อ · ผลสรุปจากคำตอบ · ประวัติรายบุคคล · หน้า Admin "แบบสำรวจ" | `ensureSurveys`, `svAnalyze`, `vOpinion`, `svCard`, `svLink`, `vSurveyAdmin` |
 | 15-wham-team-rewards.js | ติดตามการขาย (WHAM) · ภารกิจทีม · ส่งกำลังใจ · รางวัล | `vWham` |
 | 16-activity-planner.js | Activity Planner (สูตรห้ามเปลี่ยน) | `vPlanner` |
 | 17-person-page.js | **หน้าลูกค้า** · หัวแบบย่อ + กล่องแก้ไขชื่อ/ช่องทาง · **การ์ด "ตอนนี้"** · เส้นทางการขาย | `vPerson`, `nowCard`, `personHead`, `hdHtml`, `pathCard` |
@@ -73,6 +74,7 @@
 | `plans`, `cfg`, `badges`, `prizes`, `cp` | Planner · ตั้งค่า · รางวัล · Call Program |
 | prospect `reviewedAt` · task `review` · event `type: "review"` | V292 · วันที่ทบทวนกรมธรรม์ล่าสุด · ภารกิจนัดทบทวน |
 | prospect `demo` · `know.dob` · `know.fam[]` (rel, name, sex, dob, age) | V356–V358 · ป้ายข้อมูลตัวอย่าง · วันเกิดเต็ม (= `care.bday` วัน/เดือน) · สมาชิกครอบครัว · task `social` ไม่มีแล้ว |
+| `S.surveys[]` (id, owner company/agent id, title, desc, from, upd, qs[{id,text,type,opts[{t,need[],w?,talk?}]}]) · `S.surveyRes[]` (surveyId, agentId, prospectId, title, qs สำเนา, ans, cur, status draft/done, started, updated, done) | V361 · แบบสำรวจความคิดเห็น · เพิ่มครั้งเดียวตอนเปิดถ้ายังไม่มี (ไม่แทนข้อมูลเดิม) |
 | `role`, `view` | บทบาทและมุมมองที่เลือก (ต้นแบบเท่านั้น) |
 
 - **`listed`:** `true` = ยังเป็นรายชื่อ, `false` = เป็นผู้มุ่งหวังแล้ว

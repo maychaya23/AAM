@@ -39,7 +39,7 @@
       "</div></div>" + (btn[1] ? '<p class="sf-note' + (no ? " warn" : "") + '" id="sfState">' + btn[1] + "</p>" : "") + '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-act="greetBack">ย้อนกลับ</button>' + btn[0] + "</div></section>";
   }
   // V325 · the header of this form is only the name with its contact icons and the pencil: no back button, no history button, no "รายชื่อ" chip
-  function sfListPage(p) { return '<div class="sf-hd"><div id="ppHd">' + hdHtml(p, false, "") + "</div>" + coInfo(p) + "</div>" + '<div class="home pp"><div id="sfBox" data-sfk="list">' + sfListInner(p) + "</div></div>"; }
+  function sfListPage(p) { return '<div class="sf-hd"><div id="ppHd">' + hdHtml(p, false, "") + "</div>" + coInfo(p) + svLink(p) + "</div>" + '<div class="home pp"><div id="sfBox" data-sfk="list">' + sfListInner(p) + "</div></div>"; }
   function sfListSave(p) {
     const st = sfListState(p); if (st.busy || !st.ans || (st.ans === "no" && !st.why) || masked(p)) return;
     st.busy = true;
@@ -148,7 +148,7 @@
     sfPolSave(p);
   });
   document.addEventListener("change", (e) => { const el = e.target.closest('select[data-pol="type"]'); if (!el || !sfKnOn()) return; const p = findP(greetId), r = el.closest("[data-pi]"); if (!p || !r) return; sfPolRows(p)[+r.dataset.pi].type = el.value; sfPolSave(p); });
-  function sfKnPage(p) { return '<div class="sf-hd"><div id="ppHd">' + hdHtml(p, false, "") + "</div>" + coInfo(p) + "</div>" + '<div class="home pp"><div id="sfBox" data-sfk="kn">' + sfKnInner(p) + "</div></div>"; }
+  function sfKnPage(p) { return '<div class="sf-hd"><div id="ppHd">' + hdHtml(p, false, "") + "</div>" + coInfo(p) + svLink(p) + "</div>" + '<div class="home pp"><div id="sfBox" data-sfk="kn">' + sfKnInner(p) + "</div></div>"; }
   // a field changed: draw the part again (chips, selects); typing only updates the counts and the button
   function sfKnDraw(p) { const b = $("#sfBox"); if (b && sfKn) b.innerHTML = sfKnInner(p); }
   function sfKnCounts(p) {
@@ -185,7 +185,7 @@
       "</div>";
     const list = !sfAn.show ? "" : rs.length ? '<div class="kn-recs" id="sfRecs">' + rs.map(([i, t, d]) => '<div class="kn-r"><span class="kn-ri" aria-hidden="true"><svg viewBox="0 0 24 24">' + REC_ICO[i] + '</svg></span><div><b>' + t + '</b><span class="muted">' + esc(d) + "</span></div></div>").join("") + "</div>"
       : '<p class="muted sf-note" id="sfRecs">ข้อมูลยังไม่พอให้ระบบแนะนำ · กลับไปเพิ่มข้อมูลผู้มุ่งหวังได้</p>';
-    return '<div class="sf-hd"><div id="ppHd">' + hdHtml(p, false, "") + "</div>" + coInfo(p) + "</div>" + '<div class="home pp"><div id="sfBox" data-sfk="an">' + sfPath(2, false) +
+    return '<div class="sf-hd"><div id="ppHd">' + hdHtml(p, false, "") + "</div>" + coInfo(p) + svLink(p) + "</div>" + '<div class="home pp"><div id="sfBox" data-sfk="an">' + sfPath(2, false) +
       '<section class="panel sf-panel sf-an">' + card + list + '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-sf="anback">ย้อนกลับ</button><button class="btn primary sf-go" type="button" data-sf="ango">ถัดไป</button></div></section></div></div>';
   }
   document.addEventListener("click", (e) => {
@@ -301,7 +301,7 @@
       (other.length ? '<p class="muted sf-hint">' + other.map((o) => esc(o.plan || sfPcatName(o) || "แผนอื่น") + " " + REPLY[o.reply][0]).join(" · ") + " · ไม่ต้องใส่เลขตอนนี้</p>" : "") +
       '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-sf="qtback">ย้อนกลับ</button><button class="btn primary sf-go" type="button" data-sf="qtsave"' + (ok ? "" : " disabled") + ">ปิดการขาย</button></div></section>";
   }
-  function sfPrPage(p) { return '<div class="sf-hd"><div id="ppHd">' + hdHtml(p, false, "") + "</div>" + coInfo(p) + "</div>" + '<div class="home pp"><div id="sfBox" data-sfk="pr">' + (sfPr.quote ? sfQtForm(p) : sfPrForm(p)) + "</div></div>"; }
+  function sfPrPage(p) { return '<div class="sf-hd"><div id="ppHd">' + hdHtml(p, false, "") + "</div>" + coInfo(p) + svLink(p) + "</div>" + '<div class="home pp"><div id="sfBox" data-sfk="pr">' + (sfPr.quote ? sfQtForm(p) : sfPrForm(p)) + "</div></div>"; }
   const sfPrDraw = (p) => { const b = $("#sfBox"); if (b) b.innerHTML = sfPr.quote ? sfQtForm(p) : sfPrForm(p); };
   function sfPrSave(p) {
     const rows = sfPr.rows, s = sfPrState(rows); if (s.open.length || (s.allNo && !sfPr.decl) || masked(p) || sfPr.busy) return;

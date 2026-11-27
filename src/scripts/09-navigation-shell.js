@@ -4,17 +4,18 @@
     { id: "prospects", th: "รายชื่อ", title: "รายชื่อของฉัน", desc: "รายชื่อและผู้มุ่งหวังทั้งหมด" },
     { id: "planner", th: "คำนวณแผนงาน", desc: "ใส่เป้าหมาย FYP แล้วให้ระบบคำนวณกิจกรรมที่ต้องทำ" },
     { id: "calendar", th: "ปฏิทิน", desc: "จัดการนัดหมายและวางแผนการพบ" },
-    { id: "script", th: "เครื่องมือชวนคุย", desc: "ชวนผู้มุ่งหวังเช็กสมดุลชีวิต 4 ด้าน" },
+    { id: "script", th: "เครื่องมือชวนคุย", desc: "เลือกเครื่องมือที่ต้องการใช้" },
     { id: "users", th: "การใช้งาน", desc: "ใครใช้ระบบ · นับจากการบันทึกกิจกรรม", admin: true },
     { id: "rewards", th: "ของรางวัล", desc: "รางวัลที่ผู้ใช้ได้รับ การส่งมอบ และคลังของรางวัล", admin: true },
     { id: "myprize", th: "รางวัลของฉัน", nav: false }, // V357 · opened from the trophy button in the top bar, not a menu item
+    { id: "surveys", th: "แบบสำรวจ", title: "แบบสำรวจมาตรฐาน", desc: "คำถามที่ตัวแทนใช้ในสำรวจความคิดเห็นด้านประกันชีวิต", admin: true }, // V361
     { id: "boost", th: "ตั้งค่าการกระตุ้น", desc: "มีผลกับตัวแทนและ UM ทุกคน · ปีผลงาน ม.ค.–ธ.ค.", admin: true } // V354 · a page, no longer a popup
   ];
   // Admin does not sell: no names, tasks or own plan; an overview, users, rewards, the team plans instead
   // V296 · WHAM is no longer a menu (its data stays: the team home and plans count from it) · admin: ดูแผนงาน
   function viewsFor() {
     // V352 · Admin: three pages, each one job · ของรางวัล (opens first) · แผนงาน · การใช้งาน (the old overview and users pages merged)
-    if (S.role === "admin") return ["rewards", "planner", "users", "boost"].map((id) => Object.assign({}, VIEWS.find((v) => v.id === id), id === "planner" ? { th: "แผนงาน", title: "แผนงาน", desc: "แผนที่ผู้ใช้ทุกเขตสร้างเอง · ดูได้อย่างเดียว" } : {}));
+    if (S.role === "admin") return ["rewards", "planner", "users", "surveys", "boost"].map((id) => Object.assign({}, VIEWS.find((v) => v.id === id), id === "planner" ? { th: "แผนงาน", title: "แผนงาน", desc: "แผนที่ผู้ใช้ทุกเขตสร้างเอง · ดูได้อย่างเดียว" } : {}));
     return VIEWS.filter((v) => !v.admin && v.nav !== false && (v.id !== "script" || S.role === "agent")); // V284 · scripts: agents only
   }
   let current = "home";
@@ -151,13 +152,13 @@
     const v = viewsFor().find((x) => x.id === current) || VIEWS.find((x) => x.id === current);
     // V314 · these two pages open straight on their card: no title block and no work-day button on top (the page name stays for screen readers)
     if (current === "script" || phOff) return '<h1 class="ph-none">' + (v.title || v.th) + "</h1>";
-    return '<div class="page-head' + (actions && S.role === "agent" && (current === "home" || current === "planner") ? " ph-top" : current === "prospects" && actions ? " ph-two" : current === "calendar" ? " ph-cal" : "") + '"><div><h1>' + (current === "prospects" && hasViewTabs() && !myTab() ? "รายชื่อของทีม" : current === "prospects" && S.role === "admin" ? "รายชื่อในเขต" : v.title || v.th) + (v.en ? ' <small class="en">' + v.en + "</small>" : "") + "</h1><p>" + (desc || v.desc) + "</p>" + (S.role === "agent" || (current === "planner" && pDetail) || (hasViewTabs() && VT_PAGES.includes(current)) || (S.role === "admin" && current === "planner") ? "" : S.role === "admin" && ADMIN_PAGES.includes(current) ? "" : viewPicker()) + '</div><div class="head-actions">' + "" + (S.role === "admin" && current !== "boost" && ADMIN_PAGES.includes(current) ? '<button class="btn sm" type="button" data-act="xlsx">' + ico("share") + "ส่งออก Excel</button>" : "") + (actions || "") + "</div></div>" + (S.role === "admin" && (current === "users" || (current === "rewards" && rwTab === "give")) ? '<div class="dash-filter ad-filter">' + rangePicker() + viewPicker() + "</div>" : "") + (hasViewTabs() && VT_PAGES.includes(current) && !(current === "planner" && pDetail) ? '<div class="vt-row"><div class="vt-line">' + viewTabs() + (myTab() ? "" : vpBox()) + "</div>" + (myTab() ? "" : crumbs()) + "</div>" : "") + tipBar();
+    return '<div class="page-head' + (actions && S.role === "agent" && (current === "home" || current === "planner") ? " ph-top" : current === "prospects" && actions ? " ph-two" : current === "calendar" ? " ph-cal" : "") + '"><div><h1>' + (current === "prospects" && hasViewTabs() && !myTab() ? "รายชื่อของทีม" : current === "prospects" && S.role === "admin" ? "รายชื่อในเขต" : v.title || v.th) + (v.en ? ' <small class="en">' + v.en + "</small>" : "") + "</h1><p>" + (desc || v.desc) + "</p>" + (S.role === "agent" || (current === "planner" && pDetail) || (hasViewTabs() && VT_PAGES.includes(current)) || (S.role === "admin" && current === "planner") ? "" : S.role === "admin" && ADMIN_PAGES.includes(current) ? "" : viewPicker()) + '</div><div class="head-actions">' + "" + (S.role === "admin" && current !== "boost" && current !== "surveys" && ADMIN_PAGES.includes(current) ? '<button class="btn sm" type="button" data-act="xlsx">' + ico("share") + "ส่งออก Excel</button>" : "") + (actions || "") + "</div></div>" + (S.role === "admin" && (current === "users" || (current === "rewards" && rwTab === "give")) ? '<div class="dash-filter ad-filter">' + rangePicker() + viewPicker() + "</div>" : "") + (hasViewTabs() && VT_PAGES.includes(current) && !(current === "planner" && pDetail) ? '<div class="vt-row"><div class="vt-line">' + viewTabs() + (myTab() ? "" : vpBox()) + "</div>" + (myTab() ? "" : crumbs()) + "</div>" : "") + tipBar();
   }
   // V175 · the app may stay open overnight on a phone: when it comes back on another day, it reloads for that day
   const dayCheck = () => { const d = new Date(); d.setHours(0, 0, 0, 0); if (iso(d) !== todayISO) { save(); location.reload(); } };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") dayCheck(); });
   window.addEventListener("focus", dayCheck); setInterval(dayCheck, 60000);
-  const ADMIN_PAGES = ["rewards", "planner", "users", "boost"];
+  const ADMIN_PAGES = ["rewards", "planner", "users", "surveys", "boost"];
   function prizeBtnSync() {
     const tb = $("#prizeBtn");
     if (tb) { const own = S.role === "admin" ? null : me().id, bg = own ? ((S.badges || {})[own]) || {} : {}, wait = (bg.spins || []).length + (((bg.sales || {}).boxes) || []).length;
@@ -170,7 +171,7 @@
     else if (S.role !== "admin" && (current === "users" || current === "rewards" || current === "boost")) current = "home";
     chainTasks();
     renderChrome();
-    $("#main").innerHTML = { home: vHome, myprize: vMyPrize, prospects: vProspects, calendar: vCalendar, script: vScript, planner: vPlanner, person: vPerson, greet: vGreet, users: vUsers, rewards: vRewards, boost: vBoost }[current]();
+    $("#main").innerHTML = { home: vHome, myprize: vMyPrize, surveys: vSurveyAdmin, prospects: vProspects, calendar: vCalendar, script: vScript, planner: vPlanner, person: vPerson, greet: vGreet, users: vUsers, rewards: vRewards, boost: vBoost }[current]();
     const own = S.role === "agent" ? "a1" : myTab() ? me().id : null;
     if (own && !document.querySelector(".celebrate")) maybeCelebrate(own);
     if (own) maybeSales(own);

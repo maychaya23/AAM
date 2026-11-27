@@ -9,7 +9,7 @@
   const AP_TASKS = ["ติดตามเอกสารและการอนุมัติ", "ติดตามผลการพิจารณา"];
   const AP_DONE = ["issued", "delivered", "declined"];
   const sfPathAt = (p, cur, nx) => { const g = greetId; greetId = p.id; const h = sfPath(cur, nx); greetId = g; return h; };
-  const sfHd = (p, k, inner) => '<div class="sf-hd"><div id="ppHd">' + hdHtml(p, false, "") + "</div>" + coInfo(p) + "</div>" + '<div class="home pp"><div id="sfBox" data-sfk="' + k + '">' + inner + "</div></div>";
+  const sfHd = (p, k, inner) => '<div class="sf-hd"><div id="ppHd">' + hdHtml(p, false, "") + "</div>" + coInfo(p) + svLink(p) + "</div>" + '<div class="home pp"><div id="sfBox" data-sfk="' + k + '">' + inner + "</div></div>";
   const sfNav = (back, btn) => '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-sf="' + back + '">ย้อนกลับ</button>' + btn + "</div>";
   const sfToggle = (key, t, s, on) => sfOpt(key, on ? "0" : "1", t, s, on);
 

@@ -174,3 +174,10 @@ def run(main):
             finally:
                 await b.close()
     asyncio.run(go())
+
+
+async def open_lw(pg):
+    """V361 · เครื่องมือชวนคุย opens on a hub: tap สำรวจ 4 บัญชีชีวิต to reach its card (works on builds before the hub too)."""
+    await nav(pg, "script")
+    if await pg.locator('[data-sc="lw"]').count():
+        await pg.click('[data-sc="lw"]'); await pg.wait_for_timeout(250)

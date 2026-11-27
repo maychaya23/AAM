@@ -46,7 +46,7 @@
     const showFresh = personFresh && Date.now() < freshUntil;
     if (showFresh) setTimeout(() => { const f = $(".pp-fresh"); if (f) { f.classList.add("bye"); setTimeout(() => f.remove(), 350); } personFresh = false; }, Math.max(0, freshUntil - Date.now()));
     const fresh = showFresh ? '<div class="pp-fresh" role="status"><b>เพิ่มรายชื่อเรียบร้อยแล้ว</b><span>อยากเริ่มพูดคุยเมื่อไหร่ก็ได้เลย</span></div>' : "";
-    return taskBar(p) + head + fresh + tipBar() + '<div class="home pp">' + pathCard(p, true) + nowCard(p) + declinedCard(p) + insightsCard(p) + (isCustomer(p) ? careCard(p) : "") + (isClient(p) ? convCard(p) : "") + "" + offersCard(p) + appsCard(p) + sjBack('data-pp="back"') + "</div>"; // V338 · the folded "ข้อมูลลูกค้า" card is gone from the person page (the data lives in the stage forms) · V287 · no bar fixed over the page: the next step is the "ตอนนี้" card under the sales path
+    return taskBar(p) + head + fresh + tipBar() + '<div class="home pp">' + pathCard(p, true) + nowCard(p) + declinedCard(p) + insightsCard(p) + svCard(p) + (isCustomer(p) ? careCard(p) : "") + (isClient(p) ? convCard(p) : "") + "" + offersCard(p) + appsCard(p) + sjBack('data-pp="back"') + "</div>"; // V338 · the folded "ข้อมูลลูกค้า" card is gone from the person page (the data lives in the stage forms) · V287 · no bar fixed over the page: the next step is the "ตอนนี้" card under the sales path
   }
   // V287 · "ตอนนี้": what this person is waiting for and the one thing to do now (replaces the bottom bar of V284)
   const evOf = (p) => S.events.filter((e) => e.prospectId === p.id && !evDone(e)).sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));

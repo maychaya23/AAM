@@ -1,0 +1,63 @@
+/* V361 · เครื่องมือชวนคุย: the hub of tools and สำรวจความคิดเห็นด้านประกันชีวิต (สำรวจ 4 บัญชีชีวิต keeps its own styles) */
+.sc-hub { display: grid; gap: 12px; }
+@media (min-width: 900px) { .sc-hub { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sc-tool { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 96px; padding: 16px; border: 1.5px solid var(--line, #DCE6F0); border-radius: 16px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 1px 2px rgba(0, 40, 90, .05); }
+.sc-tool:hover { border-color: #00AEEF; }
+.sc-tool:focus-visible { outline: 3px solid #BCD631; outline-offset: 2px; }
+@media (min-width: 900px) { .sc-tool { flex-direction: column; align-items: flex-start; min-height: 200px; } .sc-tool .sc-go { display: none; } }
+.sc-ic { width: 52px; height: 52px; flex: none; border-radius: 14px; background: #E5F6FD; color: #0058A9; display: grid; place-items: center; }
+.sc-ic svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sc-tx { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.sc-tx b { font-size: 18px; color: #0058A9; line-height: 1.35; }
+.sc-tx small { font-size: 15px; color: var(--muted, #5B6B7C); line-height: 1.5; }
+.sc-go svg { width: 22px; height: 22px; fill: none; stroke: #0058A9; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sc-tool.is-soon { cursor: not-allowed; background: #F4F6F8; border-style: dashed; box-shadow: none; }
+.sc-tool.is-soon .sc-ic { background: #E6EAEE; color: #8A97A5; }
+.sc-tool.is-soon .sc-tx b { color: #5B6B7C; }
+.sc-soon { flex: none; }
+
+.sv-page .panel { margin-bottom: 14px; }
+.sv-start { width: 100%; min-height: 56px; font-size: 18px; margin-bottom: 14px; }
+.sv-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 60px; padding: 10px 12px; margin-top: 8px; border: 1px solid var(--line, #DCE6F0); border-radius: 12px; background: #fff; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.sv-row > span:first-child { display: grid; gap: 2px; min-width: 0; }
+.sv-row b { font-size: 16px; }
+.sv-row small { color: var(--muted, #5B6B7C); font-size: 14px; }
+.sv-row .chip { flex: none; }
+.sv-srow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line, #E3EAF1); }
+.sv-srow:first-of-type { border-top: 0; }
+.sv-srow > div:first-child { display: grid; gap: 2px; min-width: 0; flex: 1 1 240px; }
+.sv-sbtn { display: flex; gap: 8px; flex-wrap: wrap; }
+.sv-sbtn .btn { min-height: 44px; }
+.sv-add { width: 100%; min-height: 48px; margin-top: 12px; }
+.sv-hint { margin: 8px 0 0; }
+.sv-opts { display: grid; gap: 10px; margin: 8px 0 4px; }
+@media (min-width: 720px) { .sv-opts.sv-2 { grid-template-columns: 1fr 1fr; } }
+.sv-opts .sf-opt { width: 100%; }
+.sv-prog { margin: 0 0 6px; color: var(--muted, #5B6B7C); font-weight: 600; }
+.sv-bar { height: 8px; border-radius: 4px; background: #E3EAF1; overflow: hidden; margin-bottom: 14px; }
+.sv-bar i { display: block; height: 100%; background: #00AEEF; border-radius: 4px; }
+.sv-later { display: block; margin: 14px 0 0; }
+.sv-run textarea, .sv-form textarea { width: 100%; }
+.sv-list { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.6; }
+.sv-ans { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 10px; }
+.sv-ans li { display: grid; gap: 2px; }
+.sv-all summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.sv-qrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line, #E3EAF1); }
+.sv-qt { display: grid; gap: 2px; flex: 1 1 220px; min-width: 0; }
+.sv-qbtn { display: flex; gap: 6px; flex-wrap: wrap; }
+.sv-qbtn .btn { min-height: 44px; }
+.sv-qbtn .icon-btn { width: 44px; padding: 0; display: grid; place-items: center; }
+.sv-qbtn .icon-btn svg, .sv-orow .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sv-orow { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; margin-top: 10px; }
+.sv-orow select { grid-column: 1; }
+.sv-orow .icon-btn { grid-column: 2; grid-row: 1 / span 2; width: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; align-self: center; }
+@media (min-width: 720px) { .sv-orow { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 44px; } .sv-orow select { grid-column: 2; } .sv-orow .icon-btn { grid-column: 3; grid-row: 1; } }
+.sv-orow input, .sv-orow select { min-height: 48px; width: 100%; }
+.sv-delall { width: 100%; min-height: 48px; margin-top: 12px; color: #B42318; border: 1px solid #F1B5AE; background: #fff; }
+.sv-pcard .sv-row { margin-top: 8px; }
+
+.sv-link { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--line, #DCE6F0); border-radius: 12px; background: #fff; color: #0058A9; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.sv-link svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sv-link span { flex: 1; min-width: 0; }
+.sv-orow input, .sv-orow select { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface, #fff); font-size: 16.5px; }
+.sv-later { color: #0058A9; text-decoration: underline; font-weight: 600; min-height: 44px; }

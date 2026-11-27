@@ -2,7 +2,7 @@
   document.addEventListener("click", (e) => {
     const vtb = e.target.closest("[data-vtab]"); if (vtb) { setViewTab(vtb.dataset.vtab); pDetail = null; gStep = null; gDraft = null; gView = null; render(); return; }
     const tkt = e.target.closest("[data-tktab]"); if (tkt) { tkTab = tkt.dataset.tktab; showAllTasks = false; render(); const nt = document.querySelector('.tk-tab[aria-selected="true"]'); if (nt) nt.scrollIntoView({ block: "nearest", inline: "nearest" }); return; }
-    const nav = e.target.closest("[data-view]"); if (nav) { if (nav.dataset.view === "planner") { gStep = null; gDraft = null; gCalc = false; gView = null; } pDetail = null; return go(nav.dataset.view); } // V182 · the menu always opens the planner's first page
+    const nav = e.target.closest("[data-view]"); if (nav) { if (nav.dataset.view === "planner") { gStep = null; gDraft = null; gCalc = false; gView = null; } if (nav.dataset.view === "script" || nav.dataset.view === "surveys") { scTool = null; svPage = null; svFrom = null; svEd = null; svQ = null; } pDetail = null; return go(nav.dataset.view); } // V182 · the menu always opens the planner's first page
     // V358 · the gift button: a spin waiting → the wheel · a gift box waiting → open it · otherwise → รางวัลของฉัน
     if (e.target.closest("#prizeBtn")) { const id = me().id, bg = ((S.badges || {})[id]) || {}; if ((bg.spins || []).length) return spinWheel(id); if ((((bg.sales || {}).boxes) || []).length) return openGift(id); pDetail = null; return go("myprize"); }
     const role = e.target.closest("[data-role]");
@@ -331,7 +331,8 @@
     } catch (e) { try { localStorage.removeItem("aam-page"); } catch (e2) {} }
   })();
   // V337 · default: a first visit (nothing saved in this browser yet) shows the sample data, the same as the button ใส่ข้อมูลตัวอย่าง (saved data is never replaced)
-  function demoReset() { demoOpen = false; const r = S.role; S = seed(); purgeContacts(); ensureStatus(); rollYear(); ensureGoals(); S.role = r; save(); render(); }
+  function demoReset() { demoOpen = false; const r = S.role; S = seed(); purgeContacts(); ensureStatus(); rollYear(); ensureGoals(); ensureSurveys(); S.role = r; save(); render(); }
+  ensureSurveys(); save(); // V361 · the sample questionnaires and survey results are added once, next to the data already saved (nothing is replaced)
   if (firstVisit) setTimeout(demoReset, 0);
   // V341 · a survey link (#lw-<agent id>) opens the prospect's own page, full screen, on top of everything
   const lwsHash = () => { const m = /^#lw-([\w-]+)$/.exec(location.hash); if (m) setTimeout(() => lwsOpen(m[1]), 0); };

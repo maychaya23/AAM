@@ -46,7 +46,7 @@ async def main(b):
     # ---- the agent's card (AAM header and menu stay underneath)
     await pg.goto(pg.url.split("#")[0]); await pg.wait_for_timeout(500)
     await pg.evaluate("document.querySelectorAll('.celebrate').forEach(e=>e.remove())")
-    await nav(pg, "script"); await pg.wait_for_timeout(200)
+    await open_lw(pg); await pg.wait_for_timeout(200)
     C.ok(await pg.locator('.lw-card button.lws-acc[data-lwsact="acc"]').count() == 4 and await text_of(pg, '.lw-card [data-lwsact="all"]') == "เริ่มทำแบบสำรวจ" and await pg.locator('.lw-card [data-lwsact="share"]').count() == 1, "agent card: 4 cards to tap · ทั้งหมด · ส่งลิงก์ให้เพื่อน")
     await pg.click('.lw-card [data-lwsact="acc"][data-k="mind"]'); await pg.wait_for_timeout(150)
     C.ok(await text_of(pg, ".lws-hd b") == "ใจสมดุล : บัญชีสุขภาพใจ", "agent card: a card opens the same question page")

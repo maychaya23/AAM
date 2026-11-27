@@ -18,7 +18,7 @@ async def main(b):
     C = Check("life_check")
     ctx, pg = await open_app(b, size=PHONE, touch=True)
     before = await get_state(pg)
-    await nav(pg, "script")
+    await open_lw(pg)
     C.ok(await pg.locator('.lw-card button.lws-acc[data-k="money"]').count() == 1, "scripts page: the สำรวจ 4 บัญชีชีวิต card")
     await pg.click('.lw-card [data-lwsact="acc"][data-k="money"]'); await pg.wait_for_timeout(150)
     C.ok(await text_of(pg, ".lws-hd b") == "เงินพร้อม : บัญชีการเงิน" and await text_of(pg, ".lws-hn") == "1/16", "question page: both names + item number")

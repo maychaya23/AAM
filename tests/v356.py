@@ -22,7 +22,7 @@ async def main(b):
         await pg.click("#prizeBtn"); await pg.wait_for_timeout(300)
         C.ok(await text_of(pg, "#main h1") == "รางวัลของฉัน" and await pg.locator("#main .rw-card .rw-road").count() == 1 and await pg.get_attribute("#prizeBtn", "aria-current") == "page", "%s: รางวัลของฉัน opens as its own page" % tag)
         # survey buttons: share left, start right, same row
-        await nav(pg, "script"); await pg.wait_for_timeout(200)
+        await open_lw(pg); await pg.wait_for_timeout(200)
         bx = await pg.evaluate("[...document.querySelectorAll('.lw-card .lws-btns button')].map(b=>{const r=b.getBoundingClientRect();return [b.dataset.lwsact,Math.round(r.left),Math.round(r.top)]})")
         C.ok(len(bx) == 2 and bx[0][0] == "share" and bx[1][0] == "all" and bx[0][1] < bx[1][1] and bx[0][2] == bx[1][2], "%s: ส่งลิงก์ให้เพื่อน left · เริ่มทำแบบสำรวจ right, one row" % tag, bx)
         # filter page + count
