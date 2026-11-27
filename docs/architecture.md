@@ -41,6 +41,7 @@
 | 22-customer-knowledge.js | "ข้อมูลลูกค้า" 3 ส่วน (บันทึกอัตโนมัติ) · **ส่วนที่ 2 ครบ 3 ข้อ → วิเคราะห์ข้อมูล** · ผลการแนะนำ · หน้าต่าง `openDialog` | `knowField`, `stageByNeeds`, `NEEDS_MIN`, `openDialog` |
 | 23-social-posts.js | นัดหมาย (`dlgEvent` มีจุดประสงค์ ทบทวนกรมธรรม์) · LINE / vCard · วันเกิด · ตั้งค่าของ Admin (ชื่อไฟล์คงเดิม · สร้างสื่อประชาสัมพันธ์ถูกตัดออกใน V358) | `dlgEvent`, `ctLink`, `dlgBday`, `vBoost` |
 | 22b-stage-forms.js | **ฟอร์มทีละขั้น** (V324): เส้นทางการขายด้านบน · ขั้นรายชื่อ "บันทึกผลการคุย" 3 คำถาม · ขั้นผู้มุ่งหวัง "ข้อมูลผู้มุ่งหวัง" 3 ส่วน (ใช้ `knowField` และกฎเดิม `recordContact`) · แสดงในหน้า greet | `sfPath`, `sfListPage`, `sfListSave`, `sfKnFor`, `sfKnOpen`, `sfKnPage`, `sfKnDone` |
+| 22c-stage-close.js | V360 · ขั้น 5 ปิดการขาย (สถานะใบคำขอรายแผน) · ขั้น 6 ออกกรมธรรม์ (กรมธรรม์ · การส่งมอบ · ดูแลต่อ) | `sfApOpen`, `sfApSave`, `sfIsOpen`, `sfIsSave`, `AP_OPTS` |
 | 23b-life-check.js | **ชีวิตดี 4 ด้าน** (V309–V313): การ์ดในหน้าสคริปต์ · แบบทดสอบเต็มจอทีละด้าน · ภาพประกอบ 64 ข้อ · หน้าเช็กสมดุลชีวิตแบบคู่มือ · รูปผล · ไม่บันทึกข้อมูล | `LC_ACC`, `lcCard`, `lcStart`, `lwDraw`, `lwSummary`, `lcRadar`, `lcBalance`, `lwImage` |
 | 24-event-wiring-and-boot.js | ตัวรับคลิกทั้งหมด (`switch` ของ `data-act`) · เริ่มแอป · test hook `?aamtest` · ปิด closure | |
 

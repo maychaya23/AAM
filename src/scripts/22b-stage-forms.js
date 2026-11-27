@@ -32,9 +32,9 @@
       : st.ans === "later" ? ['<button class="btn sf-go sf-later" type="button" data-sf="save">บันทึก</button>', "พักไว้ 1 เดือน"]
       : ['<button class="btn danger sf-go" type="button" data-sf="save"' + (st.why ? "" : " disabled") + ">ยืนยันปฏิเสธ</button>", "ปิดโอกาสขาย · ระบบลบรายชื่อเองหลัง " + DECLINE_KEEP + " วัน"];
     return sfPath(0, st.ans === "yes") + '<section class="panel sf-panel"><div class="sf-cols"><div class="sf-col">' +
-      '<div class="sf-q"><p class="sf-qt">1. บันทึกความสนใจ</p><p class="muted sf-hint">เลือกได้หลายข้อ จากเรื่องที่พูดคุยกัน</p><div class="pf-chips">' + SF_TOPICS.map((x) => '<button type="button" class="pf-chip" data-sf="want" data-v="' + esc(x) + '" aria-pressed="' + st.want.includes(x) + '">' + x + "</button>").join("") + "</div></div>" +
-      '<div class="sf-q"><p class="sf-qt">2. โอกาสในการเข้าพบ?</p><div class="sf-row3">' + Object.keys(CHANCE).map((k) => sfOpt("chance", k, CHANCE[k], "", st.chance === k)).join("") + "</div></div></div>" +
-      '<div class="sf-col"><div class="sf-q" id="sfAns"><p class="sf-qt">3. สนใจพูดคุยเพิ่มเติมหรือไม่?</p><div class="sf-row3 sf-ans3">' + SF_ANS.map(([k, t, s]) => sfOpt("ans", k, t, s, st.ans === k)).join("") + "</div></div>" +
+      '<div class="sf-q"><p class="sf-qt">1. เรื่องที่สนใจ</p><p class="muted sf-hint">เลือกได้หลายข้อ จากเรื่องที่พูดคุยกัน</p><div class="pf-chips">' + SF_TOPICS.map((x) => '<button type="button" class="pf-chip" data-sf="want" data-v="' + esc(x) + '" aria-pressed="' + st.want.includes(x) + '">' + x + "</button>").join("") + "</div></div>" +
+      '<div class="sf-q"><p class="sf-qt">2. โอกาสในการเข้าพบ</p><div class="sf-row3">' + Object.keys(CHANCE).map((k) => sfOpt("chance", k, CHANCE[k], "", st.chance === k)).join("") + "</div></div></div>" +
+      '<div class="sf-col"><div class="sf-q" id="sfAns"><p class="sf-qt">3. ความสนใจคุยต่อ</p><div class="sf-row3 sf-ans3">' + SF_ANS.map(([k, t, s]) => sfOpt("ans", k, t, s, st.ans === k)).join("") + "</div></div>" +
       (no ? '<div class="sf-q" id="sfWhy"><p class="sf-qt">เหตุผล <small class="muted">ติ๊ก 1 ข้อ</small></p><div class="sf-row2">' + SF_WHY.map((x) => sfOpt("why", esc(x), x, "", st.why === x)).join("") + "</div></div>" : "") +
       "</div></div>" + (btn[1] ? '<p class="sf-note' + (no ? " warn" : "") + '" id="sfState">' + btn[1] + "</p>" : "") + '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-act="greetBack">ย้อนกลับ</button>' + btn[0] + "</div></section>";
   }
@@ -88,6 +88,8 @@
     if (sfAnFor(p) && !o.present) return () => sfAnOpen(p);
     if (sfAnFor(p) && o.present) return () => sfPrOpen(p);
     if (sfPrFor(p)) return () => sfPrOpen(p);
+    if (sfApFor(p)) return () => sfApOpen(p); // V360 · ขั้น 5 ปิดการขาย
+    if (sfIsFor(p) && !(task && task.kind === "appt")) return () => sfIsOpen(p); // V360 · ขั้น 6 ออกกรมธรรม์ (a delivery appointment keeps its "ได้พบตามนัดไหม?")
     return null;
   }
   function sfKnOpen(p, fresh) {
@@ -110,7 +112,7 @@
         '<div class="kn-f field"><label for="kn_pnote">บันทึกเพิ่มเติม</label><textarea id="kn_pnote" data-knt="pnote" rows="2">' + esc(p.note || "") + '</textarea><small class="muted kn-warn">ไม่ต้องบันทึกข้อมูลสุขภาพหรือโรคประจำตัว</small></div>'
       : (g === "g2" && (p.topics || []).length ? '<p class="sf-topics">ความสนใจจากการคุย: <b>' + p.topics.map(esc).join(" · ") + "</b></p>" : "") + fields(keys);
     return sfPath(1, sfKn.tab === 2) + (sfKn.fresh ? '<p class="sf-ok" role="status"><b>เพิ่มเป็นผู้มุ่งหวังแล้ว</b>' + (p.chance ? " · โอกาสในการเข้าพบ: " + CHANCE[p.chance] : "") + "</p>" : "") + sfKnTabs(p) +
-      '<section class="panel know sf-panel sf-kn" id="sfKnSec"><div class="panel-head"><div><h2>ส่วนที่ ' + (sfKn.tab + 1) + " " + t + '</h2></div></div><div class="kn-body">' + body + "</div>" +
+      '<section class="panel know sf-panel sf-kn" id="sfKnSec"><div class="panel-head"><div><h2>' + (sfKn.tab + 1) + ". " + t + '</h2></div></div><div class="kn-body">' + body + "</div>" +
       '<div id="sfKnFoot">' + sfKnFoot(p) + "</div></section>";
   }
   /* ----- กรมธรรม์ที่มีอยู่: typed in on the page, one row per policy (V330) ----- */
@@ -179,7 +181,7 @@
   }
   function sfAnPage(p) {
     const rs = recList(p);
-    const card = '<div class="rc-card"><div class="rc-h"><span class="rc-ic">' + REC_BULB + '</span><div><b>ผลการแนะนำจากระบบ</b><span class="muted">ระบบช่วยวิเคราะห์จากความต้องการและข้อมูลประกอบการวางแผนล่าสุด</span>' + (rs.length ? '<span class="rc-cnt">พบ ' + rs.length + " เรื่องที่ควรคุย</span>" : "") + "</div></div>" +
+    const card = '<div class="rc-card"><div class="rc-h"><span class="rc-ic">' + REC_BULB + '</span><div><b>1. ผลการแนะนำจากระบบ</b><span class="muted">ระบบช่วยวิเคราะห์จากความต้องการและข้อมูลประกอบการวางแผนล่าสุด</span>' + (rs.length ? '<span class="rc-cnt">พบ ' + rs.length + " เรื่องที่ควรคุย</span>" : "") + "</div></div>" +
       "</div>";
     const list = !sfAn.show ? "" : rs.length ? '<div class="kn-recs" id="sfRecs">' + rs.map(([i, t, d]) => '<div class="kn-r"><span class="kn-ri" aria-hidden="true"><svg viewBox="0 0 24 24">' + REC_ICO[i] + '</svg></span><div><b>' + t + '</b><span class="muted">' + esc(d) + "</span></div></div>").join("") + "</div>"
       : '<p class="muted sf-note" id="sfRecs">ข้อมูลยังไม่พอให้ระบบแนะนำ · กลับไปเพิ่มข้อมูลผู้มุ่งหวังได้</p>';
@@ -286,16 +288,16 @@
       : s.wait ? ['<button class="btn sf-go sf-later" type="button" data-sf="prsave">บันทึก</button>', ""]
       : ['<button class="btn danger sf-go" type="button" data-sf="prsave"' + (sfPr.decl ? "" : " disabled") + ">ยืนยันปฏิเสธ</button>", ""];
     return sfPath(3, false) +
-      '<section class="panel sf-panel sf-pr"><div class="sf-q"><p class="sf-qt">1. บันทึกแบบประกันที่นำเสนอ</p>' + (recs.length ? '<p class="sf-topics">จากผลการแนะนำ: <b>' + recs.join(" · ") + "</b></p>" : "") + '<div class="sf-plans">' + rows.map(card).join("") + '<button type="button" class="sf-add-tile" data-sf="pradd"><span aria-hidden="true">+</span> เสนออีกแผน</button></div></div>' + why + sum +
+      '<section class="panel sf-panel sf-pr"><div class="sf-q"><p class="sf-qt">1. แผนที่นำเสนอ</p>' + (recs.length ? '<p class="sf-topics">จากผลการแนะนำ: <b>' + recs.join(" · ") + "</b></p>" : "") + '<div class="sf-plans">' + rows.map(card).join("") + '<button type="button" class="sf-add-tile" data-sf="pradd"><span aria-hidden="true">+</span> เสนออีกแผน</button></div></div>' + why + sum +
       (btn[1] ? '<p class="sf-note">' + btn[1] + "</p>" : "") + '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-sf="prback">ย้อนกลับ</button>' + btn[0] + "</div></section>";
   }
   function sfQtForm(p) {
     const wait = sfQtWait(p), ok = sfQtOk(p);
     const other = sfLastRound(p).filter((o) => o.reply !== "yes");
-    return sfPath(3, !!ok) + '<section class="panel sf-panel sf-quote"><div class="sf-q"><p class="sf-qt">บันทึก</p><p class="muted sf-hint">ยังอยู่ระหว่างเสนอขาย ออกเลขที่ใบเสนอขายและเลขที่ใบคำขอ ที่ระบบ Smart App จากนั้นกลับมาบันทึกที่ระบบ AAM</p>' +
+    return sfPath(3, !!ok) + '<section class="panel sf-panel sf-quote"><div class="sf-q"><p class="sf-qt">2. เลขที่ใบเสนอขายและใบคำขอ</p><p class="muted sf-hint">ยังอยู่ระหว่างเสนอขาย ออกเลขที่ใบเสนอขายและเลขที่ใบคำขอ ที่ระบบ Smart App จากนั้นกลับมาบันทึกที่ระบบ AAM</p>' +
       '<button class="btn sf-ext" type="button" data-act="bla" data-id="' + p.id + '">เข้าสู่ Smart App</button></div>' +
       wait.map((o) => '<div class="sf-pol" data-qid="' + o.id + '"><div class="sf-pol-h"><b>' + esc(o.plan || sfPcatName(o)) + '</b></div><p class="sf-mini">' + [sfPcatName(o), o.premium ? "เบี้ย " + baht0(o.premium) + " บาท/ปี" : "", +o.sum ? "ทุน " + (+o.sum).toLocaleString("th-TH") : ""].filter(Boolean).join(" · ") + "</p>" + '<div class="sf-pol-g sf-qt-g">' + [
-        ["q", "เลขที่ใบเสนอขาย"], ["a", "เลขที่ใบคำขอ"]].map(([k, t]) => '<div class="field"><label for="qt_' + o.id + k + '">' + t + ' <span class="req" aria-hidden="true">*</span></label><input id="qt_' + o.id + k + '" data-qt="' + o.id + '" data-qk="' + k + '" maxlength="30" autocomplete="off" required aria-required="true" value="' + esc(sfPr.nums[o.id + ":" + k] || "") + '"></div>').join("") + "</div>").join("") +
+        ["q", "เลขที่ใบเสนอขาย"], ["a", "เลขที่ใบคำขอ"]].map(([k, t]) => '<div class="field"><label for="qt_' + o.id + k + '">' + t + ' <span class="req" aria-hidden="true">*</span></label><input id="qt_' + o.id + k + '" data-qt="' + o.id + '" data-qk="' + k + '" maxlength="30" autocomplete="off" required aria-required="true" value="' + esc(sfPr.nums[o.id + ":" + k] || "") + '"></div>').join("") + "</div></div>").join("") + // V360 · the plan card closes here, so the buttons sit at the end of the form like every step
       (other.length ? '<p class="muted sf-hint">' + other.map((o) => esc(o.plan || sfPcatName(o) || "แผนอื่น") + " " + REPLY[o.reply][0]).join(" · ") + " · ไม่ต้องใส่เลขตอนนี้</p>" : "") +
       '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-sf="qtback">ย้อนกลับ</button><button class="btn primary sf-go" type="button" data-sf="qtsave"' + (ok ? "" : " disabled") + ">ปิดการขาย</button></div></section>";
   }

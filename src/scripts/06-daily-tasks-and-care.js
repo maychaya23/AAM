@@ -208,7 +208,7 @@
     const tp = t.prospectId && PROSPECT_TASKS.includes(t.kind) && findP(t.prospectId), ta = tp && prospectAct(tp);
     if (ta && ta.page === "person") return { label: ta.label, icon: ta.ev ? "meet" : "phone", cls: ta.ev ? "meet" : "call", action: ta.label };
     // V249 · any contact task of someone whose application is being considered: follow the application
-    const ap3 = t.prospectId && CALLS.includes(t.kind) && findP(t.prospectId); if (ap3 && !ap3.listed && ap3.stage === 3) return { label: "ติดตามการสมัคร", icon: "repeat", cls: "follow", action: "ติดตามผล" };
+    const ap3 = t.prospectId && CALLS.includes(t.kind) && findP(t.prospectId); if (ap3 && !ap3.listed && ap3.stage === 3) return { label: "อัปเดตสถานะใบคำขอ", icon: "repeat", cls: "follow", action: "อัปเดตสถานะ" };
     // V227 · a follow-up the system set after "no reply" / "busy" is not "the customer asked to call back"
     if (t.kind === "callback" && !/นัดให้ติดต่อ|ขอให้ติดต่อ|ให้ติดต่อกลับ/.test(t.reason || "")) return { label: /ไม่ตอบ/.test(t.reason || "") ? "ลองทักอีกครั้ง" : "ติดต่ออีกครั้ง", icon: "phone", cls: "call", action: "ติดต่ออีกครั้ง" };
     return {

@@ -92,3 +92,9 @@ button.brand:active .mark { transform: scale(.96); }
 
 /* V358 · person page: the new fields in one place */
 .pf-facts { margin: 0 0 6px; line-height: 1.6; }
+
+/* V360 · ขั้น 5–6 */
+.sf-when2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.sf-lbl { margin: 10px 0 6px; font-weight: 600; }
+.sf-ap .sf-pol .sf-row2, .sf-is .sf-pol .pf-chips { margin-top: 8px; }
+.sf-ap .sf-ext, .sf-is .sf-ext { margin-top: 12px; }

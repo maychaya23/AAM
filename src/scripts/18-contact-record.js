@@ -322,7 +322,7 @@
   const presStage = (p) => !!p && !p.listed && !isEnded(p) && !isClient(p) && p.stage === STG.PRESENT;
   function openGreet(p, task, purpose) { return openRec(p, task, "tc", { purpose }); }
   function leaveGreet() {
-    const back = greetBack; tcPage = null; cfPage = null; greetId = null; sfL = null; sfKn = null; sfAn = null; sfPols = null; sfPr = null; if (["kn", "an", "pr"].includes(recMode)) recMode = "tc";
+    const back = greetBack; tcPage = null; cfPage = null; greetId = null; sfL = null; sfKn = null; sfAn = null; sfPols = null; sfPr = null; sfAp = null; sfIs = null; if (["kn", "an", "pr", "ap", "is"].includes(recMode)) recMode = "tc";
     if (back === "person" && findP(personId)) { go("person"); return; }
     go(back && back !== "greet" ? back : "home"); window.scrollTo(0, greetY);
   }
@@ -340,6 +340,8 @@
     if (p && recMode === "kn" && sfKn && sfKn.id === p.id) { if (sfKnView(p)) return sfKnPage(p); sfKn = null; recMode = "tc"; }
     if (p && recMode === "an" && sfAn && sfAn.id === p.id) { if (sfAnView(p)) return sfAnPage(p); sfAn = null; recMode = "tc"; }
     if (p && recMode === "pr" && sfPr && sfPr.id === p.id) { if (sfPrFor(p) || sfAnFor(p)) return sfPrPage(p); sfPr = null; recMode = "tc"; }
+    if (p && recMode === "ap" && sfAp && sfAp.id === p.id) { if (sfApFor(p)) return sfApPage(p); sfAp = null; recMode = "tc"; }
+    if (p && recMode === "is" && sfIs && sfIs.id === p.id) { if (sfIsFor(p)) return sfIsPage(p); sfIs = null; recMode = "tc"; }
     const cfm = recMode === "cf";
     if (!p || (cfm ? !cfPage || cfPage.p !== p : !tcPage || tcPage.p !== p)) { greetId = null; tcPage = null; cfPage = null; current = "home"; return vHome(); }
     const st = tcPage;

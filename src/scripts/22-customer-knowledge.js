@@ -41,7 +41,7 @@
     // V202 · 1 ข้อมูลทั่วไป (the basics typed when the name was added live here) · 2 ความต้องการ · 3 ข้อมูลประกอบการวางแผน
     ["g1", "ข้อมูลทั่วไป", ["pname", "dob", "page", "phone", "email", "prov", "occGroup", "occ", "sex", "ptemp", "edu", "income", "fam"]], // V356 · วันเกิด · ครอบครัว (สถานภาพ + สมาชิก) in place of สถานภาพ / จำนวนบุตร
     ["g2", "เข้าใจความต้องการ", ["hasLife", "have", "want", "deps", "head", "famInc", "special"]],
-    ["g3", "ข้อมูลประกอบการวางแผน", ["pols", "finInc", "finExp", "saving", "welfare"]]
+    ["g3", "ข้อมูลประกอบการวางแผน", ["pols", "finExp", "saving", "welfare"]] // V360 · รายได้ / หลักทรัพย์ต่อเดือน left the form (รายได้ต่อปี is in part 1); answers already saved stay and still count below
     // V201 · "ข้อมูลเตรียมเสนอขาย" removed from the page (data already saved stays in the record)
   ];
   const KNOW_ALL = KNOW_GROUPS.reduce((a, g) => a.concat(g[2]), []);
@@ -272,7 +272,7 @@
     const hiInc = ["300,001–600,000", "มากกว่า 600,000", "300,001–500,000", "500,001–1,000,000", "1,000,001–3,000,000", "3,000,001–5,000,000", "มากกว่า 5,000,000"].includes(v("income")) || ["30,001–60,000", "60,001–100,000", "มากกว่า 100,000"].includes(v("finInc"));
     if (hiInc) out.push(["tax", "ใช้สิทธิ์ลดหย่อนภาษี", ["รายได้ " + (v("income") ? v("income") + " บาท/ปี" : v("finInc") + " บาท/เดือน"), TODAY.getMonth() >= 8 ? "ใกล้สิ้นปี" : ""].filter(Boolean).join(" · ")]);
     if ((v("occGroup") === "ช่าง / แรงงาน / ขับรถ" || v("moto") === "ใช้") && !pt("อุบัติเหตุ") && !has("have", "คุ้มครองอุบัติเหตุ")) out.push(["acc", "คุ้มครองอุบัติเหตุ", [v("occGroup") === "ช่าง / แรงงาน / ขับรถ" ? "อาชีพ" + (v("occ") || "ช่าง / แรงงาน / ขับรถ") : "ขับขี่รถจักรยานยนต์", "ยังไม่มีประกันอุบัติเหตุ"].join(" · ")]);
-    if (has("saving", "ยังไม่มี") && v("finInc") && v("finExp")) out.push(["save", "เริ่มออมอย่างสม่ำเสมอ", "รายได้ " + v("finInc") + " · รายจ่าย " + v("finExp") + " บาท/เดือน · ยังไม่มีการออม"]);
+    if (has("saving", "ยังไม่มี") && (v("finInc") || v("income")) && v("finExp")) out.push(["save", "เริ่มออมอย่างสม่ำเสมอ", (v("income") ? "รายได้ " + v("income") + " บาท/ปี" : "รายได้ " + v("finInc") + " บาท/เดือน") + " · รายจ่าย " + v("finExp") + " บาท/เดือน · ยังไม่มีการออม"]);
     return out.slice(0, 5);
   }
   document.addEventListener("click", (e) => {

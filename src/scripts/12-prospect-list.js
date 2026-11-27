@@ -237,12 +237,12 @@
         if (!hasContact(p)) btn = B("addContact", "เพิ่มช่องทางติดต่อ");
         else if (!touches(p).length) btn = B("firstGo", "เริ่มทักทาย");
         else { const r = nextRec(p); btn = r.key === "retry" ? B("touch", "ลองทักอีกครั้ง", ' data-purpose="retry"') : r.key === "know" ? B("touch", "ทำความรู้จักมากขึ้น", ' data-purpose="know"') : r.key === "meet" ? B("goNext", "นัดหมาย") : r.key === "info" ? B("goNext", "เก็บข้อมูลเพิ่ม") : B("goNext", "ดูข้อมูล", "", true); }
-      } else if (isClient(p)) { const pol = polLast(p); btn = pol && !pol.delivered ? (S.events.some((e) => e.prospectId === p.id && e.date >= todayISO && e.type === "deliver") ? B("detail", "ดูนัดส่งมอบ") : B("goNext", "นัดส่งมอบกรมธรรม์")) : clientBtn(p); }
-      else if (p.stage === STG.APPLY) btn = B("followOffer", "ติดตามการสมัคร"); // V256 · ออกกรมธรรม์แล้ว / ติดตามเอกสาร
+      } else if (isClient(p)) { const pol = polLast(p); btn = pol && !pol.delivered ? B("followOffer", "ส่งมอบกรมธรรม์") : clientBtn(p); } // V360 · ขั้น 6
+      else if (p.stage === STG.APPLY) btn = B("followOffer", "อัปเดตสถานะใบคำขอ"); // V360 · ขั้น 5
       else if (p.stage === STG.PRESENT) { btn = B("followOffer", "ติดตามผลการเสนอขาย"); } // V249 · the application page / the follow-up with its outcomes
-      else if (p.stage === STG.ANALYZE) btn = B("planPresent", "วางแผนเสนอขาย"); // V249 · the presentation page (same as the green button on the person page)
+      else if (p.stage === STG.ANALYZE) btn = B("followOffer", "ดูผลวิเคราะห์"); // V360 · ขั้น 3 first, then ถัดไป → เสนอขาย
       else if (prospectAct(p)) { const a = prospectAct(p); btn = a.page === "rec" ? B("touch", a.label) : B("detail", a.label); }
-      else { const k = stepKey(p).key; btn = k === "touch" ? B("touch", touches(p).length ? "ติดต่ออีกครั้ง" : "ติดต่อครั้งแรก") : k === "info" ? B("goNext", "วิเคราะห์ความต้องการ") : k === "analyzed" ? B("goNext", "กรอกข้อมูลความต้องการ") : B("goNext", "นัดพบ"); }
+      else { const k = stepKey(p).key; btn = k === "touch" ? B("touch", touches(p).length ? "ติดต่ออีกครั้ง" : "ติดต่อครั้งแรก") : k === "info" || k === "analyzed" ? B("followOffer", "กรอกข้อมูลผู้มุ่งหวัง") : B("goNext", "นัดพบ"); }
     }
     return btn;
   }

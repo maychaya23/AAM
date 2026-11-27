@@ -66,7 +66,7 @@
       links.push(lk("เลื่อนนัด", 'data-act="nowMove" data-id="' + nxt.id + '"'), lk("ยกเลิกนัด", 'data-act="nowCancel" data-id="' + nxt.id + '"'), rec);
     } else if (!polHanded(p)) {
       what = "ยังไม่ได้ส่งมอบกรมธรรม์"; sub = pol && pol.plan ? pol.plan : "";
-      main = { t: "นัดส่งมอบกรมธรรม์", icon: "cal", attrs: go("deliver") }; links.push(rec);
+      main = { t: "ส่งมอบกรมธรรม์", icon: "cal", attrs: 'data-act="followOffer" data-id="' + p.id + '"' }; links.push(rec); // V360 · ขั้น 6
     } else {
       const nx = reviewNext(p), left = nx ? daysBetween(todayISO, nx) : null;
       if (nx && left <= REVIEW_DAYS) {
@@ -160,7 +160,7 @@
       main = { t: "บันทึกคำตอบ", icon: "plan", attrs: go("yes") };
     } else if (p.stage === STG.APPLY) {
       what = "รอผลใบคำขอ"; sub = cb ? "ติดตาม " + whenTxt(cb.date, cb.time) : "";
-      main = { t: "บันทึกสถานะใบคำขอ", icon: "doc", attrs: go("yes") };
+      main = { t: "อัปเดตสถานะใบคำขอ", icon: "doc", attrs: go("yes") };
     } else {
       what = "ดูแลลูกค้าต่อเนื่อง"; main = { t: "บันทึกการดูแลลูกค้า", icon: "gift", attrs: go("yes") };
     }

@@ -27,6 +27,7 @@ STEPS = [
     ("เส้นทางการขายบนหน้าหลัก (V355)", [sys.executable, os.path.join(T, "home_pipe.py")]),
     ("ข้อมูลรายชื่อตามอุปกรณ์ · ตัวกรอง · ตาราง (V356)", [sys.executable, os.path.join(T, "v356.py")]),
     ("ข้อมูลจำลอง · ความสอดคล้องเมื่อเพิ่ม แก้ ลบ (V358)", [sys.executable, os.path.join(T, "v358.py")]),
+    ("ขั้น 5 ปิดการขาย · ขั้น 6 ออกกรมธรรม์ (V360)", [sys.executable, os.path.join(T, "v360.py")]),
 ]
 if "--full" in sys.argv:
     STEPS.append(("smoke: every page × role × device", [sys.executable, os.path.join(T, "smoke.py")]))
