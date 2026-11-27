@@ -339,7 +339,7 @@
   function plannerOwn(id) {
     const g = gView && goalsOf(id).find((x) => x.id === gView);
     let body;
-    if (gStep === "form" && gDraft) body = goalForm(id, gCalc);
+    if (gStep === "form" && gDraft) body = plWide() ? '<div class="pl-pair"><div class="pl-in">' + goalForm(id, false) + '</div><div class="pl-out">' + (gCalc ? goalForm(id, true) : plWait()) + "</div></div>" : goalForm(id, gCalc); // V362 · desktop: the inputs and the result side by side
     else if (g) body = planTrack(id, g);
     else { gView = null; const y = TODAY.getFullYear(); body = goalsOf(id).some((x) => planYear(x) >= y) ? yearCard(id) + monthCard(id) + myPlans(id) : planStart(id); }
     return (gStep || g ? "" : reviewCard(id)) + '<div class="home">' + body + "</div>";
@@ -399,6 +399,11 @@
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-gend]"); if (!b || !gDraft) return; readGoalForm(); gDraft.end = b.dataset.gend; render(); });
   // V291 · page 1 of 3: two questions only; the plan opens on its own page
   const gSumTxt = (t, wd) => (!wd ? "ไม่มีวันทำงานในช่วงนี้ · ปรับได้ที่ ตั้งค่า" : ""); // V327 · "มี 34 วันทำงาน (จ.–ศ.)" is gone; only the warning stays
+  // V362 · from 1024px the plan's two pages (ตั้งเป้า · ดูแผน) sit side by side; phones and tablets keep the pages as before
+  const plWide = () => window.innerWidth >= 1024;
+  const plWait = () => '<section class="panel pl-wait"><span class="sc-ic" aria-hidden="true">' + ico("planner") + '</span><b>ผลการคำนวณจะแสดงตรงนี้</b><p class="muted">กรอกเป้าทางซ้าย แล้วกด "คำนวณแผนงาน"</p></section>';
+  let plWasWide = null;
+  window.addEventListener("resize", () => { const w = plWide(); if (plWasWide !== null && w !== plWasWide && current === "planner" && gStep === "form") render(); plWasWide = w; });
   function goalForm(id, withRes) {
     const d = gDraft || (gDraft = newDraft(id));
     if (withRes) return goalProposal(id);

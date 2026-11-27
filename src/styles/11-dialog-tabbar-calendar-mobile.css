@@ -28,7 +28,7 @@ dialog h2 { font-size: 23px; }
 
 /* bottom tab bar for iPad and phone */
 .tabbar { display: none; }
-@media (max-width: 1100px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1023px) {
   .shell { grid-template-columns: minmax(0, 1fr); }
   .side { display: none; }
   .tabbar { display: grid; grid-template-columns: repeat(var(--tabs, 6), minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--nav-bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); box-shadow: 0 -4px 16px rgba(0, 40, 80, .08); }
@@ -41,7 +41,7 @@ dialog h2 { font-size: 23px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-wide { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 820px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1023px) {
   .rows { grid-template-columns: minmax(0, 1fr); }
         .mini-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .day { min-height: 64px; padding: 4px; }
@@ -89,7 +89,7 @@ dialog h2 { font-size: 23px; }
 .ev-dots b { display: none; }
 .btn.danger { background: var(--hot); border-color: var(--hot); color: #FFFFFF; }
 /* calendar on iPad: dots with counts in the grid, larger agenda, icon delete, bright-cyan add button */
-@media (min-width: 561px) and (max-width: 1199px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) {
+@media (min-width: 561px) and (max-width: 1023px) {
   .day { min-height: 82px; }
   .day .d { font-size: 18px; }
   .day .ev, .day .ev-more { display: none; }

@@ -1,0 +1,74 @@
+/* ---------- V362 · Responsive layout by screen width (last file: it only adds the wide-screen layout; phones keep theirs) ----------
+   Mobile < 768px · Tablet 768–1023px (bottom tab bar) · Desktop 1024–1439px (side menu) · Large desktop ≥ 1440px.
+   The bottom tab bar now stops at 1023px (the old rules also used it on touch screens up to 1366px). */
+
+/* ---------- Tablet and up: the home figures ---------- */
+.hs-sum { display: none; }
+.home-solo > .hs-main, .home-solo > .hs-side { display: contents; } /* phones: exactly the old order and spacing */
+@media (min-width: 768px) {
+  .hs-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .hs-t { display: grid; gap: 2px; align-content: start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-align: left; font: inherit; color: inherit; }
+  .hs-t span { font-size: 15px; color: var(--muted); font-weight: 600; }
+  .hs-t b { font-family: var(--font-display); font-size: 28px; color: var(--head); line-height: 1.15; }
+  .hs-t small { color: var(--muted); font-size: 14.5px; }
+  .hs-t.t-today { border-left: 5px solid #00AEEF; }
+  .hs-t.t-meet { border-left: 5px solid #0058A9; }
+  .hs-t.t-late { border-left: 5px solid #C9D2DC; }
+  .hs-t.t-late.is-late { border-left-color: #E8890C; background: #FFF6EA; cursor: pointer; }
+  .hs-t.t-late.is-late b { color: #B45309; }
+  .hs-t.t-done { border-left: 5px solid #BCD631; }
+  button.hs-t:focus-visible { outline: 3px solid #BCD631; outline-offset: 2px; }
+}
+
+/* ---------- Desktop (≥ 1024px) ---------- */
+@media (min-width: 1024px) {
+  .main { padding-left: 32px; padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  /* a comfortable reading width, centred in the space next to the menu */
+  #main > * { max-width: 1280px; margin-left: auto; margin-right: auto; }
+  #main[data-page="greet"] > *, #main[data-page="script"] .sv-page, #main[data-page="surveys"] .sv-page { max-width: 1080px; }
+  #main[data-page="script"] .sv-page { margin-left: auto; margin-right: auto; }
+
+  .home-solo .late-box, .home-solo .late-meet { border-top: 2px dashed var(--line); padding-top: 14px; margin-top: 16px; }
+
+
+  /* planner: the target on the left, the result on the right */
+  .pl-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 22px; align-items: start; }
+  .pl-pair .pl-in, .pl-pair .pl-out { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .pl-pair .pl-out .gp-edit-btn { display: none; }
+  .pl-wait { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 48px 24px; border-style: dashed; color: var(--muted); }
+  .pl-wait b { font-size: 19px; color: var(--head); }
+
+  /* lists of cards use the width */
+  .sc-hub { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sc-tool { flex-direction: column; align-items: flex-start; min-height: 200px; }
+  .sc-tool .sc-go { display: none; }
+
+  /* pop-ups and full-page forms: a centred window sized to its content (not the whole screen) */
+  dialog.as-page, dialog.as-page.sheet { inset: 0; margin: auto; width: min(820px, calc(100vw - 64px)); max-width: 820px; height: auto; max-height: calc(100vh - 64px); border-radius: 18px; box-shadow: 0 24px 64px rgba(8, 26, 44, .28); background: var(--bg); }
+  dialog.as-page.in-frame { inset: 0; margin: auto; width: min(820px, calc(100vw - 64px)); height: fit-content; max-height: calc(100vh - 64px); border-radius: 18px; z-index: 40; }
+  dialog.as-page::backdrop, dialog.as-page.in-frame::backdrop { background: rgba(8, 26, 44, .5); }
+  dialog.as-page #dlgForm { padding: 24px 28px 28px; }
+}
+
+/* home (agent and UM/TM "กิจกรรมของฉัน") from 1280px: today's work on the left, target · rewards · plan · sales path on the right
+   (1024–1279px keeps one column so the task cards are not squeezed next to the side menu) */
+@media (min-width: 1280px) {
+  .home-solo { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: 18px 22px; align-items: start; }
+  .home-solo > .home-find, .home-solo > .hs-sum { grid-column: 1 / -1; }
+  .home-solo > .hs-main, .home-solo > .hs-side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .home-solo .hs-side .list-pipe .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* person page (from 1280px): the cards in 2 columns (the sales path and the back button across both) */
+  #main[data-page="person"] .home.pp { display: block; columns: 2; column-gap: 20px; }
+  #main[data-page="person"] .home.pp > * { break-inside: avoid; margin: 0 0 18px; width: 100%; display: inline-block; }
+  #main[data-page="person"] .home.pp > section:first-child, #main[data-page="person"] .home.pp > .step-nav { column-span: all; display: block; }
+}
+
+/* ---------- Large desktop (≥ 1440px) ---------- */
+@media (min-width: 1440px) {
+  .shell { grid-template-columns: 272px minmax(0, 1fr); }
+  .main { padding-left: 40px; padding-right: max(40px, env(safe-area-inset-right, 0px)); }
+  #main > * { max-width: 1440px; }
+  #main[data-page="greet"] > * { max-width: 1160px; }
+  .home-solo { grid-template-columns: minmax(0, 1.8fr) minmax(360px, 1fr); }
+  .sf-kn .sf-fields { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}

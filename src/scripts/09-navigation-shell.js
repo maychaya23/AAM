@@ -171,6 +171,7 @@
     else if (S.role !== "admin" && (current === "users" || current === "rewards" || current === "boost")) current = "home";
     chainTasks();
     renderChrome();
+    $("#main").dataset.page = current; // V362 · lets the layout differ per page on wide screens (not data-view: that name is the menu's)
     $("#main").innerHTML = { home: vHome, myprize: vMyPrize, surveys: vSurveyAdmin, prospects: vProspects, calendar: vCalendar, script: vScript, planner: vPlanner, person: vPerson, greet: vGreet, users: vUsers, rewards: vRewards, boost: vBoost }[current]();
     const own = S.role === "agent" ? "a1" : myTab() ? me().id : null;
     if (own && !document.querySelector(".celebrate")) maybeCelebrate(own);

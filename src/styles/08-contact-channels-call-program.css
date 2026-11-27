@@ -80,7 +80,7 @@
 #tcBody textarea, #tcPage textarea { min-height: 84px; resize: vertical; }
 .tc-foot .btn, #dlgForm .dlg-actions .btn { min-height: 50px; font-size: 16.5px; }
 .tc-foot { position: sticky; bottom: 0; z-index: 4; background: var(--surface); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); margin-top: 6px; }
-@media (max-width: 1100px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) { .tc-foot { bottom: calc(66px + env(safe-area-inset-bottom)); padding-bottom: 12px; } }
+@media (max-width: 1023px) { .tc-foot { bottom: calc(66px + env(safe-area-inset-bottom)); padding-bottom: 12px; } }
 .btn[disabled] { opacity: .6; pointer-events: none; }
 .lc-flash { animation: lcFlash 1.6s ease-out 1; }
 @keyframes lcFlash { 0%, 40% { box-shadow: 0 0 0 3px var(--cyan); } 100% { box-shadow: 0 0 0 0 transparent; } }

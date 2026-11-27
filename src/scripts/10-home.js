@@ -100,12 +100,19 @@
     return head("", solo && S.role === "agent" ? cpBtn() : "") +
       // the company target first (unchanged), then today's tasks
       // V280 · an agent opens on today's work: meetings and who to contact come first; the company target follows as one slim bar
-      (solo ? '<div class="home">' + homeFind() +
-        '<div class="src-tasks">' + tasksHtml + "</div>" + targetSlim + prizeTease(ids[0]) + planStrip(ids[0]) + listPipe(ps, true) + "</div>" // V355 · the sales path also at the bottom of the home page (รายชื่อ keeps its own)
+      // V362 · on tablet and desktop: 4 figures on top (today · meetings · left from earlier days · done), then today's work left and the rest right
+      (solo ? '<div class="home home-solo">' + homeFind() + homeSum(allN, tasks.filter((t) => t.kind === "appt" && t.date === todayISO && t.status !== "done").length, lateList.length, done, total, restToday) +
+        '<div class="hs-main"><div class="src-tasks">' + tasksHtml + '</div></div><div class="hs-side">' + targetSlim + prizeTease(ids[0]) + planStrip(ids[0]) + listPipe(ps, true) + "</div></div>" // V355 · the sales path also at the bottom of the home page (รายชื่อ keeps its own)
       // V282 · UM / TM team view: who needs help comes first (team table, coaching), today's work as a short summary; the task cards belong to each agent
         // V292 · UM / TM team view: one dashboard with a period (วันนี้ / เดือนนี้ / ไตรมาสนี้ / ปีนี้); the older cards stay under "ดูรายงานเพิ่ม"
         // V294 · UM / TM team view share one layout: no search, no "ดูรายงานเพิ่ม"
         : '<div class="home">' + (questUnit() ? questBar(questUnit()) : "") + teamDash(ids) + "</div>");
+  }
+  // V362 · tablet and desktop only (hidden on phones, which keep their layout): today's work and work left from earlier days, counted apart
+  function homeSum(open, meet, late, done, total, rest) {
+    const t = (cls, label, v, unit, attrs) => '<' + (attrs ? 'button type="button" ' + attrs : "div") + ' class="hs-t ' + cls + '"><span>' + label + "</span><b>" + v + "</b> <small>" + unit + "</small></" + (attrs ? "button" : "div") + ">";
+    return '<div class="hs-sum" aria-label="สรุปงานวันนี้">' + t("t-today", rest ? "วันหยุด · นัดวันนี้" : "ภารกิจวันนี้ที่ยังไม่ทำ", rest ? meet : open, "รายการ") + t("t-meet", "นัดหมายวันนี้", meet, "นัด") +
+      t("t-late" + (late ? " is-late" : ""), "งานค้างจากวันก่อน", late, "รายการ", late ? 'data-act="openLate"' : "") + t("t-done", "ทำแล้ววันนี้", done + " / " + total, "ภารกิจ") + "</div>";
   }
   /* ---------- V292 · team dashboard (UM / TM team view) ----------
      Asks four things in order: is the team moving (4 figures for the period) · who has not started today · who did what on the

@@ -92,7 +92,7 @@
   }
 
   /* ---------- V356 · ตัวกรองหลายเงื่อนไข · มุมมอง การ์ด / ตาราง ---------- */
-  let pView = (() => { try { return localStorage.getItem("aam-pview") === "table" ? "table" : "card"; } catch (e) { return "card"; } })();
+  let pView = (() => { const wide = window.innerWidth >= 1024; try { const v = localStorage.getItem("aam-pview"); return v === "table" || v === "card" ? v : wide ? "table" : "card"; } catch (e) { return wide ? "table" : "card"; } })(); // V362 · desktop opens on the table, until the user picks a view
   const PF0 = () => ({ ageMin: "", ageMax: "", sex: [], inc: [], mar: [], kids: [], want: [] });
   let pF = PF0(), pfOpen = false, pfDraft = null, pTSort = { k: "", dir: 1 };
   const pfGroups = () => [["sex", "เพศ", ["ชาย", "หญิง"]], ["inc", "รายได้ต่อปี (บาท)", KNOW_OPT.income], ["mar", "สถานภาพ", KNOW_OPT.marital], ["kids", "บุตร", ["มีบุตร", "ไม่มีบุตร"]], ["want", "ความสนใจในผลิตภัณฑ์", KNOW_OPT.want]];

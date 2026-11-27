@@ -60,7 +60,7 @@
 .banner { padding: 12px 14px; border-radius: 10px; font-size: 15.5px; margin-bottom: 12px; border-left: 4px solid var(--cyan); background: var(--cyan-soft); }
 .banner.hot { background: var(--hot-soft); border-left-color: var(--hot); }
 .banner.ok { background: var(--green-soft); border-left-color: var(--green); }
-@media (max-width: 820px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1023px) {
   .assume-grid { grid-template-columns: minmax(0, 1fr); }
     .pf::after { display: none; }
 }

@@ -42,9 +42,11 @@ class Check:
         sys.exit(1 if self.fails else 0)
 
 
-async def open_app(browser, iso="2026-11-02", size=PHONE, state=None, touch=False):
+async def open_app(browser, iso="2026-11-02", size=PHONE, state=None, touch=False, pview="card"):
     ctx = await browser.new_context(viewport={"width": size[0], "height": size[1]}, has_touch=touch, is_mobile=touch)
     await ctx.add_init_script(fake_clock(iso))
+    if pview:  # V362 · desktop opens the list as a table; the older tests read the cards, so they start on cards (v362.py checks the default)
+        await ctx.add_init_script("try{if(!localStorage.getItem('aam-pview'))localStorage.setItem('aam-pview','%s')}catch(e){}" % pview)
     pg = await ctx.new_page()
     pg.errors = []
     pg.on("pageerror", lambda e: pg.errors.append(str(e)))

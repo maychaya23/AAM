@@ -6,11 +6,7 @@
 .pt-back { display: inline-flex; align-items: center; justify-content: flex-start; width: auto; align-self: flex-start; justify-self: start; margin: 0 0 12px; padding: 0 12px 0 4px; min-height: 40px; font-size: 15px; }
 /* V197 · "‹ back": first thing on the page, top-left, one size everywhere */
 main .btn.page-back, .main .btn.page-back { display: inline-flex; align-items: center; justify-content: flex-start; width: auto; align-self: flex-start; justify-self: start; margin: 0 0 8px; padding: 0 12px 0 4px; min-height: 40px; font-size: 15px; border-color: transparent; background: transparent; }
-/* V198 · iPad landscape only: content centred in one container (max 1040px) with even side padding; scripts cards fill it in 2 equal columns */
-@media (min-width: 1000px) and (max-width: 1366px) and (min-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
-  .main { padding-left: max(24px, calc((100vw - 1040px) / 2)); padding-right: max(24px, calc((100vw - 1040px) / 2)); }
-  .sc-page { max-width: none; }
-    }
+/* V362 · the iPad-landscape-only centring (V198) gave way to the width breakpoints in 27-responsive.css */
 /* V200 · person page: history button · ข้อมูลเบื้องต้น · รู้จักมากขึ้น saves by itself */.kn-saved { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 99px; background: var(--green-soft); color: var(--green-ink); font-size: 15px; font-weight: 600; white-space: nowrap; }
 .kn-next { display: flex; justify-content: flex-end; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
 /* V202 · รู้จักลูกค้ามากขึ้น: 3 groups + recommendations */

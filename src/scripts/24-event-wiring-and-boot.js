@@ -42,6 +42,7 @@
       case "toggleTasks": showAllTasks = !showAllTasks; return render();
       case "dashOpen": { const k = t.dataset.k; if (dashOpen.has(k)) dashOpen.delete(k); else dashOpen.add(k); return render(); }
       case "toggleLate": lateAll = !lateAll; lateOpen = true; return render();
+      case "openLate": { lateOpen = true; tkTab = "all"; render(); const el = document.querySelector(".late-meet, #lateBox"); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); return; } // V362 · the งานค้าง figure opens that list
       case "coachAll": coachAll = !coachAll; return render();
  // V337 · the WHAM menu is gone (V296): every role with a list opens it on that stage
       case "detail": return openPerson(id);

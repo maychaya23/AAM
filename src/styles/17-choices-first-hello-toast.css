@@ -42,7 +42,7 @@
 .toast span { white-space: pre-line; }
 .toast.warn { background: #FFF6DA; border-color: #F1DA94; color: #5A4200; } .toast.warn svg { color: #C98A00; }
 .toast.err { background: #FDECEC; border-color: #F2C3C3; color: #8C1D1D; } .toast.err svg { color: #D9272E; }
-@media (max-width: 1100px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1023px) {
   .toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 }
 /* V227 · next contact day suggested by the system */

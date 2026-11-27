@@ -320,7 +320,7 @@ table.team { width: 100%; border-collapse: collapse; min-width: 860px; font-size
 .rv span { font-size: 15px; color: var(--muted); }
 .rv b { font-family: var(--font-display); font-size: 22px; color: var(--head); }
 .tip { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--green-soft); border-radius: 10px; padding: 10px 14px; margin: -8px 0 16px; font-size: 15.5px; }
-@media (max-width: 820px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) { .rv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1023px) { .rv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .rv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* team activation */
@@ -844,7 +844,7 @@ ol.tl li span { grid-column: 2 / -1; font-size: 15.5px; color: var(--muted); }
 #tcBody textarea, #tcPage textarea { min-height: 84px; resize: vertical; }
 .tc-foot .btn, #dlgForm .dlg-actions .btn { min-height: 50px; font-size: 16.5px; }
 .tc-foot { position: sticky; bottom: 0; z-index: 4; background: var(--surface); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); margin-top: 6px; }
-@media (max-width: 1100px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) { .tc-foot { bottom: calc(66px + env(safe-area-inset-bottom)); padding-bottom: 12px; } }
+@media (max-width: 1023px) { .tc-foot { bottom: calc(66px + env(safe-area-inset-bottom)); padding-bottom: 12px; } }
 .btn[disabled] { opacity: .6; pointer-events: none; }
 .lc-flash { animation: lcFlash 1.6s ease-out 1; }
 @keyframes lcFlash { 0%, 40% { box-shadow: 0 0 0 3px var(--cyan); } 100% { box-shadow: 0 0 0 0 transparent; } }
@@ -967,7 +967,7 @@ ol.tl li span { grid-column: 2 / -1; font-size: 15.5px; color: var(--muted); }
 .banner { padding: 12px 14px; border-radius: 10px; font-size: 15.5px; margin-bottom: 12px; border-left: 4px solid var(--cyan); background: var(--cyan-soft); }
 .banner.hot { background: var(--hot-soft); border-left-color: var(--hot); }
 .banner.ok { background: var(--green-soft); border-left-color: var(--green); }
-@media (max-width: 820px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1023px) {
   .assume-grid { grid-template-columns: minmax(0, 1fr); }
     .pf::after { display: none; }
 }
@@ -1006,7 +1006,7 @@ dialog h2 { font-size: 23px; }
 
 /* bottom tab bar for iPad and phone */
 .tabbar { display: none; }
-@media (max-width: 1100px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1023px) {
   .shell { grid-template-columns: minmax(0, 1fr); }
   .side { display: none; }
   .tabbar { display: grid; grid-template-columns: repeat(var(--tabs, 6), minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--nav-bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); box-shadow: 0 -4px 16px rgba(0, 40, 80, .08); }
@@ -1019,7 +1019,7 @@ dialog h2 { font-size: 23px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-wide { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 820px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1023px) {
   .rows { grid-template-columns: minmax(0, 1fr); }
         .mini-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .day { min-height: 64px; padding: 4px; }
@@ -1067,7 +1067,7 @@ dialog h2 { font-size: 23px; }
 .ev-dots b { display: none; }
 .btn.danger { background: var(--hot); border-color: var(--hot); color: #FFFFFF; }
 /* calendar on iPad: dots with counts in the grid, larger agenda, icon delete, bright-cyan add button */
-@media (min-width: 561px) and (max-width: 1199px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) {
+@media (min-width: 561px) and (max-width: 1023px) {
   .day { min-height: 82px; }
   .day .d { font-size: 18px; }
   .day .ev, .day .ev-more { display: none; }
@@ -1158,7 +1158,7 @@ dialog h2 { font-size: 23px; }
 /* desktop sidebar sits on the brand blue, so the selected item stays white and bold with the cyan underline */
 .navbtn[aria-current="page"] { background: none; color: #FFFFFF; font-weight: 700; }
 .navbtn[aria-current="page"]:hover { background: rgba(255,255,255,.1); }
-@media (max-width: 1100px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1023px) {
   .tabbar button[aria-current="page"] { color: var(--nav-active); font-weight: 700; }
   .tabbar button[aria-current="page"]::before { display: none; }
   .tabbar button > span:not(.cnt) { line-height: 1.25; }
@@ -1496,11 +1496,7 @@ a.btn { text-decoration: none; }
 .pt-back { display: inline-flex; align-items: center; justify-content: flex-start; width: auto; align-self: flex-start; justify-self: start; margin: 0 0 12px; padding: 0 12px 0 4px; min-height: 40px; font-size: 15px; }
 /* V197 · "‹ back": first thing on the page, top-left, one size everywhere */
 main .btn.page-back, .main .btn.page-back { display: inline-flex; align-items: center; justify-content: flex-start; width: auto; align-self: flex-start; justify-self: start; margin: 0 0 8px; padding: 0 12px 0 4px; min-height: 40px; font-size: 15px; border-color: transparent; background: transparent; }
-/* V198 · iPad landscape only: content centred in one container (max 1040px) with even side padding; scripts cards fill it in 2 equal columns */
-@media (min-width: 1000px) and (max-width: 1366px) and (min-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
-  .main { padding-left: max(24px, calc((100vw - 1040px) / 2)); padding-right: max(24px, calc((100vw - 1040px) / 2)); }
-  .sc-page { max-width: none; }
-    }
+/* V362 · the iPad-landscape-only centring (V198) gave way to the width breakpoints in 27-responsive.css */
 /* V200 · person page: history button · ข้อมูลเบื้องต้น · รู้จักมากขึ้น saves by itself */.kn-saved { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 99px; background: var(--green-soft); color: var(--green-ink); font-size: 15px; font-weight: 600; white-space: nowrap; }
 .kn-next { display: flex; justify-content: flex-end; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
 /* V202 · รู้จักลูกค้ามากขึ้น: 3 groups + recommendations */
@@ -1693,7 +1689,7 @@ dialog:has(.pol-dlg) { overflow-y: auto; }
 .toast span { white-space: pre-line; }
 .toast.warn { background: #FFF6DA; border-color: #F1DA94; color: #5A4200; } .toast.warn svg { color: #C98A00; }
 .toast.err { background: #FDECEC; border-color: #F2C3C3; color: #8C1D1D; } .toast.err svg { color: #D9272E; }
-@media (max-width: 1100px), (min-width: 561px) and (max-width: 1366px) and (min-height: 560px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 1023px) {
   .toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 }
 /* V227 · next contact day suggested by the system */
@@ -2933,6 +2929,80 @@ button.brand:active .mark { transform: scale(.96); }
 .sv-link span { flex: 1; min-width: 0; }
 .sv-orow input, .sv-orow select { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface, #fff); font-size: 16.5px; }
 .sv-later { color: #0058A9; text-decoration: underline; font-weight: 600; min-height: 44px; }
+/* ---------- V362 · Responsive layout by screen width (last file: it only adds the wide-screen layout; phones keep theirs) ----------
+   Mobile < 768px · Tablet 768–1023px (bottom tab bar) · Desktop 1024–1439px (side menu) · Large desktop ≥ 1440px.
+   The bottom tab bar now stops at 1023px (the old rules also used it on touch screens up to 1366px). */
+
+/* ---------- Tablet and up: the home figures ---------- */
+.hs-sum { display: none; }
+.home-solo > .hs-main, .home-solo > .hs-side { display: contents; } /* phones: exactly the old order and spacing */
+@media (min-width: 768px) {
+  .hs-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .hs-t { display: grid; gap: 2px; align-content: start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-align: left; font: inherit; color: inherit; }
+  .hs-t span { font-size: 15px; color: var(--muted); font-weight: 600; }
+  .hs-t b { font-family: var(--font-display); font-size: 28px; color: var(--head); line-height: 1.15; }
+  .hs-t small { color: var(--muted); font-size: 14.5px; }
+  .hs-t.t-today { border-left: 5px solid #00AEEF; }
+  .hs-t.t-meet { border-left: 5px solid #0058A9; }
+  .hs-t.t-late { border-left: 5px solid #C9D2DC; }
+  .hs-t.t-late.is-late { border-left-color: #E8890C; background: #FFF6EA; cursor: pointer; }
+  .hs-t.t-late.is-late b { color: #B45309; }
+  .hs-t.t-done { border-left: 5px solid #BCD631; }
+  button.hs-t:focus-visible { outline: 3px solid #BCD631; outline-offset: 2px; }
+}
+
+/* ---------- Desktop (≥ 1024px) ---------- */
+@media (min-width: 1024px) {
+  .main { padding-left: 32px; padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  /* a comfortable reading width, centred in the space next to the menu */
+  #main > * { max-width: 1280px; margin-left: auto; margin-right: auto; }
+  #main[data-page="greet"] > *, #main[data-page="script"] .sv-page, #main[data-page="surveys"] .sv-page { max-width: 1080px; }
+  #main[data-page="script"] .sv-page { margin-left: auto; margin-right: auto; }
+
+  .home-solo .late-box, .home-solo .late-meet { border-top: 2px dashed var(--line); padding-top: 14px; margin-top: 16px; }
+
+
+  /* planner: the target on the left, the result on the right */
+  .pl-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 22px; align-items: start; }
+  .pl-pair .pl-in, .pl-pair .pl-out { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .pl-pair .pl-out .gp-edit-btn { display: none; }
+  .pl-wait { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 48px 24px; border-style: dashed; color: var(--muted); }
+  .pl-wait b { font-size: 19px; color: var(--head); }
+
+  /* lists of cards use the width */
+  .sc-hub { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sc-tool { flex-direction: column; align-items: flex-start; min-height: 200px; }
+  .sc-tool .sc-go { display: none; }
+
+  /* pop-ups and full-page forms: a centred window sized to its content (not the whole screen) */
+  dialog.as-page, dialog.as-page.sheet { inset: 0; margin: auto; width: min(820px, calc(100vw - 64px)); max-width: 820px; height: auto; max-height: calc(100vh - 64px); border-radius: 18px; box-shadow: 0 24px 64px rgba(8, 26, 44, .28); background: var(--bg); }
+  dialog.as-page.in-frame { inset: 0; margin: auto; width: min(820px, calc(100vw - 64px)); height: fit-content; max-height: calc(100vh - 64px); border-radius: 18px; z-index: 40; }
+  dialog.as-page::backdrop, dialog.as-page.in-frame::backdrop { background: rgba(8, 26, 44, .5); }
+  dialog.as-page #dlgForm { padding: 24px 28px 28px; }
+}
+
+/* home (agent and UM/TM "กิจกรรมของฉัน") from 1280px: today's work on the left, target · rewards · plan · sales path on the right
+   (1024–1279px keeps one column so the task cards are not squeezed next to the side menu) */
+@media (min-width: 1280px) {
+  .home-solo { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: 18px 22px; align-items: start; }
+  .home-solo > .home-find, .home-solo > .hs-sum { grid-column: 1 / -1; }
+  .home-solo > .hs-main, .home-solo > .hs-side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .home-solo .hs-side .list-pipe .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* person page (from 1280px): the cards in 2 columns (the sales path and the back button across both) */
+  #main[data-page="person"] .home.pp { display: block; columns: 2; column-gap: 20px; }
+  #main[data-page="person"] .home.pp > * { break-inside: avoid; margin: 0 0 18px; width: 100%; display: inline-block; }
+  #main[data-page="person"] .home.pp > section:first-child, #main[data-page="person"] .home.pp > .step-nav { column-span: all; display: block; }
+}
+
+/* ---------- Large desktop (≥ 1440px) ---------- */
+@media (min-width: 1440px) {
+  .shell { grid-template-columns: 272px minmax(0, 1fr); }
+  .main { padding-left: 40px; padding-right: max(40px, env(safe-area-inset-right, 0px)); }
+  #main > * { max-width: 1440px; }
+  #main[data-page="greet"] > * { max-width: 1160px; }
+  .home-solo { grid-template-columns: minmax(0, 1.8fr) minmax(360px, 1fr); }
+  .sf-kn .sf-fields { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
 </style>
 
 <div class="shell">
@@ -4464,6 +4534,7 @@ window.addEventListener("error", function (e) {
     else if (S.role !== "admin" && (current === "users" || current === "rewards" || current === "boost")) current = "home";
     chainTasks();
     renderChrome();
+    $("#main").dataset.page = current; // V362 · lets the layout differ per page on wide screens (not data-view: that name is the menu's)
     $("#main").innerHTML = { home: vHome, myprize: vMyPrize, surveys: vSurveyAdmin, prospects: vProspects, calendar: vCalendar, script: vScript, planner: vPlanner, person: vPerson, greet: vGreet, users: vUsers, rewards: vRewards, boost: vBoost }[current]();
     const own = S.role === "agent" ? "a1" : myTab() ? me().id : null;
     if (own && !document.querySelector(".celebrate")) maybeCelebrate(own);
@@ -4605,12 +4676,19 @@ window.addEventListener("error", function (e) {
     return head("", solo && S.role === "agent" ? cpBtn() : "") +
       // the company target first (unchanged), then today's tasks
       // V280 · an agent opens on today's work: meetings and who to contact come first; the company target follows as one slim bar
-      (solo ? '<div class="home">' + homeFind() +
-        '<div class="src-tasks">' + tasksHtml + "</div>" + targetSlim + prizeTease(ids[0]) + planStrip(ids[0]) + listPipe(ps, true) + "</div>" // V355 · the sales path also at the bottom of the home page (รายชื่อ keeps its own)
+      // V362 · on tablet and desktop: 4 figures on top (today · meetings · left from earlier days · done), then today's work left and the rest right
+      (solo ? '<div class="home home-solo">' + homeFind() + homeSum(allN, tasks.filter((t) => t.kind === "appt" && t.date === todayISO && t.status !== "done").length, lateList.length, done, total, restToday) +
+        '<div class="hs-main"><div class="src-tasks">' + tasksHtml + '</div></div><div class="hs-side">' + targetSlim + prizeTease(ids[0]) + planStrip(ids[0]) + listPipe(ps, true) + "</div></div>" // V355 · the sales path also at the bottom of the home page (รายชื่อ keeps its own)
       // V282 · UM / TM team view: who needs help comes first (team table, coaching), today's work as a short summary; the task cards belong to each agent
         // V292 · UM / TM team view: one dashboard with a period (วันนี้ / เดือนนี้ / ไตรมาสนี้ / ปีนี้); the older cards stay under "ดูรายงานเพิ่ม"
         // V294 · UM / TM team view share one layout: no search, no "ดูรายงานเพิ่ม"
         : '<div class="home">' + (questUnit() ? questBar(questUnit()) : "") + teamDash(ids) + "</div>");
+  }
+  // V362 · tablet and desktop only (hidden on phones, which keep their layout): today's work and work left from earlier days, counted apart
+  function homeSum(open, meet, late, done, total, rest) {
+    const t = (cls, label, v, unit, attrs) => '<' + (attrs ? 'button type="button" ' + attrs : "div") + ' class="hs-t ' + cls + '"><span>' + label + "</span><b>" + v + "</b> <small>" + unit + "</small></" + (attrs ? "button" : "div") + ">";
+    return '<div class="hs-sum" aria-label="สรุปงานวันนี้">' + t("t-today", rest ? "วันหยุด · นัดวันนี้" : "ภารกิจวันนี้ที่ยังไม่ทำ", rest ? meet : open, "รายการ") + t("t-meet", "นัดหมายวันนี้", meet, "นัด") +
+      t("t-late" + (late ? " is-late" : ""), "งานค้างจากวันก่อน", late, "รายการ", late ? 'data-act="openLate"' : "") + t("t-done", "ทำแล้ววันนี้", done + " / " + total, "ภารกิจ") + "</div>";
   }
   /* ---------- V292 · team dashboard (UM / TM team view) ----------
      Asks four things in order: is the team moving (4 figures for the period) · who has not started today · who did what on the
@@ -5032,7 +5110,7 @@ window.addEventListener("error", function (e) {
   }
 
   /* ---------- V356 · ตัวกรองหลายเงื่อนไข · มุมมอง การ์ด / ตาราง ---------- */
-  let pView = (() => { try { return localStorage.getItem("aam-pview") === "table" ? "table" : "card"; } catch (e) { return "card"; } })();
+  let pView = (() => { const wide = window.innerWidth >= 1024; try { const v = localStorage.getItem("aam-pview"); return v === "table" || v === "card" ? v : wide ? "table" : "card"; } catch (e) { return wide ? "table" : "card"; } })(); // V362 · desktop opens on the table, until the user picks a view
   const PF0 = () => ({ ageMin: "", ageMax: "", sex: [], inc: [], mar: [], kids: [], want: [] });
   let pF = PF0(), pfOpen = false, pfDraft = null, pTSort = { k: "", dir: 1 };
   const pfGroups = () => [["sex", "เพศ", ["ชาย", "หญิง"]], ["inc", "รายได้ต่อปี (บาท)", KNOW_OPT.income], ["mar", "สถานภาพ", KNOW_OPT.marital], ["kids", "บุตร", ["มีบุตร", "ไม่มีบุตร"]], ["want", "ความสนใจในผลิตภัณฑ์", KNOW_OPT.want]];
@@ -6404,7 +6482,7 @@ window.addEventListener("error", function (e) {
   function plannerOwn(id) {
     const g = gView && goalsOf(id).find((x) => x.id === gView);
     let body;
-    if (gStep === "form" && gDraft) body = goalForm(id, gCalc);
+    if (gStep === "form" && gDraft) body = plWide() ? '<div class="pl-pair"><div class="pl-in">' + goalForm(id, false) + '</div><div class="pl-out">' + (gCalc ? goalForm(id, true) : plWait()) + "</div></div>" : goalForm(id, gCalc); // V362 · desktop: the inputs and the result side by side
     else if (g) body = planTrack(id, g);
     else { gView = null; const y = TODAY.getFullYear(); body = goalsOf(id).some((x) => planYear(x) >= y) ? yearCard(id) + monthCard(id) + myPlans(id) : planStart(id); }
     return (gStep || g ? "" : reviewCard(id)) + '<div class="home">' + body + "</div>";
@@ -6464,6 +6542,11 @@ window.addEventListener("error", function (e) {
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-gend]"); if (!b || !gDraft) return; readGoalForm(); gDraft.end = b.dataset.gend; render(); });
   // V291 · page 1 of 3: two questions only; the plan opens on its own page
   const gSumTxt = (t, wd) => (!wd ? "ไม่มีวันทำงานในช่วงนี้ · ปรับได้ที่ ตั้งค่า" : ""); // V327 · "มี 34 วันทำงาน (จ.–ศ.)" is gone; only the warning stays
+  // V362 · from 1024px the plan's two pages (ตั้งเป้า · ดูแผน) sit side by side; phones and tablets keep the pages as before
+  const plWide = () => window.innerWidth >= 1024;
+  const plWait = () => '<section class="panel pl-wait"><span class="sc-ic" aria-hidden="true">' + ico("planner") + '</span><b>ผลการคำนวณจะแสดงตรงนี้</b><p class="muted">กรอกเป้าทางซ้าย แล้วกด "คำนวณแผนงาน"</p></section>';
+  let plWasWide = null;
+  window.addEventListener("resize", () => { const w = plWide(); if (plWasWide !== null && w !== plWasWide && current === "planner" && gStep === "form") render(); plWasWide = w; });
   function goalForm(id, withRes) {
     const d = gDraft || (gDraft = newDraft(id));
     if (withRes) return goalProposal(id);
@@ -10505,6 +10588,7 @@ window.addEventListener("error", function (e) {
       case "toggleTasks": showAllTasks = !showAllTasks; return render();
       case "dashOpen": { const k = t.dataset.k; if (dashOpen.has(k)) dashOpen.delete(k); else dashOpen.add(k); return render(); }
       case "toggleLate": lateAll = !lateAll; lateOpen = true; return render();
+      case "openLate": { lateOpen = true; tkTab = "all"; render(); const el = document.querySelector(".late-meet, #lateBox"); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); return; } // V362 · the งานค้าง figure opens that list
       case "coachAll": coachAll = !coachAll; return render();
  // V337 · the WHAM menu is gone (V296): every role with a list opens it on that stage
       case "detail": return openPerson(id);

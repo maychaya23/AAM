@@ -26,7 +26,7 @@ async def main():
         b=await p.chromium.launch()
         for dev,vp in [("Desktop",{"width":1366,"height":900}),("iPad",{"width":820,"height":1180}),("Mobile",{"width":390,"height":844})]:
             for scheme in ["light","dark"]:
-                ctx=await b.new_context(viewport=vp, color_scheme=scheme); pg=await ctx.new_page(); errs=[]
+                ctx=await b.new_context(viewport=vp, color_scheme=scheme); await ctx.add_init_script("try{if(!localStorage.getItem('aam-pview'))localStorage.setItem('aam-pview','card')}catch(e){}"); pg=await ctx.new_page(); errs=[]  # V362 · desktop lists open as a table; this test opens a card
                 pg.on("pageerror",lambda e: errs.append(str(e)))
                 await pg.goto(URL+"#home"); await pg.wait_for_timeout(300); await pg.evaluate("document.querySelectorAll('.celebrate').forEach(e=>e.remove())")  # V337 · first visit = sample data + celebration
                 # seed: five names, two with phones, so lists are not empty

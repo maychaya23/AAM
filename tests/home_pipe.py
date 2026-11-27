@@ -6,7 +6,7 @@ async def main(b):
     C = Check("home_pipe")
     for size in (PHONE, TABLET):
         ctx, pg = await open_app(b, size=size); await clean(pg)
-        last = await pg.evaluate("[...document.querySelectorAll('#main .home > *')].pop().className")
+        last = await pg.evaluate("[...document.querySelectorAll('#main .home > *:not(.hs-main):not(.hs-side), #main .home > .hs-side > *')].pop().className")  # V362 · the right column (hs-side) holds the last boxes
         C.ok("list-pipe" in last, "home: เส้นทางการขาย is the last box (%s)" % last)
         C.ok(await pg.locator("#main .list-pipe [data-hstage]").count() == 8 and await pg.locator("#main .list-pipe .add-one").count() == 0, "home: 8 stages, no second เพิ่มรายชื่อ")
         await pg.click('#main [data-hstage="2"]'); await pg.wait_for_timeout(300)
