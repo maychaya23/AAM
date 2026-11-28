@@ -228,7 +228,7 @@
       p.age = age;
       if (bdOf(p) || kch(step >= 1 ? 0.7 : 0.4)) { kn.dob = dobFor(age, bdOf(p)); (p.care = p.care || { events: [] }).bday = kn.dob.slice(5); }
       if (step < 0) return;
-      const [og, oc] = occPick(p.job); kn.occGroup = og; kn.occ = oc;
+      const [og, oc] = occPick(p.job); kn.occGroup = og; kn.occ = oc; if (/^อื่น ?ๆ/.test(oc)) kn.oth = Object.assign(kn.oth || {}, { occ: { "พนักงานบริษัท / สำนักงาน": "นักบัญชี", "ข้าราชการ / รัฐวิสาหกิจ": "เจ้าหน้าที่ธุรการ", "แพทย์ / พยาบาล / สาธารณสุข": "นักกายภาพบำบัด", "ค้าขาย / ธุรกิจส่วนตัว": "รับจัดดอกไม้", "ช่าง / แรงงาน / ขับรถ": "ช่างแอร์", "เกษตรกร / ประมง": "ปลูกผักไฮโดรโปนิกส์", "อาชีพอิสระ": "ช่างภาพ" }[og] || "งานอิสระ" }); // V364 · "อื่น ๆ" always has its words
       kn.prov = kp(AREA_PROV[u.team] || [kp(PROVINCES), "กรุงเทพมหานคร"]);
       kn.marital = age < 27 ? kp(["โสด", "โสด", "สมรส"]) : kp(["สมรส", "สมรส", "สมรส", "โสด", "หย่าร้าง", age > 55 ? "หม้าย" : "สมรส"]);
       if (step < 1 && !kch(0.4)) return;
@@ -241,13 +241,16 @@
       if (kn.marital !== "โสด" && age >= 26) { const nk = kp(age > 50 ? [0, 1, 2, 2] : [0, 1, 1, 2, 2, 3]); for (let c = 0; c < nk; c++) mem("บุตร", kp(["ชาย", "หญิง"]), Math.max(1, Math.min(age - 22, 2 + Math.floor(kr() * (age - 24))))); }
       if (age < 50 && kch(0.4)) { const pr = kp(["บิดา", "มารดา", "มารดา"]); mem(pr, pr === "บิดา" ? "ชาย" : "หญิง", age + 24 + Math.floor(kr() * 8)); }
       if (fam.length) kn.fam = fam;
-      kn.want = Array.from(new Set([kp(KNOW_OPT.want), ...(kch(0.5) ? [kp(KNOW_OPT.want)] : [])]));
+      kn.want = Array.from(new Set([kp(KNOW_OPT.have), ...(kch(0.5) ? [kp(KNOW_OPT.have)] : [])]));
       kn.have = kch(0.45) ? [kp(KNOW_OPT.have)] : [];
       kn.hasLife = kn.have.includes("คุ้มครองชีวิต") ? "มี" : kch(0.3) ? "มี" : "ไม่มี";
       if (kn.hasLife === "มี" && !kn.have.includes("คุ้มครองชีวิต")) kn.have.push("คุ้มครองชีวิต");
       kn.head = kn.marital === "สมรส" ? kp(["ใช่", "ไม่ใช่"]) : "ใช่";
       kn.saving = [kp(KNOW_OPT.saving)]; kn.welfare = [kp(["ประกันสังคม", "ประกันสังคม", "ประกันกลุ่มบริษัท", "กบข."])];
     });
+    // V364 · a sample "อื่น ๆ" always has its words (added after the draw, so every other sample stays the same)
+    st.prospects.filter((p) => /^อื่น ?ๆ/.test(p.met || "")).forEach((p) => { const kn = p.know || (p.know = {}); kn.oth = Object.assign({ pmet: "รู้จักจากชมรมถ่ายภาพ" }, kn.oth || {}); });
+
     // stage numbers come from each history's last live step
     st.prospects.forEach((p) => { if (p.history && p.stage === STG.PROSPECT) { const live = p.history.filter((x) => x.st < STG.ENDED); p.stage = live[live.length - 1].st; } });
     // the 5-name badge is already behind this agent, so no celebration pops up on first open

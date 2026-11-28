@@ -87,13 +87,14 @@
   const SPIN_AT = [25, 50, 75];
   // the wheel: one slice per prize that can still be won, repeated so the wheel has at least 6 slices
   function wheelSlots() { const pool = pzPool("wheel"); if (!pool.length) return []; const rep = Math.max(1, Math.ceil(6 / pool.length)); let out = []; for (let i = 0; i < rep; i++) out = out.concat(pool); return out; }
+  // V364 · the prizes sit on the coloured slices (no white disc behind them): emoji 40 with a soft shadow, a photo keeps a thin white ring
   function wheelSvg(slots) {
     const cols = ["#00AEEF", "#0058A9", "#BCD631", "#7FD3F5"], R = 140, C = 150, A = 360 / slots.length;
     const pt = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return (C + r * Math.cos(a)).toFixed(1) + " " + (C + r * Math.sin(a)).toFixed(1); };
     return '<svg viewBox="0 0 300 300" aria-hidden="true"><defs><clipPath id="whc"><circle cx="0" cy="0" r="25"/></clipPath></defs>' + slots.map((z, i) => {
       const a0 = i * A, mid = a0 + A / 2, ci = i % 4 === 0 && i === slots.length - 1 ? 1 : i % 4, y = C - 88;
-      const pic = z.img ? '<g transform="translate(' + C + " " + y + ')"><circle r="27" fill="#fff"/><image href="' + z.img + '" x="-25" y="-25" width="50" height="50" preserveAspectRatio="xMidYMid slice" clip-path="url(#whc)"/></g>'
-        : PZ_EMO[z.ico] ? '<g transform="translate(' + C + " " + y + ')"><circle r="27" fill="#fff"/><text y="1" text-anchor="middle" dominant-baseline="central" font-size="32">' + PZ_EMO[z.ico] + "</text></g>"
+      const pic = z.img ? '<g transform="translate(' + C + " " + y + ')"><image href="' + z.img + '" x="-25" y="-25" width="50" height="50" preserveAspectRatio="xMidYMid slice" clip-path="url(#whc)"/><circle r="25" fill="none" stroke="#fff" stroke-width="2"/></g>'
+        : PZ_EMO[z.ico] ? '<g transform="translate(' + C + " " + y + ')"><text class="wh-emo" y="1" text-anchor="middle" dominant-baseline="central" font-size="40">' + PZ_EMO[z.ico] + "</text></g>"
         : '<g transform="translate(' + (C - 18) + " " + (y - 18) + ') scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (RW_ICO[z.ico] || RW_ICO.gift) + "</g>";
       return '<path d="M' + C + " " + C + " L" + pt(a0, R) + " A" + R + " " + R + " 0 0 1 " + pt(a0 + A, R) + ' Z" fill="' + cols[ci] + '" stroke="#fff" stroke-width="3"/>' +
         '<g transform="rotate(' + mid + " " + C + " " + C + ')">' + pic + "</g>";
@@ -162,7 +163,9 @@
   // with how many more to the next one · how rewards are earned in two boxes · no stamps (V299), no certificate
   // V357 · รางวัลของฉัน is its own page (trophy button in the top bar), no longer a card on the home page
   function vMyPrize() {
-    return '<div class="page-head"><div><h1>รางวัลของฉัน</h1><p>รางวัลที่ได้ สิทธิ์ที่รอใช้ และรายชื่อที่ต้องเพิ่มเพื่อรับรางวัลถัดไป</p></div></div>' + prizeCard(me().id, true);
+    return '<div class="page-head"><div><h1>รางวัลของฉัน</h1><p>รางวัลที่ได้ สิทธิ์ที่รอใช้ และรายชื่อที่ต้องเพิ่มเพื่อรับรางวัลถัดไป</p></div></div>' +
+      (isBday(me().id) ? '<section class="panel wl-hbd-bar"><div><b>สุขสันต์วันเกิดค่ะ 🎂</b><span>เปิดการ์ดอวยพรอีกครั้ง หรือบันทึกลงอัลบั้มรูป</span></div><button class="btn add-one" type="button" data-act="hbdCard">เปิดการ์ดวันเกิด</button></section>' : "") + // V364
+      prizeCard(me().id, true);
   }
   function prizeCard(id, page) {
     const b = ((S.badges || {})[id]) || {}, spins = (b.spins || []).length, mine = (S.prizes || []).filter((z) => z.agentId === id);

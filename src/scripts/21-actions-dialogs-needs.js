@@ -54,7 +54,7 @@
   // one question per screen; "say" is the line the agent reads to the customer
   const NQ = {
     save: [
-      { f: "goal", say: "เก็บเงินไว้ใช้ทำอะไรคะ", o: [["edu", "การศึกษาลูก"], ["home", "ซื้อบ้าน / รถ"], ["reserve", "เงินสำรอง"], ["other", "อื่นๆ"]] },
+      { f: "goal", say: "เก็บเงินไว้ใช้ทำอะไรคะ", o: [["edu", "การศึกษาลูก"], ["home", "ซื้อบ้าน / รถ"], ["reserve", "เงินสำรอง"], ["other", "อื่น ๆ"]] },
       { f: "term", say: "อยากได้เงินก้อนนี้คืนเมื่อไรคะ", o: [["short", "ระยะสั้น", "ไม่เกิน 10 ปี"], ["mid", "ระยะกลาง", "10–15 ปี"], ["long", "ระยะยาว", "15 ปีขึ้นไป · เบี้ยต่อปีมักถูกกว่า"]] },
       { f: "budget", say: "งบที่สบายใจต่อเดือนประมาณเท่าไรคะ", o: [["b1", "ไม่เกิน 1,000"], ["b2", "1,000–3,000"], ["b3", "3,000–5,000"], ["b4", "5,000 ขึ้นไป"]] }
     ],
@@ -91,7 +91,7 @@
     const n = p.needs || {}, nm = pName(p).split(" ")[0], who = /^(พี่|น้อง|คุณ|ป้า|ลุง|เจ๊|น้า|อา)/.test(nm) ? nm : "คุณ" + nm, parts = [];
     if (!n.cats || !n.cats.length) return "";
     const sv = n.save || {}, hl = n.health || {}, rt = n.retire || {}, pr = n.protect || {};
-    if (n.cats.includes("save")) parts.push("อยากเก็บเงินก้อน" + (sv.goal ? "ไว้ใช้" + (sv.goal === "other" ? "" : label("save", "goal", sv.goal)) : "") + (sv.term ? " " + label("save", "term", sv.term) : "") + (sv.budget ? " งบประมาณ " + label("save", "budget", sv.budget) + " บาทต่อเดือน" : ""));
+    if (n.cats.includes("save")) parts.push("อยากเก็บเงินก้อน" + (sv.goal ? "ไว้ใช้" + (sv.goal === "other" ? (sv.goalOther ? " " + sv.goalOther : "") : label("save", "goal", sv.goal)) : "") + (sv.term ? " " + label("save", "term", sv.term) : "") + (sv.budget ? " งบประมาณ " + label("save", "budget", sv.budget) + " บาทต่อเดือน" : ""));
     if (n.cats.includes("health")) parts.push("ห่วงเรื่องค่ารักษา" + (hl.rights && hl.rights.length ? " ตอนนี้มี" + hl.rights.map((r) => label("health", "rights", r)).join(" และ ") : "") + (hl.tier ? " ไปรักษาที่" + hospName(hl.tier) : "") + (hl.style ? " ชอบแบบ" + label("health", "style", hl.style) : ""));
     if (n.cats.includes("retire")) parts.push("วางแผนเกษียณ" + (rt.age ? "ตอนอายุ " + rt.age : "") + (rt.monthly ? " อยากมีเงินใช้ " + label("retire", "monthly", rt.monthly) + " บาทต่อเดือน" : "") + (rt.tax === "yes" ? " และสนใจลดหย่อนภาษี" : ""));
     if (n.cats.includes("protect")) parts.push("อยากให้ครอบครัวมั่นคง" + (pr.dependents && pr.dependents.length && !pr.dependents.includes("none") ? " มี" + pr.dependents.map((x) => label("protect", "dependents", x)).join(" ") + "พึ่งพา" : "") + (pr.debts && pr.debts.length && !pr.debts.includes("none") ? " มีภาระผ่อน" + pr.debts.map((x) => label("protect", "debts", x)).join(" ") : "") + (pr.years ? " อยากให้มีเงินใช้ " + pr.years + " ปีถ้าขาดรายได้" : ""));
@@ -105,7 +105,7 @@
   function needs5(p) {
     const n = p.needs || {}, c = n.cats || [], sv = n.save || {}, hl = n.health || {}, rt = n.retire || {}, pr = n.protect || {}, lg = n.legacy || {}, g = n.gen || {};
     const goal = [], time = [], money = [];
-    if (c.includes("save")) { goal.push(sv.goal && sv.goal !== "other" ? label("save", "goal", sv.goal) : "เก็บเงินก้อน"); if (sv.term) time.push("เก็บเงิน " + label("save", "term", sv.term)); if (sv.budget) money.push("งบ " + label("save", "budget", sv.budget) + " บาท/เดือน"); }
+    if (c.includes("save")) { goal.push(sv.goal && sv.goal !== "other" ? label("save", "goal", sv.goal) : sv.goal === "other" && sv.goalOther ? "เก็บเงินไว้ " + sv.goalOther : "เก็บเงินก้อน"); if (sv.term) time.push("เก็บเงิน " + label("save", "term", sv.term)); if (sv.budget) money.push("งบ " + label("save", "budget", sv.budget) + " บาท/เดือน"); }
     if (c.includes("health")) { goal.push("ค่ารักษาพยาบาล"); const h = HOSP.find((x) => x.k === hl.tier); if (h) money.push("ค่าห้อง " + h.consider + " บาท/คืน"); }
     if (c.includes("retire")) { goal.push("เกษียณ"); if (rt.age) time.push("เกษียณอายุ " + rt.age + " ปี"); if (rt.monthly) money.push("ใช้หลังเกษียณ " + label("retire", "monthly", rt.monthly) + " บาท/เดือน"); }
     if (c.includes("protect")) { goal.push("ครอบครัวมั่นคง"); if (pr.years) time.push("ครอบครัวมีเงินใช้ " + pr.years + " ปี"); }
@@ -170,6 +170,7 @@
     return '<div class="nd-top">' + dots + '</div><div class="nd-cat">' + catName(st.cat) + '</div><p class="nd-say"><small>ถามว่า</small>“' + voice(q.say) + "”" + (q.multi ? ' <span class="muted">เลือกได้หลายข้อ</span>' : "") + '</p><div class="nd-grid">' +
       q.o.map(([v, t, s]) => opt(v, t, s, q.multi ? (cur || []).includes(v) : cur === v)).join("") + "</div>" +
       (q.f === "tier" ? '<p class="nd-note">' + HOSP_DATE + "</p>" : "") +
+      (!q.multi && cur === "other" ? othField("ndg:" + p.id, "รายละเอียด", (n[st.cat] || {})[q.f + "Other"], "เช่น ทุนเปิดร้าน") + '<button class="btn primary nd-next" type="button" data-nd="othnext">ถัดไป</button>' : "") + // V364
       '<div class="nd-row2">' + (q.multi ? '<button class="btn primary nd-next" type="button" data-nd="next">ถัดไป</button>' : "") + '<button class="btn ghost" type="button" data-nd="skip">ยังไม่แน่ใจ / ข้าม</button></div>' + foot;
   }
   function ndSummary(p) {
@@ -193,9 +194,10 @@
         else { arr = arr.filter((x) => x !== "none"); const i = arr.indexOf(v); i >= 0 ? arr.splice(i, 1) : arr.push(v); box[st.q.f] = arr; }
         save(); return draw();
       }
-      box[st.q.f] = v; n.confirmedAt = ""; save(); nd.i++; return draw();
+      box[st.q.f] = v; n.confirmedAt = ""; if (v !== "other") delete box[st.q.f + "Other"]; save(); if (v === "other") return draw(); nd.i++; return draw(); // V364 · "อื่น ๆ" waits for its words
     }
     const k = el.dataset.nd;
+    if (k === "othnext") { if (othNeed("ndg:" + p.id)) return; (n[st.cat] || (n[st.cat] = {}))[st.q.f + "Other"] = othVal("ndg:" + p.id); nd.i++; save(); return draw(); } // V364
     if (k === "next" || k === "skip") { nd.i++; save(); return draw(); }
     if (k === "back") { nd.i = Math.max(0, nd.i - 1); return draw(); }
     if (k === "restart") { nd.i = 0; return draw(); }

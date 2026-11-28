@@ -277,12 +277,12 @@
     return lwDownload(f);
   }
   let lwsPhotoOpen = false;
-  function lwsPhoto(f) {
+  function lwsPhoto(f, alt) { // V364 · also the birthday card (alt)
     const r = new FileReader();
     r.onload = () => {
       lwsPhotoOpen = true;
       const el = document.createElement("div"); el.className = "lws-photo"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "บันทึกรูปภาพ");
-      el.innerHTML = '<div class="lws-photo-in"><p class="lws-photo-tip"><b>กดค้างที่รูป</b> แล้วเลือก “บันทึกลงในรูปภาพ”</p><img alt="ผลสำรวจ 4 บัญชีชีวิต" src="' + r.result + '">' +
+      el.innerHTML = '<div class="lws-photo-in"><p class="lws-photo-tip"><b>กดค้างที่รูป</b> แล้วเลือก “บันทึกลงในรูปภาพ”</p><img alt="' + (alt || "ผลสำรวจ 4 บัญชีชีวิต") + '" src="' + r.result + '">' +
         '<button class="btn lws-go" type="button" data-lwph="close">เสร็จแล้ว</button></div>';
       el._file = f; document.body.appendChild(el); el.querySelector("[data-lwph=close]").focus();
     };
@@ -295,11 +295,11 @@
     if (el) el.remove(); lwsPhotoOpen = false;
     if (b.dataset.lwph === "file" && f) lwDownload(f);
   });
-  async function lwDownload(f) {
+  async function lwDownload(f, okMsg) { // V364 · okMsg: the birthday card says its own
     // inside claude.ai the viewer confirms the save; opened as a plain page, the browser downloads it
     const dl = window.claude && window.claude.use ? await window.claude.use("downloads").catch(() => null) : null;
-    if (dl) { try { await dl.save({ filename: f.name, data: f }); toast("บันทึกผลแล้ว"); } catch (e) { toast(e && e.code === "declined" ? "ยกเลิกการบันทึกผล" : "บันทึกผลไม่ได้ · ถ่ายภาพหน้าจอแทนได้"); } return; }
-    try { const u = URL.createObjectURL(f), a = document.createElement("a"); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); toast("บันทึกผลแล้ว"); } catch (e) { toast("บันทึกผลไม่ได้ · ถ่ายภาพหน้าจอแทนได้"); }
+    if (dl) { try { await dl.save({ filename: f.name, data: f }); toast(okMsg || "บันทึกผลแล้ว"); } catch (e) { toast(e && e.code === "declined" ? "ยกเลิกการบันทึกผล" : "บันทึกผลไม่ได้ · ถ่ายภาพหน้าจอแทนได้"); } return; }
+    try { const u = URL.createObjectURL(f), a = document.createElement("a"); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); toast(okMsg || "บันทึกผลแล้ว"); } catch (e) { toast("บันทึกผลไม่ได้ · ถ่ายภาพหน้าจอแทนได้"); }
   }
   /* ---------- V341 · สำรวจ 4 บัญชีชีวิต · the link the prospect opens on their own phone ----------
      Same items and scoring as above (booklet). The link carries only the agent (#lw-<agent id>). Nothing is sent until the prospect presses
@@ -331,7 +331,7 @@
     lw.only = only || null;
     const ki = only ? LC_ACC.findIndex((a) => a.k === only) : lwsNextAcc(0);
     if (ki < 0) { lw.step = "res"; return; }
-    if (lwDone(LC_ACC[ki].k)) { lw.ak = LC_ACC[ki].k; lw.step = "acc"; return; } // V351 · a done account shows its own result
+    if (lwDone(LC_ACC[ki].k)) { lw.step = "res"; return; } // V364 · a done account → the overall result (no result page per account)
     lw.k = ki; lw.i = lwsFirstGap(LC_ACC[ki].k); lw.step = "q";
   }
   function lwsTileStat(ans, k) { // the status line on an account card once it is done
@@ -341,11 +341,11 @@
   }
   const lwsTiles = (ans, card) => '<div class="lw-tiles lws-tiles">' + LC_ACC.map((a) => { const st = lwsTileStat(ans, a.k);
     return '<button type="button" class="lw-tile lws-acc' + (st ? " is-done" : "") + '" style="--c:' + a.c + '" ' + (card ? 'data-lwsact="acc"' : 'data-lws="acc"') + ' data-k="' + a.k + '" aria-label="' + a.t + (st ? " · ดูผล" : " · ทำ 16 ข้อ") + '"><i>' + lcSvg(a.ico, 26) + "</i><b>" + a.t + "</b><small>" + a.about + "</small>" + st + "</button>"; }).join("") + "</div>";
-  function lwsOpen(agentId, go, card) {
+  function lwsOpen(agentId, go, card, forP) { // V364 · forP: done with this prospect on the data form; the result goes with the name
     if (document.querySelector(".lw-mode")) return;
-    const m = lwsMem[agentId] || (lwsMem[agentId] = { ans: {}, lock: {} });
+    const mk = forP ? agentId + ":" + forP : agentId, m = lwsMem[mk] || (lwsMem[mk] = { ans: {}, lock: {} });
     LC_ACC.forEach((a) => (m.ans[a.k] = m.ans[a.k] || []));
-    lw = { self: true, agent: agentId, card: !!card, step: "intro", k: 0, i: 0, only: null, ans: m.ans, lock: m.lock, name: "", f: { first: "", last: "", age: "", prov: "", phone: "", email: "", consent: "", pn: false }, err: {} };
+    lw = { self: true, agent: agentId, card: !!card, forP: forP || null, mk, step: "intro", k: 0, i: 0, only: null, ans: m.ans, lock: m.lock, name: "", f: { first: "", last: "", age: "", prov: "", phone: "", email: "", consent: "", pn: false }, err: {} };
     if (go) lwsGo(go === "all" ? null : go);
     const el = document.createElement("div"); el.className = "lw-mode lws"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "สำรวจ 4 บัญชีชีวิต");
     document.body.appendChild(el); document.documentElement.classList.add("lw-on"); lwsDraw();
@@ -372,13 +372,13 @@
         "</div>";
     } else if (lw.step === "q") {
       const a = LC_ACC[lw.k], q = lwItems(a)[lw.i], cur = lw.ans[a.k][lw.i], tot = lw.only ? 16 : 64, n = lw.only ? lw.i : lw.k * 16 + lw.i;
-      h = '<header class="lws-hd">' + LWS_BACK + '<i class="lws-hi" style="--c:' + a.c + '">' + lcSvg(a.ico, 16) + "</i><b>" + lwsName(a) + '</b><span class="lws-hn">' + (lw.i + 1) + "/16</span></header>" + '<div class="lws-b"><p class="lws-cnt">' + (lw.only ? "ด้านนี้" : "ทั้งหมด") + " ข้อ " + (n + 1) + " จาก " + tot + "</p>" +
+      const fl = lw.flash ? lcAcc(lw.flash) : null, nDone = LC_ACC.filter((x) => lwDone(x.k)).length; lw.flash = null; // V364 · the note after an account is done
+      h = '<header class="lws-hd">' + LWS_BACK + '<i class="lws-hi" style="--c:' + a.c + '">' + lcSvg(a.ico, 16) + "</i><b>" + lwsName(a) + '</b><span class="lws-hn">' + (lw.i + 1) + "/16</span></header>" + '<div class="lws-b">' +
+        (fl ? '<div class="lws-flash" role="status"><i aria-hidden="true">✓</i><span>เสร็จด้าน' + fl.t + "แล้ว<b>ต่อด้านที่ " + (nDone + 1) + " " + a.t + '</b></span><em aria-hidden="true">' + LC_ACC.map((x) => '<s class="' + (lwDone(x.k) ? "on" : "") + '"></s>').join("") + "</em></div>" : "") + '<p class="lws-cnt">' + (lw.only ? "ด้านนี้" : "ทั้งหมด") + " ข้อ " + (n + 1) + " จาก " + tot + "</p>" +
         '<div class="lws-prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + n + '" aria-label="ความคืบหน้า"><i style="width:' + ((n / tot) * 100).toFixed(1) + '%"></i></div>' +
         '<div class="lw-qcard" style="--c:' + a.c + '"><div class="lw-art">' + LW_ART(a, lw.i) + '</div><p class="lw-qt">' + esc(q.t) + "</p></div>" +
         '<div class="lws-yn"><button type="button" class="' + (cur === true ? "on" : "") + '" data-lws="yes" aria-pressed="' + (cur === true) + '">ใช่</button><button type="button" class="' + (cur === false ? "on" : "") + '" data-lws="no" aria-pressed="' + (cur === false) + '">ไม่ใช่</button></div>' +
         (typeof cur === "boolean" ? '<p class="lws-prev">คำตอบที่เลือกไว้ยังอยู่ · แตะเพื่อเปลี่ยนได้</p>' : "") + "</div>";
-    } else if (lw.step === "acc") {
-      h = lwsAccPage(lcAcc(lw.ak));
     } else if (lw.step === "res") {
       h = lwsResPage();
     } else if (lw.step === "form") {
@@ -397,23 +397,19 @@
     }
     el.innerHTML = '<div class="lws-wrap lws-s-' + lw.step + '">' + h + "</div>"; el.scrollTop = 0;
   }
-  // V351 · after the 16 items of one account: its score, level, the deposits / withdrawals said "yes", three deposits to start with, and the next account one tap away
-  function lwsAccPage(a) {
-    const ans = lw.ans[a.k] || [], items = lwItems(a), v = lwScore(a.k), lv = lcLevel(v);
-    const dep = items.filter((q, i) => q.sign > 0 && ans[i]).length, wd = items.filter((q, i) => q.sign < 0 && ans[i]).length;
-    const tips = items.map((q, i) => (q.sign > 0 && !ans[i] ? q.t : "")).filter(Boolean).slice(0, 3);
-    const nx = lwsNextAcc(LC_ACC.indexOf(a) + 1), nAcc = nx >= 0 ? LC_ACC[nx] : null, n = LC_ACC.filter((x) => lwDone(x.k)).length;
-    const dots = '<div class="lws-dots" aria-label="ทำแล้ว ' + n + ' จาก 4 ด้าน">' + LC_ACC.map((x) => '<span class="' + (lwDone(x.k) ? "on" : "") + '"></span>').join("") + "</div>";
-    return '<header class="lws-hd">' + LWS_BACK + "<b>ผลด้าน" + a.t + '</b><span class="lws-hn">' + n + " จาก 4 ด้าน</span></header>" +
-      '<div class="lws-b lws-acc-r">' + dots + '<div class="lws-ah"><i class="lws-big-i" style="--c:' + a.c + '">' + lcSvg(a.ico, 30) + "</i><b>" + lwsName(a) + "</b><small>" + a.about + "</small></div>" +
-      '<div class="lws-score"><b class="' + (v < 0 ? "neg" : "") + '">' + lwsNum(v) + '</b><small>จาก 8 คะแนน</small></div><div class="lws-lvrow"><span class="lws-lvc ' + lv[1] + '">' + lv[0] + "</span></div>" +
-      '<div class="lws-scale" aria-hidden="true"><i class="bar"></i><i class="pin" style="left:' + (((v + 8) / 16) * 100).toFixed(1) + '%"></i><span style="left:0">−8</span><span style="left:50%">0</span><span style="left:100%">+8</span></div>' +
-      '<p class="lws-dw">ตอบ “ใช่” รายการฝาก ' + dep + " ข้อ · รายการถอน " + wd + " ข้อ</p>" +
-      (tips.length ? '<div class="lws-tips"><b>ลองเริ่มเติมจาก</b><ul>' + tips.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ul></div>" : '<div class="lws-tips"><b>ฝากครบทุกรายการแล้ว</b><p>รักษาไว้ให้สม่ำเสมอ</p></div>') +
-      (nAcc ? '<button class="btn lws-go lws-next" type="button" data-lws="next">ทำด้านต่อไป · ' + nAcc.t + " " + lcSvg('<path d="M5 12h14M13 6l6 6-6 6"/>', 20) + "</button>" +
-          '<div class="lws-two"><button class="btn lws-share" type="button" data-lws="cards">เลือกด้านอื่น</button><button class="btn lws-share" type="button" data-lws="res">ดูผลที่ทำแล้ว</button></div>'
-        : '<button class="btn lws-go lws-next" type="button" data-lws="res">ดูผลรวม 4 ด้าน ' + lcSvg('<path d="M5 12h14M13 6l6 6-6 6"/>', 20) + "</button>") + "</div>";
+  // V364 · บัญชีชีวิตดี 4 ด้าน on part 2 of the prospect data form: start it with the prospect, or its saved result (scores only)
+  function lwFormCard(p) {
+    const r = p.lws && p.lws.sc ? p.lws : null, lock = masked(p);
+    if (!r) return '<div class="lw-fc"><div class="lw-fc-h"><b>บัญชีชีวิตดี 4 ด้าน</b><small class="muted">ไม่บังคับ</small></div><p class="muted">ชวนผู้มุ่งหวังตอบ 64 ข้อ “ใช่ / ไม่ใช่” ประมาณ 8–10 นาที ระบบนำผลไปช่วยแนะนำผลิตภัณฑ์</p>' +
+      '<div class="lw-fc-g off">' + LC_ACC.map((a) => '<div class="lw-fc-a"><i style="--c:' + a.c + '">' + lcSvg(a.ico, 18) + "</i><b>" + a.t + "</b></div>").join("") + "</div>" +
+      (lock ? "" : '<button class="btn primary lw-fc-go" type="button" data-lwsact="forp" data-id="' + p.id + '">ทำแบบสำรวจกับผู้มุ่งหวัง</button><button class="linkbtn lw-fc-link" type="button" data-lwsact="share">ส่งลิงก์ให้ผู้มุ่งหวังทำเอง</button><small class="muted lw-fc-hint">ผลจากลิงก์จะเข้ารายชื่อนี้เมื่อเบอร์มือถือตรงกัน</small>') + "</div>";
+    const done = LC_ACC.filter((a) => r.sc[a.k] != null), all = done.length === 4, bal = all ? lcBalance(r.sc) : null;
+    return '<div class="lw-fc is-done"><div class="lw-fc-h"><b>บัญชีชีวิตดี 4 ด้าน</b><small class="muted">ทำเมื่อ ' + thDate(String(r.at || todayISO).slice(0, 10), { day: "numeric", month: "short", year: "2-digit" }) + "</small></div>" +
+      '<div class="lw-fc-lv ' + (bal ? bal[1] : "") + '"><b>' + (bal ? bal[0] : "ทำแล้ว " + done.length + " จาก 4 ด้าน") + "</b>" + ((r.low || []).length && bal && bal[0] !== "ชีวิตสมดุล" ? "<span>ควรเติม <b>" + r.low.map((k) => lcAcc(k).t).join(" และ ") + "</b> ก่อน</span>" : "") + "</div>" +
+      '<div class="lw-fc-g">' + LC_ACC.map((a) => { const v = r.sc[a.k], lv = v == null ? null : lcLevel(v); return '<div class="lw-fc-a' + (bal && bal[0] !== "ชีวิตสมดุล" && (r.low || []).includes(a.k) ? " low" : "") + '"><i style="--c:' + a.c + '">' + lcSvg(a.ico, 18) + "</i><b>" + a.t + "</b>" + (v == null ? '<small class="muted">ยังไม่ทำ</small>' : '<span class="lw-fc-v' + (v < 0 ? " neg" : "") + '">' + lwsNum(v) + '</span><span class="lws-lvc ' + lv[1] + '">' + lv[0] + "</span>") + "</div>"; }).join("") + "</div>" +
+      (lock ? "" : '<button class="btn lw-fc-go" type="button" data-lwsact="forp" data-id="' + p.id + '">ทำแบบสำรวจใหม่</button>') + "</div>";
   }
+  // V364 · the result page of one account is gone: the survey moves on to the next account by itself
   // V351 · the overall result: level → the booklet's chart with the account names at the corners → what each account is → the criteria → actions
   function lwsResPage() {
     const sc = lwsScores(), done = LC_ACC.filter((a) => sc[a.k] != null), all = done.length === 4;
@@ -431,7 +427,10 @@
       '<h4>วิธีเช็ก “สมดุลชีวิต” (ตามคู่มือ)</h4><div class="lws-tri"><div class="ok"><b>ชีวิตสมดุล</b>ไม่มีบัญชีไหนต่ำกว่า 0 และอย่างน้อย 3 บัญชีอยู่ในระดับ 4 คะแนนขึ้นไป</div><div class="warm"><b>เริ่มเสียสมดุล</b>มี 1–2 บัญชีต่ำกว่า 0 หรือมีช่องว่างคะแนนระหว่างบัญชีมากกว่า 6 คะแนน</div><div class="hot"><b>เสี่ยงเสียสมดุลระยะยาว</b>มีบัญชีต่ำกว่า −3 ติดต่อกันหลายด้าน หรือมีเพียงด้านเดียวที่สูงมาก แต่ด้านอื่นติดลบ</div></div></details>';
     const more = !all ? '<button class="btn lws-go" type="button" data-lws="next">ทำด้านอื่นต่อ ' + lcSvg('<path d="M5 12h14M13 6l6 6-6 6"/>', 20) + "</button>" : "";
     // the agent with the prospect: add them as a name (the list form) · the prospect on their own phone: ask for a call back
-    const act = lw.card ? '<button class="btn ' + (all ? "lws-go" : "lws-share") + '" type="button" data-lws="add">' + lcSvg('<path d="M12 5v14M5 12h14"/>', 20) + "เพิ่มผู้มุ่งหวัง</button>"
+    const fp = lw.forP && findP(lw.forP);
+    if (fp && done.length && !masked(fp)) { const r = lwsResult(); fp.lws = Object.assign({}, fp.lws || {}, { level: r.level, low: r.low, at: r.at, sc: r.sc, by: "agent" }); save(); } // V364 · scores only, never the answers
+    const act = fp ? '<p class="lws-saved" role="status">' + lcSvg('<path d="M20 6L9 17l-5-5"/>', 20) + "บันทึกผลให้ " + esc(pName(fp)) + ' แล้ว</p><button class="btn lws-go" type="button" data-lws="close">กลับไปกรอกข้อมูลผู้มุ่งหวัง</button>'
+      : lw.card ? '<button class="btn ' + (all ? "lws-go" : "lws-share") + '" type="button" data-lws="add">' + lcSvg('<path d="M12 5v14M5 12h14"/>', 20) + "เพิ่มผู้มุ่งหวัง</button>"
       : '<div class="lws-cta' + (all ? "" : " soft") + '"><b>ชีวิตดีในแบบคุณ วางแผนต่อได้</b><p>ให้ที่ปรึกษาช่วยแนะนำแนวทางดูแลและวางแผนชีวิตทั้ง 4 ด้าน ให้เหมาะกับเป้าหมายของคุณ</p><button class="btn ' + (all ? "lws-go" : "lws-share") + '" type="button" data-lws="form">รับคำปรึกษาฟรี</button></div>';
     return lwsHead("ผลสำรวจสมดุลชีวิตของคุณ", true) + '<div class="lws-b lws-res">' + head + lwsChart(sc) + more + rows + crit + act +
       '<button class="btn lw-save" type="button" data-lws="save">' + lcSvg(LWS_DL, 22) + "บันทึกรูปภาพ</button>" +
@@ -475,6 +474,7 @@
       if (c.dataset.lwsact === "share") return lwsShare(me().id);
       if (c.dataset.lwsact === "all") return lwsOpen(me().id, "all", true);
       if (c.dataset.lwsact === "acc") return lwsOpen(me().id, c.dataset.k, true);
+      if (c.dataset.lwsact === "forp") { const p = findP(c.dataset.id); if (!p || masked(p)) return; delete lwsMem[me().id + ":" + p.id]; return lwsOpen(me().id, "all", true, p.id); } // V364 · from the prospect data form
       return;
     }
     const m = e.target.closest(".lw-mode.lws"); if (!m || !lw || !lw.self) return;
@@ -486,7 +486,11 @@
     else if (k === "yes" || k === "no") {
       acc && (lw.ans[acc.k][lw.i] = k === "yes");
       if (lw.i < 15) lw.i++;
-      else { lw.ak = acc.k; lw.lock[acc.k] = true; lw.step = "acc"; } // V351 · every account ends on its own result (answers final from here)
+      else { // V364 · no result page per account: straight on to the next account still open (a short note), the overall result after all 4
+        const nx = lwsNextAcc(lw.k + 1);
+        if (nx < 0) lw.step = "res";
+        else { lw.flash = acc.k; lw.k = nx; lw.i = lwsFirstGap(LC_ACC[nx].k); if (lw.only) lw.only = LC_ACC[nx].k; }
+      }
     } else if (k === "back") {
       if (lw.step === "q") { // answers are kept · never back into an account already summed up
         let pj = lw.k - 1; while (pj >= 0 && lw.lock[LC_ACC[pj].k]) pj--; // skip accounts already summed up
@@ -503,7 +507,7 @@
     }
     else if (k === "save") return lwShare();
     else if (k === "share") return lwsShare(lw.agent);
-    else if (k === "again") { const ag = lw.agent, cd = lw.card; delete lwsMem[ag]; lwsClose(); return cd ? undefined : lwsOpen(ag); } // V344 · start over from the intro, answers cleared
+    else if (k === "again") { const ag = lw.agent, cd = lw.card; delete lwsMem[lw.mk || ag]; lwsClose(); return cd ? undefined : lwsOpen(ag); } // V344 · start over from the intro, answers cleared
     else if (k === "close") return lwsClose();
     else return;
     lwsDraw();

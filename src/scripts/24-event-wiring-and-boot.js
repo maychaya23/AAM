@@ -48,6 +48,8 @@
  // V337 · the WHAM menu is gone (V296): every role with a list opens it on that stage
       case "detail": return openPerson(id);
       case "spin": return spinWheel(me().id);
+      case "ubday": return ubdayEdit(t.dataset.id); // V364 · Admin sets a user's birthday (day and month)
+      case "hbdCard": return hbdOpen(me().id); // V364 · the birthday card again (รางวัลของฉัน, all day on the birthday)
       case "openGift": return openGift(me().id);
       case "prizeGiven": { const z = (S.prizes || []).find((x) => x.id === id); if (z) { z.status = "given"; z.givenDate = todayISO; z.by = me().id; save(); render(); toast("บันทึกการส่งมอบ " + prizeOf(z.item).name + " ให้ " + agentName(z.agentId) + " แล้ว"); } return; }
       // the card's "บันทึกการติดต่อ" goes to that person's page, straight to the contact form (no popup)
@@ -319,6 +321,7 @@
 
   // V261 · a new session (sign-in) starts UM and TM at "ของฉัน"; moving between pages keeps the choice
   try { if (!sessionStorage.getItem("aam-session")) { sessionStorage.setItem("aam-session", "1"); if (S.role === "manager" || S.role === "tm") { S.view = me().id; S.viewTeam = "all"; save(); } } } catch (e) {}
+  ensureUserBdays(); // V364 · before the first screen: the greeting knows whose birthday it is
   render(); try { $("#main").setAttribute("data-ok", "1"); } catch (e) {}
   // V226 · after a refresh, open the same person or record page again (where it leads back stays the same)
   (function restorePage() {
@@ -333,7 +336,7 @@
     } catch (e) { try { localStorage.removeItem("aam-page"); } catch (e2) {} }
   })();
   // V337 · default: a first visit (nothing saved in this browser yet) shows the sample data, the same as the button ใส่ข้อมูลตัวอย่าง (saved data is never replaced)
-  function demoReset() { demoOpen = false; const r = S.role; S = seed(); purgeContacts(); ensureStatus(); rollYear(); ensureGoals(); ensureSurveys(); S.role = r; save(); render(); }
+  function demoReset() { demoOpen = false; const r = S.role; S = seed(); purgeContacts(); ensureStatus(); rollYear(); ensureGoals(); ensureSurveys(); ensureUserBdays(); S.role = r; save(); render(); }
   // V363 · a full page (not modal) closes with Esc like before
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dlg.open && !dlg.matches(":modal")) { e.preventDefault(); dlg.close(); } });
   ensureSurveys(); save(); // V361 · the sample questionnaires and survey results are added once, next to the data already saved (nothing is replaced)

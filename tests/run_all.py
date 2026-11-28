@@ -31,6 +31,7 @@ STEPS = [
     ("เครื่องมือชวนคุย · สำรวจความคิดเห็นด้านประกันชีวิต (V361)", [sys.executable, os.path.join(T, "v361.py")]),
     ("Responsive ทุกหน้า ทุกบทบาท 7 ขนาดจอ (V362)", [sys.executable, os.path.join(T, "v362.py")]),
     ("Navigation ทุกหน้า + หน้าเต็มไม่ล็อกเมนู (V363)", [sys.executable, os.path.join(T, "v363.py")]),
+    ("ทักทาย · HBD · อื่น ๆ · 4 บัญชีชีวิตในฟอร์ม · ทางเลือกผลิตภัณฑ์ · แผน A B C (V364)", [sys.executable, os.path.join(T, "v364.py")]),
 ]
 if "--full" in sys.argv:
     STEPS.append(("smoke: every page × role × device", [sys.executable, os.path.join(T, "smoke.py")]))

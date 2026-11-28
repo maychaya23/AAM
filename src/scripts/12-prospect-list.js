@@ -68,7 +68,7 @@
   }
   let pSort = "new";
   // V358 · search: name and occupation, plus (own names only) province, marital status and family members' names
-  const pSearchText = (p) => { const kn = (!masked(p) && p.know) || {}; return [pName(p), p.job, kn.occ, kn.occGroup, kn.prov, kn.marital].concat((kn.fam || []).map((m) => m.name)).filter(Boolean).join(" ").toLowerCase(); };
+  const pSearchText = (p) => { const kn = (!masked(p) && p.know) || {}; return [pName(p), p.job, kn.occ, kn.occGroup, kn.prov, kn.marital].concat((kn.fam || []).map((m) => m.name), Object.values(kn.oth || {})).filter(Boolean).join(" ").toLowerCase(); };
   function prospectCards(all) {
     all = all || S.prospects.filter(inScope);
     const q = pq.trim().toLowerCase();

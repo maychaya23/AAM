@@ -9,13 +9,14 @@
     { id: "rewards", th: "ของรางวัล", desc: "รางวัลที่ผู้ใช้ได้รับ การส่งมอบ และคลังของรางวัล", admin: true },
     { id: "myprize", th: "รางวัลของฉัน", nav: false }, // V357 · opened from the trophy button in the top bar, not a menu item
     { id: "surveys", th: "แบบสำรวจ", title: "แบบสำรวจมาตรฐาน", desc: "คำถามที่ตัวแทนใช้ในสำรวจความคิดเห็นด้านประกันชีวิต", admin: true }, // V361
+    { id: "prodopts", th: "ทางเลือกผลิตภัณฑ์", desc: "แบบประกันและเบี้ยตัวอย่างของ Option 1–3 ตามกลุ่มลูกค้า ที่ตัวแทนเห็นในขั้นวิเคราะห์ข้อมูล", admin: true }, // V364
     { id: "boost", th: "ตั้งค่าการกระตุ้น", desc: "มีผลกับตัวแทนและ UM ทุกคน · ปีผลงาน ม.ค.–ธ.ค.", admin: true } // V354 · a page, no longer a popup
   ];
   // Admin does not sell: no names, tasks or own plan; an overview, users, rewards, the team plans instead
   // V296 · WHAM is no longer a menu (its data stays: the team home and plans count from it) · admin: ดูแผนงาน
   function viewsFor() {
     // V352 · Admin: three pages, each one job · ของรางวัล (opens first) · แผนงาน · การใช้งาน (the old overview and users pages merged)
-    if (S.role === "admin") return ["rewards", "planner", "users", "surveys", "boost"].map((id) => Object.assign({}, VIEWS.find((v) => v.id === id), id === "planner" ? { th: "แผนงาน", title: "แผนงาน", desc: "แผนที่ผู้ใช้ทุกเขตสร้างเอง · ดูได้อย่างเดียว" } : {}));
+    if (S.role === "admin") return ["rewards", "planner", "users", "surveys", "prodopts", "boost"].map((id) => Object.assign({}, VIEWS.find((v) => v.id === id), id === "planner" ? { th: "แผนงาน", title: "แผนงาน", desc: "แผนที่ผู้ใช้ทุกเขตสร้างเอง · ดูได้อย่างเดียว" } : {}));
     return VIEWS.filter((v) => !v.admin && v.nav !== false && (v.id !== "script" || S.role === "agent")); // V284 · scripts: agents only
   }
   let current = "home";
@@ -158,7 +159,7 @@
   const dayCheck = () => { const d = new Date(); d.setHours(0, 0, 0, 0); if (iso(d) !== todayISO) { save(); location.reload(); } };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") dayCheck(); });
   window.addEventListener("focus", dayCheck); setInterval(dayCheck, 60000);
-  const ADMIN_PAGES = ["rewards", "planner", "users", "surveys", "boost"];
+  const ADMIN_PAGES = ["rewards", "planner", "users", "surveys", "prodopts", "boost"];
   function prizeBtnSync() {
     const tb = $("#prizeBtn");
     if (tb) { const own = S.role === "admin" ? null : me().id, bg = own ? ((S.badges || {})[own]) || {} : {}, wait = (bg.spins || []).length + (((bg.sales || {}).boxes) || []).length;
@@ -168,16 +169,17 @@
   }
   function render() {
     if (S.role === "admin" && !ADMIN_PAGES.includes(current)) current = "rewards"; // V352 · Admin has no home page
-    else if (S.role !== "admin" && (current === "users" || current === "rewards" || current === "boost")) current = "home";
+    else if (S.role !== "admin" && (current === "users" || current === "rewards" || current === "boost" || current === "prodopts")) current = "home";
     chainTasks();
     renderChrome();
     $("#main").dataset.page = current; // V362 · lets the layout differ per page on wide screens (not data-view: that name is the menu's)
-    $("#main").innerHTML = { home: vHome, myprize: vMyPrize, surveys: vSurveyAdmin, prospects: vProspects, calendar: vCalendar, script: vScript, planner: vPlanner, person: vPerson, greet: vGreet, users: vUsers, rewards: vRewards, boost: vBoost }[current]();
+    $("#main").innerHTML = { home: vHome, myprize: vMyPrize, surveys: vSurveyAdmin, prodopts: vProdOpts, prospects: vProspects, calendar: vCalendar, script: vScript, planner: vPlanner, person: vPerson, greet: vGreet, users: vUsers, rewards: vRewards, boost: vBoost }[current]();
     const own = S.role === "agent" ? "a1" : myTab() ? me().id : null;
     if (own && !document.querySelector(".celebrate")) maybeCelebrate(own);
     if (own) maybeSales(own);
     if (own && !document.querySelector(".celebrate")) maybeYearDone(own);
     if (own && !document.querySelector(".celebrate")) maybeSeasonPop(own);
+    maybeWelcome(); // V364 · the first open of the day: a greeting (or the birthday card) · a celebration already on screen greets instead
     if (nbaMsg) { const m = nbaMsg; nbaMsg = ""; setTimeout(() => toast(m), 50); }
     prizeBtnSync(); // the spin/box may be added by the checks above
     navTrack();

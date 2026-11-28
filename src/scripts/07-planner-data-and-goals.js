@@ -367,6 +367,7 @@
     const rm = rng(123);
     S.prospects.forEach((x) => { if (x.listed === undefined) x.listed = x.stage === STG.PROSPECT && x.lastResult !== "คุยแล้ว สนใจ" && x.lastResult !== "ขอโทรกลับ"; });
     S.prospects.forEach((x) => { if (x.met === undefined) x.met = rm() < 0.8 ? MET_MOCK[Math.floor(rm() * MET_MOCK.length)] : ""; });
+    S.prospects.forEach((x) => { if (/^อื่น ?ๆ/.test(x.met || "") && !((x.know || {}).oth || {}).pmet) { const kn = x.know || (x.know = {}); kn.oth = Object.assign(kn.oth || {}, { pmet: "รู้จักจากชมรมถ่ายภาพ" }); } }); // V364
     S.prospects.forEach((x) => { if (x.line !== undefined) return; x.line = r() < 0.6 ? pick(["", "", "@"]) + pick(H) + pick(["", ".", "_"]) + pick(["", "", String(10 + Math.floor(r() * 89)), "bkk", "th"]) : ""; });
   }
   const nid = (p) => p + (S.seq++);

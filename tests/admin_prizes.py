@@ -9,7 +9,7 @@ async def main(b):
     await pg.goto(URL + "?aamtest#home"); await pg.wait_for_timeout(600); await clean(pg)
     await role(pg, "admin")
     menu = await pg.evaluate("[...document.querySelectorAll('#sideNav [data-view]')].map(e=>e.dataset.view).join(',')")
-    C.ok(menu == "rewards,planner,users,surveys,boost", "Admin menu: ของรางวัล · แผนงาน · การใช้งาน · แบบสำรวจ (V361) · ตั้งค่าการกระตุ้น (got %s)" % menu)
+    C.ok(menu == "rewards,planner,users,surveys,prodopts,boost", "Admin menu: ของรางวัล · แผนงาน · การใช้งาน · แบบสำรวจ (V361) · ทางเลือกผลิตภัณฑ์ (V364) · ตั้งค่าการกระตุ้น (got %s)" % menu)
     C.ok(await text_of(pg, ".page-head h1") == "ของรางวัล", "Admin opens on ของรางวัล")
     C.ok(await pg.locator('.rw-pg-tabs [data-rwtab="give"][aria-selected="true"]').count() == 1, "tab การส่งมอบ first")
     C.ok(await pg.locator('.rw-tabs [data-rw="wait"][aria-pressed="true"]').count() == 1, "the list opens on รอส่งมอบ")

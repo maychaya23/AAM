@@ -102,10 +102,10 @@
     const kn = p.know || {}, a = ageOf(p), fam = famOf(p), kids = fam.filter((m) => m.rel === "บุตร").length, out = [];
     if (a != null) out.push("อายุ " + a + " ปี" + (kn.dob ? " (เกิด " + thDate(kn.dob, { day: "numeric", month: "short", year: "numeric" }) + ")" : ""));
     if (kn.sex && kn.sex !== "ไม่ระบุ") out.push(esc(kn.sex));
-    if (kn.marital) out.push(esc(kn.marital));
+    if (kn.marital) out.push(esc(knShow(p, "marital", kn.marital))); // V364 · "อื่น ๆ" shows its words
     if (kids) out.push("บุตร " + kids + " คน");
     const inc = INC_OLD[kn.income] || kn.income; if (inc) out.push("รายได้ " + esc(inc) + " บาท/ปี");
-    const fl = fam.map((m) => { const ma = memAge(m); return esc(m.name || m.rel) + " (" + esc(m.rel) + (ma != null ? " " + ma + " ปี" : "") + ")"; });
+    const fl = fam.map((m) => { const ma = memAge(m); return esc(m.name || m.rel) + " (" + esc(isOth(m.rel) && m.relOther ? m.relOther : m.rel) + (ma != null ? " " + ma + " ปี" : "") + ")"; });
     const want = catNow(kn.want);
     return (out.length ? '<p class="pf-facts"><b>ข้อมูลส่วนตัว:</b> ' + out.join(" · ") + "</p>" : "") + (fl.length ? '<p class="pf-facts"><b>ครอบครัว:</b> ' + fl.join(" · ") + "</p>" : "") +
       (want.length ? '<p class="pf-facts"><b>สนใจผลิตภัณฑ์:</b> ' + want.map(esc).join(", ") + "</p>" : "");

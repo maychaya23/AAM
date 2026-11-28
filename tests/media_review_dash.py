@@ -20,7 +20,9 @@ async def main():
         await pg.click('#nowCard [data-k="care"]'); await pg.wait_for_timeout(300)
         C.ok(await text_of(pg, "dialog[open] h2") == "บันทึกการติดต่อลูกค้า" and await pg.locator("dialog[open] .ax-face svg").count() == 3, "บันทึกการติดต่อลูกค้า: 3 answers as faces")
         await close_dialog(pg)
-        await pg.evaluate(SETNOI, STORE_KEY); await pg.reload(); await pg.wait_for_timeout(700); await clean(pg)
+        for _ in range(3):  # V364 · the change can be overwritten by a save still running from the page before (flaky since V362): set it again until it holds
+            await pg.wait_for_timeout(400); await pg.evaluate(SETNOI, STORE_KEY); await pg.reload(); await pg.wait_for_timeout(700); await clean(pg)
+            if await pg.evaluate("(k)=>JSON.parse(localStorage.getItem(k)).prospects.find(x=>x.name==='ป้าหน่อย ข้างบ้าน').policies[0].issuedAt==='2025-11-25'", STORE_KEY): break
         st = json.loads(await get_state(pg))
         C.ok(any(x["kind"] == "review" and x["status"] == "todo" for x in st["tasks"]), "30 days before the anniversary (V305): a task นัดทบทวนกรมธรรม์")
         await person(pg, "ป้าหน่อย ข้างบ้าน")

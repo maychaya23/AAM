@@ -91,7 +91,7 @@
     const sold = (p.policies || []).length ? p.policies : os.filter((o) => o.reply === "yes");
     const sum = (list) => list.reduce((a, o) => a + (+o.premium || 0), 0);
     const row = (r) => { const x = os.filter((o) => o.round === r), why = Array.from(new Set(x.flatMap((o) => o.why || []))); return '<div class="of-sum-r"><div class="of-sum-h"><b>เสนอครั้งที่ ' + r + '</b><span class="muted">' + thDate(x[0].date) + "</span><b class=\"num\">" + baht0(sum(x)) + '<small>/ปี</small></b></div>' +
-      '<div class="of-sum-l">' + x.map((o) => '<span>' + esc(o.plan || catName(o.cat)) + ' <small class="muted">' + (o.plan ? catName(o.cat) : "") + (o.sum ? " · ทุน " + baht0(o.sum) : "") + "</small> · " + baht0(o.premium) + ' <span class="chip ' + REPLY[o.reply || "think"][1] + '">' + REPLY[o.reply || "think"][0] + "</span></span>").join("") + "</div>" +
+      '<div class="of-sum-l">' + x.map((o) => '<span>' + esc(o.plan || catName(o.cat)) + ' <small class="muted">' + (o.plan ? catName(o.cat) : "") + (o.sum ? " · ทุน " + baht0(o.sum) : "") + "</small> · " + baht0(o.premium) + ' <span class="chip ' + (o.alt ? "plain" : REPLY[o.reply || "think"][1]) + '">' + (o.alt ? "ไม่ได้เลือก" : REPLY[o.reply || "think"][0]) + "</span></span>").join("") + "</div>" +
       (why.length ? '<p class="muted of-why">เหตุผล: ' + why.join(", ") + "</p>" : "") + "</div>"; };
     return '<section class="panel"><div class="panel-head"><div><div class="sec-tag">เสนอแล้ว ' + rounds.length + ' ครั้ง</div><h2>การเสนอขาย</h2></div></div>' + rounds.slice().reverse().map(row).join("") +
       (sold.length ? '<div class="of-sold"><span>ผลการขาย</span><b>' + sold.map((o) => esc(o.plan || catName(o.cat))).join(", ") + " · " + baht0(sum(sold)) + "/ปี</b></div>" : "") + "</section>";

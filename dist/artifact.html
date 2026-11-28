@@ -3001,6 +3001,103 @@ button.brand:active .mark { transform: scale(.96); }
 /* V363 · a full page's title is the same size as a page title (Home's "หน้าหลัก") */
 dialog.as-page #dlgForm > h2 { font-size: 30px; font-weight: 700; }
 @media (max-width: 560px) { dialog.as-page #dlgForm > h2 { font-size: 25px; } }
+/* ---------- V364 · welcome of the day (B1) · birthday card (H2) · the wheel without white discs ---------- */
+.wh-emo { filter: drop-shadow(0 2px 2px rgba(0, 30, 60, .35)); }
+.wl-card { gap: 8px; padding-top: 22px; }
+.wl-card .sec-tag { padding: 0 44px; }
+.wl-card .wl-art { width: 100%; max-width: 320px; height: auto; margin: -6px auto -8px; display: block; }
+.wl-card h2 { font-size: 26px; line-height: 1.3; }
+.wl-quote { position: relative; background: var(--cyan-soft); border-radius: 14px; padding: 12px 14px 12px 34px; text-align: left; margin-top: 4px; }
+.wl-quote::before { content: "\201C"; position: absolute; left: 10px; top: -12px; font: 700 52px/1 Georgia, serif; color: var(--cyan); }
+.wl-quote p { margin: 0; text-wrap: pretty; font-size: 17px; font-weight: 600; line-height: 1.55; color: var(--fg); }
+.wl-from { margin: 2px 0 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.wl-save { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.wl-save svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.wl-hbd-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--cyan-soft); border-color: transparent; }
+.wl-hbd-bar b { display: block; font-size: 18px; color: var(--head); }
+.wl-hbd-bar span { font-size: 15px; color: var(--muted); }
+.ub-edit { font-weight: 600; white-space: nowrap; }
+@media (max-width: 380px) { .wl-card h2 { font-size: 23px; } .wl-quote p { font-size: 16px; } }
+/* "อื่น ๆ" · the box under the choice */
+.oth-f { margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--cyan); }
+.oth-f[hidden] { display: none !important; }
+.oth-f.bad input { border-color: var(--hot); box-shadow: 0 0 0 3px var(--hot-soft); }
+.oth-err { display: block; margin-top: 4px; color: var(--hot); font-weight: 600; font-size: 14px; }
+.oth-f .req { color: var(--hot); }
+.kn-oth { grid-column: 1 / -1; }
+/* 4 บัญชีชีวิต · the short note when an account is done (no result page per account) */
+.lws-flash { display: flex; align-items: center; gap: 10px; background: #10243A; color: #fff; border-radius: 14px; padding: 10px 14px; margin: 0 0 10px; font-size: 15px; line-height: 1.4; animation: lwsFlash 2.6s ease forwards; }
+.lws-flash i { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: var(--on-green); display: grid; place-items: center; font-style: normal; font-weight: 800; }
+.lws-flash span { flex: 1; } .lws-flash b { display: block; }
+.lws-flash em { display: flex; gap: 5px; } .lws-flash s { width: 9px; height: 9px; border-radius: 50%; background: #56697d; } .lws-flash s.on { background: var(--green); }
+@keyframes lwsFlash { 0%, 80% { opacity: 1; max-height: 90px; } 100% { opacity: 0; max-height: 0; padding-block: 0; margin: 0; } }
+@media (prefers-reduced-motion: reduce) { .lws-flash { animation: none; } }
+/* บัญชีชีวิตดี 4 ด้าน on part 2 of the prospect data form · its mark on the recommendations */
+.lw-fc { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 0 0 14px; background: linear-gradient(180deg, var(--cyan-soft), var(--surface) 60%); display: flex; flex-direction: column; gap: 8px; }
+.lw-fc-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.lw-fc-h b { font-size: 17px; color: var(--head); }
+.lw-fc p { margin: 0; font-size: 15px; }
+.lw-fc-g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lw-fc-g.off { opacity: .6; }
+.lw-fc-a { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; row-gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.lw-fc-a i { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; }
+.lw-fc-a i svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.lw-fc-a b { font-size: 14.5px; line-height: 1.25; }
+.lw-fc-a .lw-fc-v { font-size: 20px; font-weight: 800; color: var(--head); line-height: 1.1; margin-right: 6px; }
+.lw-fc-a .lw-fc-v.neg { color: #B45309; }
+.lw-fc-a.low { border-color: #F2A100; box-shadow: inset 0 0 0 1px #F2A100; }
+.lw-fc-a > span, .lw-fc-a > small { grid-column: 2; }
+.lw-fc-a .lw-fc-v + .lws-lvc { grid-column: 2; justify-self: start; }
+.lw-fc-lv { background: var(--surface); border-radius: 12px; padding: 8px 12px; border-left: 4px solid var(--cyan); }
+.lw-fc-lv.warm { border-left-color: #F2A100; } .lw-fc-lv.hot { border-left-color: var(--hot); } .lw-fc-lv.ok { border-left-color: var(--green); }
+.lw-fc-lv > b { display: block; font-size: 16px; } .lw-fc-lv span { font-size: 14.5px; color: var(--muted); }
+.lw-fc-go { width: 100%; }
+.lw-fc-link { align-self: center; font-weight: 600; }
+.lw-fc-hint { text-align: center; font-size: 13px; }
+.rc-lw { display: inline-block; margin-left: 6px; font-style: normal; font-size: 12px; font-weight: 700; color: #00727F; background: #DDF6F8; border-radius: 999px; padding: 1px 8px; vertical-align: 2px; }
+.rc-lwnote { color: #00727F; }
+.lws-saved { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 4px 0; font-weight: 700; color: var(--green-ink); }
+.lws-saved svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; }
+.lw-fc, .lw-fc-g > * { min-width: 0; }
+.lw-fc-a .lws-lvc { white-space: normal; font-size: 12px; line-height: 1.3; }
+.lw-fc-a b { overflow-wrap: anywhere; }
+/* ทางเลือกผลิตภัณฑ์ (ขั้น 3) · Admin page */
+.po-sec { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+.po-segl { margin: 0 0 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.po-seg { display: inline-block; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 2px 10px; background: var(--cold-soft); color: var(--cold); }
+.po-seg.upper { background: var(--cyan-soft); color: #00557A; } .po-seg.hnw { background: #1d2b3a; color: #fff; }
+.po-needs { margin: 4px 0 10px; }
+.po-grid { display: grid; gap: 12px; }
+@media (min-width: 768px) { .po-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; } }
+.po-opt { position: relative; border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 12px 10px; background: var(--surface); display: flex; flex-direction: column; min-width: 0; }
+.po-opt.best { border-color: var(--cyan); box-shadow: inset 0 0 0 1.5px var(--cyan); margin-top: 6px; }
+.po-opt.on { background: #F4FBFE; }
+.po-best { position: absolute; top: -12px; left: 12px; background: var(--cyan); color: #fff; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 1px 10px; }
+.po-h { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.po-h b { color: var(--head); font-size: 16px; }
+.po-plan { margin: 6px 0 4px; font-weight: 700; font-size: 15.5px; line-height: 1.45; }
+.po-opt dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 4px 0 10px; font-size: 14.5px; flex: 1; align-content: start; }
+.po-opt dt { color: var(--muted); } .po-opt dd { margin: 0; text-align: right; font-weight: 600; }
+.po-pick { display: flex; align-items: center; gap: 10px; min-height: 48px; border: 0; border-top: 1px solid var(--line); background: none; padding: 8px 2px 0; font: inherit; font-weight: 700; color: var(--head); cursor: pointer; width: 100%; }
+.po-box { width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--line); display: grid; place-items: center; color: #fff; font-size: 15px; flex: none; }
+.po-pick[aria-pressed="true"] .po-box { background: var(--cyan); border-color: var(--cyan); }
+.po-note { margin: 10px 0 0; font-size: 13.5px; color: var(--warm); background: var(--warm-soft); border-radius: 10px; padding: 6px 10px; }
+.po-ed { border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px 14px; margin: 12px 0; }
+.po-ed legend { font-weight: 700; color: var(--head); padding: 0 6px; }
+/* แผนที่นำเสนอ A / B / C · compare · one result */
+.sf-pl { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--blue); color: #fff; font-weight: 800; font-size: 14px; margin-right: 8px; vertical-align: middle; flex: none; }
+.sf-pl1 { background: #00ACBF; } .sf-pl2 { background: #7A8F1F; }
+.sf-cmp-w { overflow-x: auto; }
+.sf-cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 300px; }
+.sf-cmp th, .sf-cmp td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
+.sf-cmp tbody th { color: var(--muted); font-weight: 500; white-space: nowrap; }
+.sf-cmp td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.sf-cmp tr.tot td { font-weight: 800; }
+.sf-cmp thead th { text-align: center; }
+.sf-agree .pf-chip { display: inline-flex; align-items: center; }
+.sf-agree .pf-chip .sf-pl { width: 22px; height: 22px; font-size: 12px; margin-right: 6px; }
+.sf-draft { width: 100%; margin-top: 10px; }
+.sf-out .sf-opt { min-height: 52px; }
 </style>
 
 <div class="shell">
@@ -3565,7 +3662,7 @@ window.addEventListener("error", function (e) {
       p.age = age;
       if (bdOf(p) || kch(step >= 1 ? 0.7 : 0.4)) { kn.dob = dobFor(age, bdOf(p)); (p.care = p.care || { events: [] }).bday = kn.dob.slice(5); }
       if (step < 0) return;
-      const [og, oc] = occPick(p.job); kn.occGroup = og; kn.occ = oc;
+      const [og, oc] = occPick(p.job); kn.occGroup = og; kn.occ = oc; if (/^อื่น ?ๆ/.test(oc)) kn.oth = Object.assign(kn.oth || {}, { occ: { "พนักงานบริษัท / สำนักงาน": "นักบัญชี", "ข้าราชการ / รัฐวิสาหกิจ": "เจ้าหน้าที่ธุรการ", "แพทย์ / พยาบาล / สาธารณสุข": "นักกายภาพบำบัด", "ค้าขาย / ธุรกิจส่วนตัว": "รับจัดดอกไม้", "ช่าง / แรงงาน / ขับรถ": "ช่างแอร์", "เกษตรกร / ประมง": "ปลูกผักไฮโดรโปนิกส์", "อาชีพอิสระ": "ช่างภาพ" }[og] || "งานอิสระ" }); // V364 · "อื่น ๆ" always has its words
       kn.prov = kp(AREA_PROV[u.team] || [kp(PROVINCES), "กรุงเทพมหานคร"]);
       kn.marital = age < 27 ? kp(["โสด", "โสด", "สมรส"]) : kp(["สมรส", "สมรส", "สมรส", "โสด", "หย่าร้าง", age > 55 ? "หม้าย" : "สมรส"]);
       if (step < 1 && !kch(0.4)) return;
@@ -3578,13 +3675,16 @@ window.addEventListener("error", function (e) {
       if (kn.marital !== "โสด" && age >= 26) { const nk = kp(age > 50 ? [0, 1, 2, 2] : [0, 1, 1, 2, 2, 3]); for (let c = 0; c < nk; c++) mem("บุตร", kp(["ชาย", "หญิง"]), Math.max(1, Math.min(age - 22, 2 + Math.floor(kr() * (age - 24))))); }
       if (age < 50 && kch(0.4)) { const pr = kp(["บิดา", "มารดา", "มารดา"]); mem(pr, pr === "บิดา" ? "ชาย" : "หญิง", age + 24 + Math.floor(kr() * 8)); }
       if (fam.length) kn.fam = fam;
-      kn.want = Array.from(new Set([kp(KNOW_OPT.want), ...(kch(0.5) ? [kp(KNOW_OPT.want)] : [])]));
+      kn.want = Array.from(new Set([kp(KNOW_OPT.have), ...(kch(0.5) ? [kp(KNOW_OPT.have)] : [])]));
       kn.have = kch(0.45) ? [kp(KNOW_OPT.have)] : [];
       kn.hasLife = kn.have.includes("คุ้มครองชีวิต") ? "มี" : kch(0.3) ? "มี" : "ไม่มี";
       if (kn.hasLife === "มี" && !kn.have.includes("คุ้มครองชีวิต")) kn.have.push("คุ้มครองชีวิต");
       kn.head = kn.marital === "สมรส" ? kp(["ใช่", "ไม่ใช่"]) : "ใช่";
       kn.saving = [kp(KNOW_OPT.saving)]; kn.welfare = [kp(["ประกันสังคม", "ประกันสังคม", "ประกันกลุ่มบริษัท", "กบข."])];
     });
+    // V364 · a sample "อื่น ๆ" always has its words (added after the draw, so every other sample stays the same)
+    st.prospects.filter((p) => /^อื่น ?ๆ/.test(p.met || "")).forEach((p) => { const kn = p.know || (p.know = {}); kn.oth = Object.assign({ pmet: "รู้จักจากชมรมถ่ายภาพ" }, kn.oth || {}); });
+
     // stage numbers come from each history's last live step
     st.prospects.forEach((p) => { if (p.history && p.stage === STG.PROSPECT) { const live = p.history.filter((x) => x.st < STG.ENDED); p.stage = live[live.length - 1].st; } });
     // the 5-name badge is already behind this agent, so no celebration pops up on first open
@@ -4270,6 +4370,7 @@ window.addEventListener("error", function (e) {
     const rm = rng(123);
     S.prospects.forEach((x) => { if (x.listed === undefined) x.listed = x.stage === STG.PROSPECT && x.lastResult !== "คุยแล้ว สนใจ" && x.lastResult !== "ขอโทรกลับ"; });
     S.prospects.forEach((x) => { if (x.met === undefined) x.met = rm() < 0.8 ? MET_MOCK[Math.floor(rm() * MET_MOCK.length)] : ""; });
+    S.prospects.forEach((x) => { if (/^อื่น ?ๆ/.test(x.met || "") && !((x.know || {}).oth || {}).pmet) { const kn = x.know || (x.know = {}); kn.oth = Object.assign(kn.oth || {}, { pmet: "รู้จักจากชมรมถ่ายภาพ" }); } }); // V364
     S.prospects.forEach((x) => { if (x.line !== undefined) return; x.line = r() < 0.6 ? pick(["", "", "@"]) + pick(H) + pick(["", ".", "_"]) + pick(["", "", String(10 + Math.floor(r() * 89)), "bkk", "th"]) : ""; });
   }
   const nid = (p) => p + (S.seq++);
@@ -4333,6 +4434,7 @@ window.addEventListener("error", function (e) {
     calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
     script: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
     surveys: '<rect x="5" y="3.5" width="14" height="18" rx="2"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 11.5l1.5 1.5 3-3M8.5 16.5l1.5 1.5 3-3M15 12h1.5M15 17h1.5"/>',
+    prodopts: '<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="16" rx="1.5"/><rect x="16" y="4" width="5" height="16" rx="1.5"/><path d="M5.5 8h0M12 8h0M18.5 8h0"/>', // V364 · ทางเลือกผลิตภัณฑ์ (3 columns)
     wham: '<path d="M3 4h18l-7 8v6l-4 2v-8z"/>',
     planner: '<path d="M3 20h18L15 10l-3.5 5L9 12z"/><path d="M15 10V3.5"/><path d="M15 3.8l4.5 1.6L15 7"/>', // V260 · "พิชิตเป้าหมาย": a flag on the summit
     phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
@@ -4370,13 +4472,14 @@ window.addEventListener("error", function (e) {
     { id: "rewards", th: "ของรางวัล", desc: "รางวัลที่ผู้ใช้ได้รับ การส่งมอบ และคลังของรางวัล", admin: true },
     { id: "myprize", th: "รางวัลของฉัน", nav: false }, // V357 · opened from the trophy button in the top bar, not a menu item
     { id: "surveys", th: "แบบสำรวจ", title: "แบบสำรวจมาตรฐาน", desc: "คำถามที่ตัวแทนใช้ในสำรวจความคิดเห็นด้านประกันชีวิต", admin: true }, // V361
+    { id: "prodopts", th: "ทางเลือกผลิตภัณฑ์", desc: "แบบประกันและเบี้ยตัวอย่างของ Option 1–3 ตามกลุ่มลูกค้า ที่ตัวแทนเห็นในขั้นวิเคราะห์ข้อมูล", admin: true }, // V364
     { id: "boost", th: "ตั้งค่าการกระตุ้น", desc: "มีผลกับตัวแทนและ UM ทุกคน · ปีผลงาน ม.ค.–ธ.ค.", admin: true } // V354 · a page, no longer a popup
   ];
   // Admin does not sell: no names, tasks or own plan; an overview, users, rewards, the team plans instead
   // V296 · WHAM is no longer a menu (its data stays: the team home and plans count from it) · admin: ดูแผนงาน
   function viewsFor() {
     // V352 · Admin: three pages, each one job · ของรางวัล (opens first) · แผนงาน · การใช้งาน (the old overview and users pages merged)
-    if (S.role === "admin") return ["rewards", "planner", "users", "surveys", "boost"].map((id) => Object.assign({}, VIEWS.find((v) => v.id === id), id === "planner" ? { th: "แผนงาน", title: "แผนงาน", desc: "แผนที่ผู้ใช้ทุกเขตสร้างเอง · ดูได้อย่างเดียว" } : {}));
+    if (S.role === "admin") return ["rewards", "planner", "users", "surveys", "prodopts", "boost"].map((id) => Object.assign({}, VIEWS.find((v) => v.id === id), id === "planner" ? { th: "แผนงาน", title: "แผนงาน", desc: "แผนที่ผู้ใช้ทุกเขตสร้างเอง · ดูได้อย่างเดียว" } : {}));
     return VIEWS.filter((v) => !v.admin && v.nav !== false && (v.id !== "script" || S.role === "agent")); // V284 · scripts: agents only
   }
   let current = "home";
@@ -4519,7 +4622,7 @@ window.addEventListener("error", function (e) {
   const dayCheck = () => { const d = new Date(); d.setHours(0, 0, 0, 0); if (iso(d) !== todayISO) { save(); location.reload(); } };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") dayCheck(); });
   window.addEventListener("focus", dayCheck); setInterval(dayCheck, 60000);
-  const ADMIN_PAGES = ["rewards", "planner", "users", "surveys", "boost"];
+  const ADMIN_PAGES = ["rewards", "planner", "users", "surveys", "prodopts", "boost"];
   function prizeBtnSync() {
     const tb = $("#prizeBtn");
     if (tb) { const own = S.role === "admin" ? null : me().id, bg = own ? ((S.badges || {})[own]) || {} : {}, wait = (bg.spins || []).length + (((bg.sales || {}).boxes) || []).length;
@@ -4529,16 +4632,17 @@ window.addEventListener("error", function (e) {
   }
   function render() {
     if (S.role === "admin" && !ADMIN_PAGES.includes(current)) current = "rewards"; // V352 · Admin has no home page
-    else if (S.role !== "admin" && (current === "users" || current === "rewards" || current === "boost")) current = "home";
+    else if (S.role !== "admin" && (current === "users" || current === "rewards" || current === "boost" || current === "prodopts")) current = "home";
     chainTasks();
     renderChrome();
     $("#main").dataset.page = current; // V362 · lets the layout differ per page on wide screens (not data-view: that name is the menu's)
-    $("#main").innerHTML = { home: vHome, myprize: vMyPrize, surveys: vSurveyAdmin, prospects: vProspects, calendar: vCalendar, script: vScript, planner: vPlanner, person: vPerson, greet: vGreet, users: vUsers, rewards: vRewards, boost: vBoost }[current]();
+    $("#main").innerHTML = { home: vHome, myprize: vMyPrize, surveys: vSurveyAdmin, prodopts: vProdOpts, prospects: vProspects, calendar: vCalendar, script: vScript, planner: vPlanner, person: vPerson, greet: vGreet, users: vUsers, rewards: vRewards, boost: vBoost }[current]();
     const own = S.role === "agent" ? "a1" : myTab() ? me().id : null;
     if (own && !document.querySelector(".celebrate")) maybeCelebrate(own);
     if (own) maybeSales(own);
     if (own && !document.querySelector(".celebrate")) maybeYearDone(own);
     if (own && !document.querySelector(".celebrate")) maybeSeasonPop(own);
+    maybeWelcome(); // V364 · the first open of the day: a greeting (or the birthday card) · a celebration already on screen greets instead
     if (nbaMsg) { const m = nbaMsg; nbaMsg = ""; setTimeout(() => toast(m), 50); }
     prizeBtnSync(); // the spin/box may be added by the checks above
     navTrack();
@@ -4881,11 +4985,11 @@ window.addEventListener("error", function (e) {
       if (isGroup(k)) { const a = nodeAgents(k).map((x) => x.id), ac = a.filter((id) => activeIn(wd, id, r.from, r.to)).length, q = quiet(a).length, p = pct(ac, a.length);
         return { p, h: '<tr class="agent-row" data-node="' + k + '" tabindex="0"><td><strong>' + esc(nodeName(k, true)) + '</strong></td><td class="n">' + a.length + '</td><td class="n">' + ac + '</td><td><div class="prog"><div class="bar sm' + (p < 50 ? " low" : "") + '"><i style="width:' + p + '%"></i></div><span class="num">' + p + '%</span></div></td><td>' + (q ? '<span class="chip ' + (q * 2 > a.length ? "warm" : "plain") + '">' + q + " คน</span>" : "—") + "</td></tr>" }; }
       const u = userById(k), l = lastWork(wd, k), on = activeIn(wd, k, r.from, r.to);
-      return { p: on ? 100 : 0, h: "<tr><td><strong>" + esc(staffName(u)) + "</strong>" + (u.role === "manager" ? ' <span class="chip info">UM</span>' : "") + '</td><td class="n">1</td><td class="n">' + (on ? 1 : 0) + '</td><td><span class="chip ' + (on ? "ok" : l && daysBetween(l, todayISO) < 14 ? "plain" : "warm") + '">' + (on ? "ใช้งาน" : l ? "ไม่ได้ใช้ในช่วงนี้" : "ยังไม่เริ่มใช้") + "</span></td><td>" + (l ? "ล่าสุด " + thDate(l) : "—") + "</td></tr>" };
+      return { p: on ? 100 : 0, h: "<tr><td><strong>" + esc(staffName(u)) + "</strong>" + (u.role === "manager" ? ' <span class="chip info">UM</span>' : "") + '</td><td class="n">1</td><td class="n">' + (on ? 1 : 0) + '</td><td><span class="chip ' + (on ? "ok" : l && daysBetween(l, todayISO) < 14 ? "plain" : "warm") + '">' + (on ? "ใช้งาน" : l ? "ไม่ได้ใช้ในช่วงนี้" : "ยังไม่เริ่มใช้") + "</span></td><td>" + (l ? "ล่าสุด " + thDate(l) : "—") + '</td><td><button type="button" class="linkbtn ub-edit" data-act="ubday" data-id="' + k + '" aria-label="วันเกิดของ' + esc(staffName(u)) + ' · แก้ไข">' + (bdayText(ubday(k)) || "ใส่วันเกิด") + "</button></td></tr>" }; // V364 · birthday (day and month) · tap to edit
     }).sort((x, y) => x.p - y.p);
     const grp = kids.every(isGroup);
     const lvl = '<section class="panel"><div class="panel-head"><div><div class="sec-tag">' + esc(r.label) + " · เรียงจากใช้งานน้อยไปมาก</div><h2>การใช้งานของ" + esc(nodeName(tbl, true)) + "</h2></div>" + (tbl !== root ? '<button class="btn sm" type="button" data-node="' + (nodeUp(tbl) === root ? "all" : nodeUp(tbl)) + '">‹ ' + esc(nodeName(nodeUp(tbl))) + "</button>" : '<span class="sub">แตะแถวเพื่อดูระดับถัดไป</span>') + "</div>" +
-      '<div class="tbl-wrap"><table class="team"><thead><tr><th>' + (grp ? "ระดับ" : "ผู้ใช้") + '</th><th class="n">ผู้ใช้</th><th class="n">ใช้งาน</th><th>' + (grp ? "% ใช้งาน" : "สถานะ") + "</th><th>" + (grp ? "ไม่เคลื่อนไหว 14 วัน" : "กิจกรรมล่าสุด") + "</th></tr></thead><tbody>" + rows.map((x) => x.h).join("") + "</tbody></table></div></section>";
+      '<div class="tbl-wrap"><table class="team"><thead><tr><th>' + (grp ? "ระดับ" : "ผู้ใช้") + '</th><th class="n">ผู้ใช้</th><th class="n">ใช้งาน</th><th>' + (grp ? "% ใช้งาน" : "สถานะ") + "</th><th>" + (grp ? "ไม่เคลื่อนไหว 14 วัน" : "กิจกรรมล่าสุด") + "</th>" + (kids.some((k) => !isGroup(k)) ? "<th>วันเกิด</th>" : "") + "</tr></thead><tbody>" + rows.map((x) => x.h).join("") + "</tbody></table></div></section>";
     // how far people have come with AAM
     const steps = [["เริ่มใช้งาน", (id) => !!firstWork(wd, id)], ["เพิ่มรายชื่อ 5 รายแรก", (id) => S.prospects.filter((p) => p.agentId === id).length >= 5], ["บันทึกการติดต่อครั้งแรก", (id) => S.acts.some((a) => a.agentId === id && a.kind === "call")],
       ["ตั้งเป้าหมาย", (id) => goalsOf(id).length > 0], ["เริ่มใช้แผน", (id) => !!(S.plans && S.plans[id] && S.plans[id].firstStart)], ["ปิดการขายรายแรก", (id) => !!(((S.badges || {})[id] || {}).sales || {}).first || S.prospects.some((p) => p.agentId === id && !p.listed && p.stage >= STG.APPLY)]];
@@ -5084,7 +5188,7 @@ window.addEventListener("error", function (e) {
   }
   let pSort = "new";
   // V358 · search: name and occupation, plus (own names only) province, marital status and family members' names
-  const pSearchText = (p) => { const kn = (!masked(p) && p.know) || {}; return [pName(p), p.job, kn.occ, kn.occGroup, kn.prov, kn.marital].concat((kn.fam || []).map((m) => m.name)).filter(Boolean).join(" ").toLowerCase(); };
+  const pSearchText = (p) => { const kn = (!masked(p) && p.know) || {}; return [pName(p), p.job, kn.occ, kn.occGroup, kn.prov, kn.marital].concat((kn.fam || []).map((m) => m.name), Object.values(kn.oth || {})).filter(Boolean).join(" ").toLowerCase(); };
   function prospectCards(all) {
     all = all || S.prospects.filter(inScope);
     const q = pq.trim().toLowerCase();
@@ -5833,13 +5937,14 @@ window.addEventListener("error", function (e) {
   const SPIN_AT = [25, 50, 75];
   // the wheel: one slice per prize that can still be won, repeated so the wheel has at least 6 slices
   function wheelSlots() { const pool = pzPool("wheel"); if (!pool.length) return []; const rep = Math.max(1, Math.ceil(6 / pool.length)); let out = []; for (let i = 0; i < rep; i++) out = out.concat(pool); return out; }
+  // V364 · the prizes sit on the coloured slices (no white disc behind them): emoji 40 with a soft shadow, a photo keeps a thin white ring
   function wheelSvg(slots) {
     const cols = ["#00AEEF", "#0058A9", "#BCD631", "#7FD3F5"], R = 140, C = 150, A = 360 / slots.length;
     const pt = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return (C + r * Math.cos(a)).toFixed(1) + " " + (C + r * Math.sin(a)).toFixed(1); };
     return '<svg viewBox="0 0 300 300" aria-hidden="true"><defs><clipPath id="whc"><circle cx="0" cy="0" r="25"/></clipPath></defs>' + slots.map((z, i) => {
       const a0 = i * A, mid = a0 + A / 2, ci = i % 4 === 0 && i === slots.length - 1 ? 1 : i % 4, y = C - 88;
-      const pic = z.img ? '<g transform="translate(' + C + " " + y + ')"><circle r="27" fill="#fff"/><image href="' + z.img + '" x="-25" y="-25" width="50" height="50" preserveAspectRatio="xMidYMid slice" clip-path="url(#whc)"/></g>'
-        : PZ_EMO[z.ico] ? '<g transform="translate(' + C + " " + y + ')"><circle r="27" fill="#fff"/><text y="1" text-anchor="middle" dominant-baseline="central" font-size="32">' + PZ_EMO[z.ico] + "</text></g>"
+      const pic = z.img ? '<g transform="translate(' + C + " " + y + ')"><image href="' + z.img + '" x="-25" y="-25" width="50" height="50" preserveAspectRatio="xMidYMid slice" clip-path="url(#whc)"/><circle r="25" fill="none" stroke="#fff" stroke-width="2"/></g>'
+        : PZ_EMO[z.ico] ? '<g transform="translate(' + C + " " + y + ')"><text class="wh-emo" y="1" text-anchor="middle" dominant-baseline="central" font-size="40">' + PZ_EMO[z.ico] + "</text></g>"
         : '<g transform="translate(' + (C - 18) + " " + (y - 18) + ') scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (RW_ICO[z.ico] || RW_ICO.gift) + "</g>";
       return '<path d="M' + C + " " + C + " L" + pt(a0, R) + " A" + R + " " + R + " 0 0 1 " + pt(a0 + A, R) + ' Z" fill="' + cols[ci] + '" stroke="#fff" stroke-width="3"/>' +
         '<g transform="rotate(' + mid + " " + C + " " + C + ')">' + pic + "</g>";
@@ -5908,7 +6013,9 @@ window.addEventListener("error", function (e) {
   // with how many more to the next one · how rewards are earned in two boxes · no stamps (V299), no certificate
   // V357 · รางวัลของฉัน is its own page (trophy button in the top bar), no longer a card on the home page
   function vMyPrize() {
-    return '<div class="page-head"><div><h1>รางวัลของฉัน</h1><p>รางวัลที่ได้ สิทธิ์ที่รอใช้ และรายชื่อที่ต้องเพิ่มเพื่อรับรางวัลถัดไป</p></div></div>' + prizeCard(me().id, true);
+    return '<div class="page-head"><div><h1>รางวัลของฉัน</h1><p>รางวัลที่ได้ สิทธิ์ที่รอใช้ และรายชื่อที่ต้องเพิ่มเพื่อรับรางวัลถัดไป</p></div></div>' +
+      (isBday(me().id) ? '<section class="panel wl-hbd-bar"><div><b>สุขสันต์วันเกิดค่ะ 🎂</b><span>เปิดการ์ดอวยพรอีกครั้ง หรือบันทึกลงอัลบั้มรูป</span></div><button class="btn add-one" type="button" data-act="hbdCard">เปิดการ์ดวันเกิด</button></section>' : "") + // V364
+      prizeCard(me().id, true);
   }
   function prizeCard(id, page) {
     const b = ((S.badges || {})[id]) || {}, spins = (b.spins || []).length, mine = (S.prizes || []).filter((z) => z.agentId === id);
@@ -6876,10 +6983,10 @@ window.addEventListener("error", function (e) {
     const kn = p.know || {}, a = ageOf(p), fam = famOf(p), kids = fam.filter((m) => m.rel === "บุตร").length, out = [];
     if (a != null) out.push("อายุ " + a + " ปี" + (kn.dob ? " (เกิด " + thDate(kn.dob, { day: "numeric", month: "short", year: "numeric" }) + ")" : ""));
     if (kn.sex && kn.sex !== "ไม่ระบุ") out.push(esc(kn.sex));
-    if (kn.marital) out.push(esc(kn.marital));
+    if (kn.marital) out.push(esc(knShow(p, "marital", kn.marital))); // V364 · "อื่น ๆ" shows its words
     if (kids) out.push("บุตร " + kids + " คน");
     const inc = INC_OLD[kn.income] || kn.income; if (inc) out.push("รายได้ " + esc(inc) + " บาท/ปี");
-    const fl = fam.map((m) => { const ma = memAge(m); return esc(m.name || m.rel) + " (" + esc(m.rel) + (ma != null ? " " + ma + " ปี" : "") + ")"; });
+    const fl = fam.map((m) => { const ma = memAge(m); return esc(m.name || m.rel) + " (" + esc(isOth(m.rel) && m.relOther ? m.relOther : m.rel) + (ma != null ? " " + ma + " ปี" : "") + ")"; });
     const want = catNow(kn.want);
     return (out.length ? '<p class="pf-facts"><b>ข้อมูลส่วนตัว:</b> ' + out.join(" · ") + "</p>" : "") + (fl.length ? '<p class="pf-facts"><b>ครอบครัว:</b> ' + fl.join(" · ") + "</p>" : "") +
       (want.length ? '<p class="pf-facts"><b>สนใจผลิตภัณฑ์:</b> ' + want.map(esc).join(", ") + "</p>" : "");
@@ -7680,7 +7787,7 @@ window.addEventListener("error", function (e) {
     const sold = (p.policies || []).length ? p.policies : os.filter((o) => o.reply === "yes");
     const sum = (list) => list.reduce((a, o) => a + (+o.premium || 0), 0);
     const row = (r) => { const x = os.filter((o) => o.round === r), why = Array.from(new Set(x.flatMap((o) => o.why || []))); return '<div class="of-sum-r"><div class="of-sum-h"><b>เสนอครั้งที่ ' + r + '</b><span class="muted">' + thDate(x[0].date) + "</span><b class=\"num\">" + baht0(sum(x)) + '<small>/ปี</small></b></div>' +
-      '<div class="of-sum-l">' + x.map((o) => '<span>' + esc(o.plan || catName(o.cat)) + ' <small class="muted">' + (o.plan ? catName(o.cat) : "") + (o.sum ? " · ทุน " + baht0(o.sum) : "") + "</small> · " + baht0(o.premium) + ' <span class="chip ' + REPLY[o.reply || "think"][1] + '">' + REPLY[o.reply || "think"][0] + "</span></span>").join("") + "</div>" +
+      '<div class="of-sum-l">' + x.map((o) => '<span>' + esc(o.plan || catName(o.cat)) + ' <small class="muted">' + (o.plan ? catName(o.cat) : "") + (o.sum ? " · ทุน " + baht0(o.sum) : "") + "</small> · " + baht0(o.premium) + ' <span class="chip ' + (o.alt ? "plain" : REPLY[o.reply || "think"][1]) + '">' + (o.alt ? "ไม่ได้เลือก" : REPLY[o.reply || "think"][0]) + "</span></span>").join("") + "</div>" +
       (why.length ? '<p class="muted of-why">เหตุผล: ' + why.join(", ") + "</p>" : "") + "</div>"; };
     return '<section class="panel"><div class="panel-head"><div><div class="sec-tag">เสนอแล้ว ' + rounds.length + ' ครั้ง</div><h2>การเสนอขาย</h2></div></div>' + rounds.slice().reverse().map(row).join("") +
       (sold.length ? '<div class="of-sold"><span>ผลการขาย</span><b>' + sold.map((o) => esc(o.plan || catName(o.cat))).join(", ") + " · " + baht0(sum(sold)) + "/ปี</b></div>" : "") + "</section>";
@@ -7893,8 +8000,8 @@ window.addEventListener("error", function (e) {
       let extra = "";
       if (r.offers && r.offers.length && (r.nx === "presented" || r.nx === "again")) {
         const round = roundsOf(p) + 1;
-        r.offers.forEach((x) => offersOf(p).push({ id: nid("o"), round, date: todayISO, cat: x.cat, plan: x.plan, premium: x.premium, sum: x.sum || "", reply: x.reply || "think", why: (r.why || []).slice(), ...(x.pcat ? { pcat: x.pcat } : {}) })); // V336 · pcat: the product category of the new presentation form
-        extra = " · " + r.offers.map((x) => (x.plan || catName(x.cat)) + (x.premium ? " " + baht0(x.premium) + "/ปี" : "") + " (" + REPLY[x.reply || "think"][0] + ")").join(", ");
+        r.offers.forEach((x) => offersOf(p).push({ id: nid("o"), round, date: todayISO, cat: x.cat, plan: x.plan, premium: x.premium, sum: x.sum || "", reply: x.reply || "think", why: (r.why || []).slice(), ...(x.pcat ? { pcat: x.pcat } : {}), ...(x.alt ? { alt: true } : {}) })); // V364 · alt: a plan offered beside the one agreed (shown "ไม่ได้เลือก") // V336 · pcat: the product category of the new presentation form
+        extra = " · " + r.offers.map((x) => (x.plan || catName(x.cat)) + (x.premium ? " " + baht0(x.premium) + "/ปี" : "") + " (" + (x.alt ? "ไม่ได้เลือก" : REPLY[x.reply || "think"][0]) + ")").join(", ");
         if (r.offers.some((x) => x.reply === "yes") && p.stage < STG.APPLY && !r.holdApply) setStage(p, STG.APPLY, "ลูกค้าตกลง"); // V256 · V332 r.holdApply: the name stays at เสนอขาย until the quotation number is in
         if (r.offers.some((x) => x.reply === "yes")) p.agreed = offersOf(p).filter((x) => x.round === round && x.reply === "yes")[0].id;
         else if ((r.nx === "presented" || r.sj) && r.offers.some((x) => x.reply === "think" || x.reply === "adjust")) addCallback(p, iso(addDays(TODAY, 3)), "ติดตามคำตอบหลังเสนอขาย");
@@ -8058,7 +8165,7 @@ window.addEventListener("error", function (e) {
   // one question per screen; "say" is the line the agent reads to the customer
   const NQ = {
     save: [
-      { f: "goal", say: "เก็บเงินไว้ใช้ทำอะไรคะ", o: [["edu", "การศึกษาลูก"], ["home", "ซื้อบ้าน / รถ"], ["reserve", "เงินสำรอง"], ["other", "อื่นๆ"]] },
+      { f: "goal", say: "เก็บเงินไว้ใช้ทำอะไรคะ", o: [["edu", "การศึกษาลูก"], ["home", "ซื้อบ้าน / รถ"], ["reserve", "เงินสำรอง"], ["other", "อื่น ๆ"]] },
       { f: "term", say: "อยากได้เงินก้อนนี้คืนเมื่อไรคะ", o: [["short", "ระยะสั้น", "ไม่เกิน 10 ปี"], ["mid", "ระยะกลาง", "10–15 ปี"], ["long", "ระยะยาว", "15 ปีขึ้นไป · เบี้ยต่อปีมักถูกกว่า"]] },
       { f: "budget", say: "งบที่สบายใจต่อเดือนประมาณเท่าไรคะ", o: [["b1", "ไม่เกิน 1,000"], ["b2", "1,000–3,000"], ["b3", "3,000–5,000"], ["b4", "5,000 ขึ้นไป"]] }
     ],
@@ -8095,7 +8202,7 @@ window.addEventListener("error", function (e) {
     const n = p.needs || {}, nm = pName(p).split(" ")[0], who = /^(พี่|น้อง|คุณ|ป้า|ลุง|เจ๊|น้า|อา)/.test(nm) ? nm : "คุณ" + nm, parts = [];
     if (!n.cats || !n.cats.length) return "";
     const sv = n.save || {}, hl = n.health || {}, rt = n.retire || {}, pr = n.protect || {};
-    if (n.cats.includes("save")) parts.push("อยากเก็บเงินก้อน" + (sv.goal ? "ไว้ใช้" + (sv.goal === "other" ? "" : label("save", "goal", sv.goal)) : "") + (sv.term ? " " + label("save", "term", sv.term) : "") + (sv.budget ? " งบประมาณ " + label("save", "budget", sv.budget) + " บาทต่อเดือน" : ""));
+    if (n.cats.includes("save")) parts.push("อยากเก็บเงินก้อน" + (sv.goal ? "ไว้ใช้" + (sv.goal === "other" ? (sv.goalOther ? " " + sv.goalOther : "") : label("save", "goal", sv.goal)) : "") + (sv.term ? " " + label("save", "term", sv.term) : "") + (sv.budget ? " งบประมาณ " + label("save", "budget", sv.budget) + " บาทต่อเดือน" : ""));
     if (n.cats.includes("health")) parts.push("ห่วงเรื่องค่ารักษา" + (hl.rights && hl.rights.length ? " ตอนนี้มี" + hl.rights.map((r) => label("health", "rights", r)).join(" และ ") : "") + (hl.tier ? " ไปรักษาที่" + hospName(hl.tier) : "") + (hl.style ? " ชอบแบบ" + label("health", "style", hl.style) : ""));
     if (n.cats.includes("retire")) parts.push("วางแผนเกษียณ" + (rt.age ? "ตอนอายุ " + rt.age : "") + (rt.monthly ? " อยากมีเงินใช้ " + label("retire", "monthly", rt.monthly) + " บาทต่อเดือน" : "") + (rt.tax === "yes" ? " และสนใจลดหย่อนภาษี" : ""));
     if (n.cats.includes("protect")) parts.push("อยากให้ครอบครัวมั่นคง" + (pr.dependents && pr.dependents.length && !pr.dependents.includes("none") ? " มี" + pr.dependents.map((x) => label("protect", "dependents", x)).join(" ") + "พึ่งพา" : "") + (pr.debts && pr.debts.length && !pr.debts.includes("none") ? " มีภาระผ่อน" + pr.debts.map((x) => label("protect", "debts", x)).join(" ") : "") + (pr.years ? " อยากให้มีเงินใช้ " + pr.years + " ปีถ้าขาดรายได้" : ""));
@@ -8109,7 +8216,7 @@ window.addEventListener("error", function (e) {
   function needs5(p) {
     const n = p.needs || {}, c = n.cats || [], sv = n.save || {}, hl = n.health || {}, rt = n.retire || {}, pr = n.protect || {}, lg = n.legacy || {}, g = n.gen || {};
     const goal = [], time = [], money = [];
-    if (c.includes("save")) { goal.push(sv.goal && sv.goal !== "other" ? label("save", "goal", sv.goal) : "เก็บเงินก้อน"); if (sv.term) time.push("เก็บเงิน " + label("save", "term", sv.term)); if (sv.budget) money.push("งบ " + label("save", "budget", sv.budget) + " บาท/เดือน"); }
+    if (c.includes("save")) { goal.push(sv.goal && sv.goal !== "other" ? label("save", "goal", sv.goal) : sv.goal === "other" && sv.goalOther ? "เก็บเงินไว้ " + sv.goalOther : "เก็บเงินก้อน"); if (sv.term) time.push("เก็บเงิน " + label("save", "term", sv.term)); if (sv.budget) money.push("งบ " + label("save", "budget", sv.budget) + " บาท/เดือน"); }
     if (c.includes("health")) { goal.push("ค่ารักษาพยาบาล"); const h = HOSP.find((x) => x.k === hl.tier); if (h) money.push("ค่าห้อง " + h.consider + " บาท/คืน"); }
     if (c.includes("retire")) { goal.push("เกษียณ"); if (rt.age) time.push("เกษียณอายุ " + rt.age + " ปี"); if (rt.monthly) money.push("ใช้หลังเกษียณ " + label("retire", "monthly", rt.monthly) + " บาท/เดือน"); }
     if (c.includes("protect")) { goal.push("ครอบครัวมั่นคง"); if (pr.years) time.push("ครอบครัวมีเงินใช้ " + pr.years + " ปี"); }
@@ -8174,6 +8281,7 @@ window.addEventListener("error", function (e) {
     return '<div class="nd-top">' + dots + '</div><div class="nd-cat">' + catName(st.cat) + '</div><p class="nd-say"><small>ถามว่า</small>“' + voice(q.say) + "”" + (q.multi ? ' <span class="muted">เลือกได้หลายข้อ</span>' : "") + '</p><div class="nd-grid">' +
       q.o.map(([v, t, s]) => opt(v, t, s, q.multi ? (cur || []).includes(v) : cur === v)).join("") + "</div>" +
       (q.f === "tier" ? '<p class="nd-note">' + HOSP_DATE + "</p>" : "") +
+      (!q.multi && cur === "other" ? othField("ndg:" + p.id, "รายละเอียด", (n[st.cat] || {})[q.f + "Other"], "เช่น ทุนเปิดร้าน") + '<button class="btn primary nd-next" type="button" data-nd="othnext">ถัดไป</button>' : "") + // V364
       '<div class="nd-row2">' + (q.multi ? '<button class="btn primary nd-next" type="button" data-nd="next">ถัดไป</button>' : "") + '<button class="btn ghost" type="button" data-nd="skip">ยังไม่แน่ใจ / ข้าม</button></div>' + foot;
   }
   function ndSummary(p) {
@@ -8197,9 +8305,10 @@ window.addEventListener("error", function (e) {
         else { arr = arr.filter((x) => x !== "none"); const i = arr.indexOf(v); i >= 0 ? arr.splice(i, 1) : arr.push(v); box[st.q.f] = arr; }
         save(); return draw();
       }
-      box[st.q.f] = v; n.confirmedAt = ""; save(); nd.i++; return draw();
+      box[st.q.f] = v; n.confirmedAt = ""; if (v !== "other") delete box[st.q.f + "Other"]; save(); if (v === "other") return draw(); nd.i++; return draw(); // V364 · "อื่น ๆ" waits for its words
     }
     const k = el.dataset.nd;
+    if (k === "othnext") { if (othNeed("ndg:" + p.id)) return; (n[st.cat] || (n[st.cat] = {}))[st.q.f + "Other"] = othVal("ndg:" + p.id); nd.i++; save(); return draw(); } // V364
     if (k === "next" || k === "skip") { nd.i++; save(); return draw(); }
     if (k === "back") { nd.i = Math.max(0, nd.i - 1); return draw(); }
     if (k === "restart") { nd.i = 0; return draw(); }
@@ -8265,7 +8374,7 @@ window.addEventListener("error", function (e) {
     sex: ["ชาย", "หญิง"],
     moto: ["ใช้", "ไม่ใช้"]
   };
-  KNOW_OPT.want = KNOW_OPT.have;
+  KNOW_OPT.want = KNOW_OPT.have.concat(["อื่น ๆ"]); // V364 · สิ่งที่สนใจ: + "อื่น ๆ" with its box
   // V356 · words saved before V356 are read as today's (nothing stored is rewritten until the agent changes it)
   const CAT_OLD = { "คุ้มครองชีวิตแบบตลอดชีพ": "คุ้มครองชีวิต", "คุ้มครองอุบัติเหตุ (PA)": "คุ้มครองอุบัติเหตุ", "เพื่อการเกษียณ": "เตรียมเกษียณ (บำนาญ)" };
   const catNow = (a) => Array.from(new Set((a || []).map((x) => CAT_OLD[x] || x)));
@@ -8376,10 +8485,10 @@ window.addEventListener("error", function (e) {
     const chip = (x) => '<button type="button" class="pf-chip" data-kn="marital" data-v="' + esc(x) + '" aria-pressed="' + (v === x) + '">' + x + "</button>";
     const kids = kidsOf(p), old60 = ms.filter((m) => (m.rel === "บิดา" || m.rel === "มารดา") && memAge(m) >= 60).length;
     return '<div class="kn-f kn-fam"><span class="lbl kn-famh">' + famIco + "ครอบครัว</span>" +
-      '<span class="lbl">สถานภาพ</span><div class="pf-chips">' + KNOW_OPT.marital.map(chip).join("") + "</div>" +
+      '<span class="lbl">สถานภาพ</span><div class="pf-chips">' + KNOW_OPT.marital.map(chip).join("") + "</div>" + (isOth(v) ? knOthField(p, "marital", "สถานภาพ", "เช่น แยกกันอยู่") : "") +
       '<span class="lbl">สมาชิกครอบครัว <small class="muted">(ไม่บังคับ)</small></span>' +
       (ms.length ? '<div class="fam-list">' + ms.map((m) => { const a = memAge(m);
-        return '<div class="fam-m"><span class="fam-av" aria-hidden="true">' + esc((m.rel || "?").slice(0, 1)) + '</span><div class="fam-t"><b>' + esc(m.name || "ไม่ระบุชื่อ") + " · " + esc(m.rel) + "</b><span>" + [m.sex, a != null ? a + " ปี" : ""].filter(Boolean).join(" · ") + "</span></div>" +
+        return '<div class="fam-m"><span class="fam-av" aria-hidden="true">' + esc((m.rel || "?").slice(0, 1)) + '</span><div class="fam-t"><b>' + esc(m.name || "ไม่ระบุชื่อ") + " · " + esc(isOth(m.rel) && m.relOther ? m.relOther : m.rel) + "</b><span>" + [m.sex, a != null ? a + " ปี" : ""].filter(Boolean).join(" · ") + "</span></div>" +
           (lock ? "" : '<button type="button" class="btn sm ghost fam-ed" data-kfam="' + m.id + '" aria-label="แก้ไข ' + esc(m.name || m.rel) + '">' + ico("edit") + "</button>") + "</div>"; }).join("") + "</div>" : "") +
       (lock ? "" : '<button type="button" class="fam-add" data-kfam="new">' + ico("plus") + "เพิ่มสมาชิก</button>") +
       (kids != null || old60 ? '<div class="fam-sum">' + (kids != null ? '<span class="chip info">' + (kids ? "มีบุตร " + kids + " คน" : "ไม่มีบุตร") + "</span>" : "") + (old60 ? '<span class="chip info">ผู้สูงอายุในครอบครัว ' + old60 + "</span>" : "") + "</div>" : "") +
@@ -8392,6 +8501,7 @@ window.addEventListener("error", function (e) {
     const a = memAge(m);
     openDialog(id ? "แก้ไขสมาชิกครอบครัว" : "เพิ่มสมาชิกครอบครัว", '<p class="dlg-sub">ของ ' + esc(pName(p)) + '</p><div class="form-grid fam-grid">' +
       '<fieldset class="full met-chips"><legend>ความสัมพันธ์</legend>' + rad("rel", FAM_REL, m.rel) + "</fieldset>" +
+      '<div class="field full oth-f" id="famRelOth"' + (isOth(m.rel) ? "" : " hidden") + '><label for="famRelOther">ระบุความสัมพันธ์ <span class="req" aria-hidden="true">*</span></label><input id="famRelOther" name="relOther" maxlength="60" autocomplete="off" required data-label="ความสัมพันธ์" placeholder="เช่น หลาน · ป้า · ลูกบุญธรรม" value="' + esc(m.relOther || "") + '"></div>' + // V364
       fld("ชื่อ", "name", '<input value="' + esc(m.name) + '" maxlength="40" autocomplete="off" placeholder="ชื่อเล่นหรือชื่อจริง ไม่ต้องใส่นามสกุล">') +
       '<fieldset class="met-chips"><legend>เพศ</legend>' + rad("sex", ["ชาย", "หญิง"], m.sex) + "</fieldset>" +
       '<div class="field full"><span class="lbl" id="kn_dob_l">วันเกิด <small class="muted">(ไม่บังคับ)</small></span>' + dobSel("fam", m.dob) + "</div>" +
@@ -8404,11 +8514,17 @@ window.addEventListener("error", function (e) {
         if ((d.fd || d.fm || d.fy) && !dob) { toast("เลือก วัน เดือน และปีเกิด ให้ครบ หรือเว้นว่างทั้งหมด"); return false; }
         const age = dob ? ageFromDob(dob) : d.age === "" ? "" : Math.max(0, Math.min(120, +d.age));
         const rec = { id: m.id || "fm" + Date.now().toString(36), rel, name: name.slice(0, 40), sex: d.sex || "", dob: dob || "", age };
+        if (isOth(rel)) rec.relOther = String(d.relOther || "").trim().slice(0, 60); // V364
         const i = ms.findIndex((x) => x.id === rec.id); if (i >= 0) ms[i] = rec; else ms.push(rec);
         knowOf(p).updated = todayISO; save(); setTimeout(() => { knowRedraw(p); knowFlash("fam"); }, 0); toast(i >= 0 ? "บันทึกการแก้ไขแล้ว" : "เพิ่ม " + name + " แล้ว"); },
       "บันทึก", id ? '<button class="btn danger-ghost" type="button" data-kfamdel="' + id + '">ลบสมาชิกคนนี้</button>' : "");
     dlgForm.classList.add("pol-dlg");
   }
+  // V364 · "อื่น ๆ" opens its box in the member form
+  document.addEventListener("change", (e) => {
+    if (!e.target.closest || !e.target.closest(".fam-grid") || e.target.name !== "rel") return;
+    const b = $("#famRelOth"); if (b) { b.hidden = !isOth(e.target.value); if (!b.hidden) { const i = $("#famRelOther"); if (i) i.focus(); } }
+  });
   // the age follows the birthday while it is being chosen in the member form
   document.addEventListener("change", (e) => {
     if (!e.target.closest || !e.target.closest(".fam-grid") || !/^f[dmy]$/.test(e.target.name || "")) return;
@@ -8441,7 +8557,7 @@ window.addEventListener("error", function (e) {
       const fromDob = knowOf(p).dob && ageFromDob(knowOf(p).dob) != null;
       if (fromDob) return '<div class="kn-f field"><label for="kn_page">' + KNOW_LBL[k] + '</label><div class="kn-agecalc" id="kn_page"><b>' + ageFromDob(knowOf(p).dob) + '</b><span>คำนวณจากวันเกิด</span></div></div>'; // V356
       return '<div class="kn-f field"><label for="kn_page">' + KNOW_LBL[k] + '</label><input id="kn_page" data-knt="page" type="number" inputmode="numeric" min="1" max="99" autocomplete="off" required aria-required="true"' + (err ? ' aria-invalid="true" aria-describedby="kn_page_err"' : "") + ' value="' + esc(p.age) + '">' + (err ? '<small class="sf-err" id="kn_page_err">กรอกอายุ (1–99 ปี) ก่อน จึงไปต่อได้</small>' : '<small class="muted">ไม่ทราบวันเกิด ใส่อายุเองได้</small>') + "</div>"; }
-    if (k === "pmet") return '<div class="kn-f field"><label for="kn_pmet">' + KNOW_LBL[k] + '</label><select id="kn_pmet" data-kns="pmet"><option value="">ไม่ระบุ</option>' + MET.map((m) => "<option" + (m === p.met ? " selected" : "") + ">" + m + "</option>").join("") + "</select></div>";
+    if (k === "pmet") return '<div class="kn-f field"><label for="kn_pmet">' + KNOW_LBL[k] + '</label><select id="kn_pmet" data-kns="pmet"><option value="">ไม่ระบุ</option>' + MET.map((m) => "<option" + (m === p.met ? " selected" : "") + ">" + m + "</option>").join("") + "</select>" + (isOth(p.met) ? "</div>" + knOthField(p, "pmet", "ช่องทางที่รู้จัก", "เช่น เพื่อนบ้าน") : "</div>"); // V364
     if (k === "pols") return polsField(p);
     if (k === "have") {
       const hl = knowVal(p, "hasLife"); if (!hl) return "";
@@ -8451,13 +8567,13 @@ window.addEventListener("error", function (e) {
     const v = knowVal(p, k), lbl = '<span class="lbl">' + KNOW_LBL[k] + "</span>";
     const chip = (x, on) => '<button type="button" class="pf-chip" data-kn="' + k + '" data-v="' + esc(x) + '" aria-pressed="' + on + '">' + x + "</button>";
     if (KNOW_OPT[k]) { const old = (KNOW_MULTI.includes(k) ? v : [v]).filter((x) => x && !KNOW_OPT[k].includes(x)); // V356 · a value saved before the options changed stays visible
-      return '<div class="kn-f">' + lbl + (KNOW_MULTI.includes(k) ? ' <small class="muted">เลือกได้หลายข้อ</small>' : "") + '<div class="pf-chips">' + KNOW_OPT[k].map((x) => chip(x, KNOW_MULTI.includes(k) ? v.includes(x) : v === x)).join("") + old.map((x) => chip(x, true).replace("</button>", ' <small class="kn-oldv">ค่าเดิม</small></button>')).join("") + "</div>" + (old.length && k === "income" ? '<small class="muted">ช่วงรายได้เปลี่ยนแล้ว · แตะช่วงใหม่ที่ตรงที่สุด</small>' : "") + "</div>"; }
+      return '<div class="kn-f">' + lbl + (KNOW_MULTI.includes(k) ? ' <small class="muted">เลือกได้หลายข้อ</small>' : "") + '<div class="pf-chips">' + KNOW_OPT[k].map((x) => chip(x, KNOW_MULTI.includes(k) ? v.includes(x) : v === x)).join("") + old.map((x) => chip(x, true).replace("</button>", ' <small class="kn-oldv">ค่าเดิม</small></button>')).join("") + "</div>" + (old.length && k === "income" ? '<small class="muted">ช่วงรายได้เปลี่ยนแล้ว · แตะช่วงใหม่ที่ตรงที่สุด</small>' : "") + (KNOW_OPT[k].some(isOth) && knOthOn(v) ? knOthField(p, k, KNOW_LBL[k] || "", "พิมพ์รายละเอียด") : "") + "</div>"; }
     if (k === "special") return '<div class="kn-f field"><label for="kn_special">บันทึกเพิ่มเติม</label><textarea id="kn_special" data-knt="special" rows="2" placeholder="เช่น อยากมีเงินก้อนให้ลูกเรียนต่อ">' + esc(v) + '</textarea><small class="muted kn-warn">ไม่ต้องบันทึกข้อมูลสุขภาพหรือโรคประจำตัว</small></div>';
     if (k === "prov") return '<div class="kn-f field"><label for="kn_prov">' + KNOW_LBL[k] + '</label><select id="kn_prov" data-kns="prov"><option value="">เลือกจังหวัด</option>' + PROVINCES.map((o) => "<option" + (o === v ? " selected" : "") + ">" + o + "</option>").join("") + "</select></div>";
     if (k === "occGroup") return '<div class="kn-f field"><label for="kn_occGroup">' + KNOW_LBL[k] + '</label><select id="kn_occGroup" data-kns="occGroup"><option value="">เลือกกลุ่มอาชีพ</option>' + Object.keys(OCC).map((g) => "<option" + (g === v ? " selected" : "") + ">" + g + "</option>").join("") + "</select></div>";
     if (k === "occ") { const g = knowVal(p, "occGroup"), list = OCC[g] || [];
-      return '<div class="kn-f field"><label for="kn_occ">' + KNOW_LBL[k] + '</label><select id="kn_occ" data-kns="occ"' + (g ? "" : " disabled") + '><option value="">' + (g ? "เลือกอาชีพ" : "เลือกกลุ่มอาชีพก่อน") + "</option>" + list.map((o) => "<option" + (o === v ? " selected" : "") + ">" + o + "</option>").join("") + "</select>" + (p.job && !v ? '<small class="muted">ที่บันทึกไว้: ' + esc(p.job) + "</small>" : "") + "</div>"; }
-    if (k === "title") return '<div class="kn-f field"><label for="kn_title">' + KNOW_LBL[k] + '</label><select id="kn_title" data-kns="title"><option value="">เลือก</option>' + KNOW_OPT.title.map((o) => "<option" + (o === v ? " selected" : "") + ">" + o + "</option>").join("") + "</select></div>";
+      return '<div class="kn-f field"><label for="kn_occ">' + KNOW_LBL[k] + '</label><select id="kn_occ" data-kns="occ"' + (g ? "" : " disabled") + '><option value="">' + (g ? "เลือกอาชีพ" : "เลือกกลุ่มอาชีพก่อน") + "</option>" + list.map((o) => "<option" + (o === v ? " selected" : "") + ">" + o + "</option>").join("") + "</select>" + (p.job && !v ? '<small class="muted">ที่บันทึกไว้: ' + esc(p.job) + "</small>" : "") + (isOth(v) ? knOthField(p, "occ", "อาชีพ", "เช่น นักบัญชีอิสระ") : "") + "</div>"; } // V364
+    if (k === "title") return '<div class="kn-f field"><label for="kn_title">' + KNOW_LBL[k] + '</label><select id="kn_title" data-kns="title"><option value="">เลือก</option>' + KNOW_OPT.title.map((o) => "<option" + (o === v ? " selected" : "") + ">" + o + "</option>").join("") + "</select></div>" + (isOth(v) ? knOthField(p, "title", "คำนำหน้า", "เช่น ดร. · ว่าที่ ร.ต.") : ""); // V364
     if (k === "dob") return '<div class="kn-f field kn-dobf"><span class="lbl" id="kn_dob_l">' + KNOW_LBL[k] + ' <small class="muted">(ไม่บังคับ)</small></span>' + dobSel("kdob", knowOf(p).dob, dobDraft.id === p.id ? dobDraft : null) +
       '<small class="muted">ใส่วันเกิดแล้ว ระบบคำนวณอายุให้เอง' + (knowOf(p).dob ? ' · <button type="button" class="linkbtn" data-kdobclr="1">ล้างวันเกิด</button>' : "") + "</small></div>"; // V356 · วัน / เดือน / ปี พ.ศ.
     if (k === "fam") return famField(p);
@@ -8526,8 +8642,21 @@ window.addEventListener("error", function (e) {
     const hiInc = ["300,001–600,000", "มากกว่า 600,000", "300,001–500,000", "500,001–1,000,000", "1,000,001–3,000,000", "3,000,001–5,000,000", "มากกว่า 5,000,000"].includes(v("income")) || ["30,001–60,000", "60,001–100,000", "มากกว่า 100,000"].includes(v("finInc"));
     if (hiInc) out.push(["tax", "ใช้สิทธิ์ลดหย่อนภาษี", ["รายได้ " + (v("income") ? v("income") + " บาท/ปี" : v("finInc") + " บาท/เดือน"), TODAY.getMonth() >= 8 ? "ใกล้สิ้นปี" : ""].filter(Boolean).join(" · ")]);
     if ((v("occGroup") === "ช่าง / แรงงาน / ขับรถ" || v("moto") === "ใช้") && !pt("อุบัติเหตุ") && !has("have", "คุ้มครองอุบัติเหตุ")) out.push(["acc", "คุ้มครองอุบัติเหตุ", [v("occGroup") === "ช่าง / แรงงาน / ขับรถ" ? "อาชีพ" + (v("occ") || "ช่าง / แรงงาน / ขับรถ") : "ขับขี่รถจักรยานยนต์", "ยังไม่มีประกันอุบัติเหตุ"].join(" · ")]);
+    lwRecs(p, out, age); // V364 · the 4 life accounts done with the prospect add their reason (and the account to grow comes first)
     if (has("saving", "ยังไม่มี") && (v("finInc") || v("income")) && v("finExp")) out.push(["save", "เริ่มออมอย่างสม่ำเสมอ", (v("income") ? "รายได้ " + v("income") + " บาท/ปี" : "รายได้ " + v("finInc") + " บาท/เดือน") + " · รายจ่าย " + v("finExp") + " บาท/เดือน · ยังไม่มีการออม"]);
-    return out.slice(0, 5);
+    return out.sort((a, b) => (a[4] == null ? 99 : a[4]) - (b[4] == null ? 99 : b[4])).slice(0, 5);
+  }
+  // V364 · กายฟิต low → health · เงินพร้อม low → saving (under 35) or retirement · ความสัมพันธ์ดี / ใจสมดุล low → family income cover
+  // an account counts as low under 3 (เริ่มรั่วไหล or lower), or under 6 when it is the one to grow first; x[3] marks the reason as from the survey, x[4] its score (lowest first)
+  function lwRecs(p, out, age) {
+    const sc = p.lws && p.lws.sc; if (!sc) return;
+    const grow = p.lws.level && p.lws.level !== "ชีวิตสมดุล" ? p.lws.low || [] : []; // the account(s) to grow first, when life is out of balance
+    const add = (key, title, k) => { const v = sc[k]; if (v == null || (v >= 3 && !(grow.includes(k) && v < 6))) return;
+      const why = lcAcc(k).t + " " + (v > 0 ? "+" + v : v < 0 ? "−" + Math.abs(v) : "0") + " (" + lcLevel(v)[0] + ")", ex = out.find((x) => x[0] === key);
+      if (ex) { ex[2] = why + (ex[2] ? " · " + ex[2] : ""); ex[3] = true; ex[4] = Math.min(ex[4] == null ? 99 : ex[4], v); } else out.push([key, title, why, true, v]); };
+    add("health", "เพิ่มความคุ้มครองสุขภาพ", "body");
+    if (age && age < 35) add("save", "เริ่มออมอย่างสม่ำเสมอ", "money"); else add("retire", "เริ่มวางแผนเกษียณ", "money");
+    const rel = ["bond", "mind"].filter((k) => sc[k] != null).sort((a, b) => sc[a] - sc[b])[0]; if (rel) add("fam", "คุ้มครองรายได้ครอบครัว", rel);
   }
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-kpol]"), dl = e.target.closest("[data-kpoldel]"); if (!a && !dl) return;
@@ -8609,8 +8738,11 @@ window.addEventListener("error", function (e) {
     toast("บันทึกความต้องการแล้ว · " + pName(p) + " เข้าสู่ขั้นวิเคราะห์ข้อมูล");
   }
   function knowSet(p, k, v) {
+    if (k === "pmet" && !isOth(v) && knowOf(p).oth) delete knowOf(p).oth.pmet; // V364
     if (P_KEYS[k]) { if (k === "ptemp") p.temp = TEMP_BY_LBL[v] || p.temp; else if (k === "pname") { if (String(v).trim()) p.name = String(v).trim(); } else if (k === "page") p.age = +v || ""; else p[P_KEYS[k]] = v; save(); return; }
-    const kn = knowOf(p); kn[k] = v; if (k === "occGroup") kn.occ = ""; kn.updated = todayISO; save(); }
+    const kn = knowOf(p); kn[k] = v; if (k === "occGroup") kn.occ = ""; kn.updated = todayISO;
+    if (kn.oth) { if (!knOthOn(v)) delete kn.oth[k]; if (k === "occGroup") delete kn.oth.occ; } // V364 · the words go with "อื่น ๆ"
+    save(); }
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-kn]"); if (!b) return;
     const p = findP(personId); if (!p || masked(p)) return;
@@ -8632,6 +8764,13 @@ window.addEventListener("error", function (e) {
     else scrollToConv();
   });
   let knowTimer = null;
+  document.addEventListener("input", (e) => { // V364 · the words of "อื่น ๆ" on the prospect data form
+    const k = e.target.dataset && e.target.dataset.knoth; if (!k) return;
+    const p = findP(personId); if (!p || masked(p)) return;
+    const kn = knowOf(p); kn.oth = kn.oth || {}; kn.oth[k] = e.target.value.trim().slice(0, 60);
+    const w = e.target.closest(".oth-f"); if (w && kn.oth[k]) { w.classList.remove("bad"); const m = w.querySelector(".oth-err"); if (m) m.remove(); e.target.removeAttribute("aria-invalid"); }
+    clearTimeout(knowTimer); knowTimer = setTimeout(() => { kn.updated = todayISO; save(); }, 400);
+  });
   document.addEventListener("input", (e) => {
     const k = e.target.dataset && e.target.dataset.knt; if (!k) return;
     const p = findP(personId); if (!p || masked(p)) return;
@@ -8736,6 +8875,31 @@ window.addEventListener("error", function (e) {
     const step = p.listed ? "รายชื่อ" : isEnded(p) ? "ปิดโอกาสการขาย" : STAGES[p.stage].label, n = p.listed ? 1 : p.stage + 2;
     return '<div class="pg-ctx"><span class="pg-who">' + esc(p.name) + '</span><span class="chip info">ขั้นที่ ' + n + " · " + step + "</span></div>";
   }
+  /* V364 · every "อื่น ๆ" choice has a box to say what it is (required while "อื่น ๆ" is chosen, up to 60 letters) ·
+     OTH keeps what is typed until the form is saved (key = what + whose); othNeed() stops the save with a red line under the box */
+  const OTH = {};
+  const isOth = (v) => /^อื่น ?ๆ/.test(String(v || ""));
+  function othField(key, label, val, ph) {
+    const v = OTH[key] != null ? OTH[key] : (val || ""); if (OTH[key] == null && val) OTH[key] = val;
+    return '<div class="field oth-f"><label for="oth_' + esc(key) + '">ระบุ' + label + ' <span class="req" aria-hidden="true">*</span></label><input id="oth_' + esc(key) + '" data-oth="' + esc(key) + '" maxlength="60" autocomplete="off" value="' + esc(v) + '" placeholder="' + esc(ph || "พิมพ์รายละเอียด") + '"></div>';
+  }
+  const othVal = (key) => String(OTH[key] || "").trim().slice(0, 60);
+  function othMark(i) {
+    if (i) { const w = i.closest(".oth-f"); if (w) { w.classList.add("bad"); if (!w.querySelector(".oth-err")) w.insertAdjacentHTML("beforeend", '<small class="oth-err" role="alert">กรุณาระบุรายละเอียด</small>'); } i.setAttribute("aria-invalid", "true"); i.scrollIntoView({ block: "center" }); i.focus({ preventScroll: true }); }
+    toast("กรุณาระบุรายละเอียดของ “อื่น ๆ”"); return true;
+  }
+  function othNeed(key) { return othVal(key) ? false : othMark(document.getElementById("oth_" + key)); }
+  // the prospect data form saves as it is typed: the words of "อื่น ๆ" live in know.oth[field]
+  const knOthOn = (v) => (Array.isArray(v) ? v.some(isOth) : isOth(v));
+  const knOth = (p, k) => (((knowOf(p).oth) || {})[k]) || "";
+  const knOthField = (p, k, label, ph) => '<div class="field oth-f kn-oth"><label for="knoth_' + k + '">ระบุ' + label + ' <span class="req" aria-hidden="true">*</span></label><input id="knoth_' + k + '" data-knoth="' + k + '" maxlength="60" autocomplete="off" value="' + esc(knOth(p, k)) + '" placeholder="' + esc(ph || "พิมพ์รายละเอียด") + '"' + (masked(p) ? " disabled" : "") + "></div>";
+  // shown elsewhere as the words typed ("อื่น ๆ: …")
+  const knShow = (p, k, v) => (isOth(v) && knOth(p, k) ? "อื่น ๆ: " + knOth(p, k) : v);
+  document.addEventListener("input", (e) => {
+    const k = e.target.dataset && e.target.dataset.oth; if (k == null) return;
+    OTH[k] = e.target.value; const w = e.target.closest(".oth-f");
+    if (w && e.target.value.trim()) { w.classList.remove("bad"); const m = w.querySelector(".oth-err"); if (m) m.remove(); e.target.removeAttribute("aria-invalid"); }
+  });
   function openDialog(title, html, onSubmit, submitLabel, extraBtns) {
     dlg.classList.remove("sheet");
     const asPage = !isConfirm(title); dlg.classList.toggle("as-page", asPage);
@@ -8982,7 +9146,7 @@ window.addEventListener("error", function (e) {
     return msg + '<p class="cv-q">คุยเรื่องอะไร <small>เลือกได้หลายข้อ</small></p><div class="pf-chips">' +
       AF_TOPICS.filter(([k]) => k !== "deliver" || (pol && !pol.delivered)).map(([k, l]) => '<button type="button" class="pf-chip" data-aft="' + k + '" aria-pressed="' + on(k) + '">' + l + "</button>").join("") + "</div>" +
       (on("ref") ? '<p class="cv-q cf-sub">ได้รายชื่อกี่คน <small>บันทึกชื่อในขั้นถัดไป</small></p><div class="pf-chips">' + [0, 1, 2, 3, 4, 5].map((n) => '<button type="button" class="pf-chip" data-afn="' + n + '" aria-pressed="' + (af.n === n) + '">' + (n ? n + " คน" : "ยังไม่ได้") + "</button>").join("") + "</div>" : "") +
-      (on("deliver") ? '<p class="cv-q cf-sub">ส่งมอบทางไหน</p><div class="pf-chips">' + DELIVER_CH.map((t) => '<button type="button" class="pf-chip" data-afch="' + esc(t) + '" aria-pressed="' + (af.deliverCh === t) + '">' + t + "</button>").join("") + "</div>" +
+      (on("deliver") ? '<p class="cv-q cf-sub">ส่งมอบทางไหน</p><div class="pf-chips">' + DELIVER_CH.map((t) => '<button type="button" class="pf-chip" data-afch="' + esc(t) + '" aria-pressed="' + (af.deliverCh === t) + '">' + t + "</button>").join("") + "</div>" + (isOth(af.deliverCh) ? othField("dch:" + af.p.id, "ช่องทางส่งมอบ", "", "เช่น ฝากไว้ที่สาขา") : "") +
         '<label class="rv-opt"><input type="checkbox" id="afRemind"' + (af.remind === false ? "" : " checked") + '><span><b>ใส่เตือนครบรอบในปฏิทิน</b><small>ระบบเตือนล่วงหน้า ' + REVIEW_DAYS + " วันก่อนครบรอบทบทวนกรมธรรม์ทุกปี</small></span></label>" : "") +
       (on("more") ? '<p class="muted ct-note">หลังบันทึก ระบบจะเปิดตัวช่วยความต้องการ เพื่อคุยเรื่องความคุ้มครองที่ลูกค้าสนใจ</p>' : "") +
       (on("service") ? '<p class="muted ct-note">เรื่องเคลมและบริการ แนะนำให้ลูกค้าติดต่อช่องทางของบริษัท · จดสั้นๆ ได้ด้านล่าง ไม่ต้องใส่ข้อมูลสุขภาพ</p>' : "") +
@@ -8990,13 +9154,15 @@ window.addEventListener("error", function (e) {
       '<div class="step-nav eq"><button class="btn" type="button" data-af="back">ย้อนกลับ</button><button class="btn after-btn" type="button" data-af="save"' + (af.topics.length ? "" : " disabled") + ">บันทึก</button></div>";
   }
   function afSave(kind) {
-    const p = af.p, t = af.task, note = cleanNote(($("#afNote") || {}).value || ""); tcDraft.set("af:" + p.id, "");
+    const p = af.p, t = af.task;
+    if (kind !== "noanswer" && kind !== "callback" && af.topics.includes("deliver") && isOth(af.deliverCh) && othNeed("dch:" + p.id)) return; // V364
+    const note = cleanNote(($("#afNote") || {}).value || ""); tcDraft.set("af:" + p.id, "");
     let label;
     if (kind === "noanswer") { label = NO_REPLY; p.noAnswer = (p.noAnswer || 0) + 1; }
     else if (kind === "callback") { const d = ($("#afDate") || {}).value || iso(addDays(TODAY, 1)); addCallback(p, d, "ลูกค้าขอให้ติดต่อกลับ"); label = CALL_BACK; }
     else {
       const names = af.topics.map((k) => AF_TOPICS.find((x) => x[0] === k)[1]);
-      if (af.topics.includes("deliver")) { const pol = polLast(p); if (pol) { pol.delivered = todayISO; if (af.deliverCh) pol.deliverCh = af.deliverCh; } const rm = $("#afRemind"); if (rm && !rm.checked) p.remind = false; else delete p.remind; } // V305
+      if (af.topics.includes("deliver")) { const pol = polLast(p); if (pol) { pol.delivered = todayISO; if (af.deliverCh) pol.deliverCh = isOth(af.deliverCh) ? "อื่น ๆ: " + othVal("dch:" + p.id) : af.deliverCh; } const rm = $("#afRemind"); if (rm && !rm.checked) p.remind = false; else delete p.remind; } // V305
       if (af.topics.includes("ref")) { p.refAsked = todayISO; p.refAsks = (p.refAsks || 0) + 1; }
       label = "หลังการขาย · " + names.join(", ") + (af.topics.includes("ref") ? " (ได้ " + af.n + " คน)" : "");
       p.noAnswer = 0;
@@ -9074,22 +9240,24 @@ window.addEventListener("error", function (e) {
       : st.ans === "later" ? ['<button class="btn sf-go sf-later" type="button" data-sf="save">บันทึก</button>', "พักไว้ 1 เดือน"]
       : ['<button class="btn danger sf-go" type="button" data-sf="save"' + (st.why ? "" : " disabled") + ">ยืนยันปฏิเสธ</button>", "ปิดโอกาสขาย · ระบบลบรายชื่อเองหลัง " + DECLINE_KEEP + " วัน"];
     return sfPath(0, st.ans === "yes") + '<section class="panel sf-panel"><div class="sf-cols"><div class="sf-col">' +
-      '<div class="sf-q"><p class="sf-qt">1. เรื่องที่สนใจ</p><p class="muted sf-hint">เลือกได้หลายข้อ จากเรื่องที่พูดคุยกัน</p><div class="pf-chips">' + SF_TOPICS.map((x) => '<button type="button" class="pf-chip" data-sf="want" data-v="' + esc(x) + '" aria-pressed="' + st.want.includes(x) + '">' + x + "</button>").join("") + "</div></div>" +
+      '<div class="sf-q"><p class="sf-qt">1. เรื่องที่สนใจ</p><p class="muted sf-hint">เลือกได้หลายข้อ จากเรื่องที่พูดคุยกัน</p><div class="pf-chips">' + SF_TOPICS.map((x) => '<button type="button" class="pf-chip" data-sf="want" data-v="' + esc(x) + '" aria-pressed="' + st.want.includes(x) + '">' + x + "</button>").join("") + "</div>" + (st.want.some(isOth) ? othField("top:" + p.id, "เรื่องที่สนใจ", p.topicOther, "เช่น รถยนต์ · สัตว์เลี้ยง") : "") + "</div>" +
       '<div class="sf-q"><p class="sf-qt">2. โอกาสในการเข้าพบ</p><div class="sf-row3">' + Object.keys(CHANCE).map((k) => sfOpt("chance", k, CHANCE[k], "", st.chance === k)).join("") + "</div></div></div>" +
       '<div class="sf-col"><div class="sf-q" id="sfAns"><p class="sf-qt">3. ความสนใจคุยต่อ</p><div class="sf-row3 sf-ans3">' + SF_ANS.map(([k, t, s]) => sfOpt("ans", k, t, s, st.ans === k)).join("") + "</div></div>" +
-      (no ? '<div class="sf-q" id="sfWhy"><p class="sf-qt">เหตุผล <small class="muted">ติ๊ก 1 ข้อ</small></p><div class="sf-row2">' + SF_WHY.map((x) => sfOpt("why", esc(x), x, "", st.why === x)).join("") + "</div></div>" : "") +
+      (no ? '<div class="sf-q" id="sfWhy"><p class="sf-qt">เหตุผล <small class="muted">ติ๊ก 1 ข้อ</small></p><div class="sf-row2">' + SF_WHY.map((x) => sfOpt("why", esc(x), x, "", st.why === x)).join("") + "</div>" + (isOth(st.why) ? othField("why:" + p.id, "เหตุผล", "", "เช่น ย้ายไปต่างประเทศ") : "") + "</div>" : "") +
       "</div></div>" + (btn[1] ? '<p class="sf-note' + (no ? " warn" : "") + '" id="sfState">' + btn[1] + "</p>" : "") + '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-act="greetBack">ย้อนกลับ</button>' + btn[0] + "</div></section>";
   }
   // V325 · the header of this form is only the name with its contact icons and the pencil: no back button, no history button, no "รายชื่อ" chip
   function sfListPage(p) { return '<div class="sf-hd"><div id="ppHd">' + hdHtml(p, false, "") + "</div>" + coInfo(p) + svLink(p) + "</div>" + '<div class="home pp"><div id="sfBox" data-sfk="list">' + sfListInner(p) + "</div></div>"; }
   function sfListSave(p) {
     const st = sfListState(p); if (st.busy || !st.ans || (st.ans === "no" && !st.why) || masked(p)) return;
+    if (st.want.some(isOth) && othNeed("top:" + p.id)) return; // V364 · "อื่น ๆ" needs its words
+    if (st.ans === "no" && isOth(st.why) && othNeed("why:" + p.id)) return;
     st.busy = true;
     const snap = JSON.stringify(S), task = tcPage && tcPage.p === p ? tcPage.task : null; let ok = true;
     try {
-      p.topics = st.want.slice();
+      p.topics = st.want.slice(); if (st.want.some(isOth)) p.topicOther = othVal("top:" + p.id); else delete p.topicOther;
       // the same rules as every contact record: interested → ผู้มุ่งหวัง · not now → rests 1 month (3 in a row = declined) · no → declined
-      recordContact(p, { meet: false, reach: "talked", out: st.ans, nx: st.ans === "yes" ? "keep" : "", picks: st.ans === "no" ? [st.why] : [], note: "", date: iso(addDays(TODAY, 1)), time: "10:00", months: 1, offers: [], why: [], pick: "", chance: st.chance, early: true, policy: null, journey: false }, task);
+      recordContact(p, { meet: false, reach: "talked", out: st.ans, nx: st.ans === "yes" ? "keep" : "", picks: st.ans === "no" ? [st.why] : [], note: st.ans === "no" && isOth(st.why) ? "เหตุผลที่ปฏิเสธ: " + othVal("why:" + p.id) : "", date: iso(addDays(TODAY, 1)), time: "10:00", months: 1, offers: [], why: [], pick: "", chance: st.chance, early: true, policy: null, journey: false }, task);
       if (st.chance) p.chance = st.chance;
       p.lastTalk = todayISO; if (st.ans === "yes") { p.interest = "yes"; p.lastResult = "สนใจพูดคุยต่อ"; }
       // today's contact tasks for this name are done; a talk happened
@@ -9152,7 +9320,7 @@ window.addEventListener("error", function (e) {
     const fields = (ks) => '<div class="sf-fields">' + ks.map((k) => k === "pols" ? sfPolsField(p) : knowField(p, k)).join("") + "</div>";
     const body = g === "g1" ? fields(keys) +
         '<div class="kn-f field"><label for="kn_pnote">บันทึกเพิ่มเติม</label><textarea id="kn_pnote" data-knt="pnote" rows="2">' + esc(p.note || "") + '</textarea><small class="muted kn-warn">ไม่ต้องบันทึกข้อมูลสุขภาพหรือโรคประจำตัว</small></div>'
-      : (g === "g2" && (p.topics || []).length ? '<p class="sf-topics">ความสนใจจากการคุย: <b>' + p.topics.map(esc).join(" · ") + "</b></p>" : "") + fields(keys);
+      : (g === "g2" ? lwFormCard(p) : "") + (g === "g2" && (p.topics || []).length ? '<p class="sf-topics">ความสนใจจากการคุย: <b>' + p.topics.map(esc).join(" · ") + "</b></p>" : "") + fields(keys); // V364 · บัญชีชีวิตดี 4 ด้าน on top of part 2
     return sfPath(1, sfKn.tab === 2) + (sfKn.fresh ? '<p class="sf-ok" role="status"><b>เพิ่มเป็นผู้มุ่งหวังแล้ว</b>' + (p.chance ? " · โอกาสในการเข้าพบ: " + CHANCE[p.chance] : "") + "</p>" : "") + sfKnTabs(p) +
       '<section class="panel know sf-panel sf-kn" id="sfKnSec"><div class="panel-head"><div><h2>' + (sfKn.tab + 1) + ". " + t + '</h2></div></div><div class="kn-body">' + body + "</div>" +
       '<div id="sfKnFoot">' + sfKnFoot(p) + "</div></section>";
@@ -9218,17 +9386,17 @@ window.addEventListener("error", function (e) {
   function sfAnOpen(p, keepBack) {
     if (current !== "greet") { greetBack = current; greetY = window.scrollY; }
     greetId = p.id; personId = p.id; greetHist = false; tc = null; tcPage = null; cfPage = null; cfDlg = null; sfL = null; sfKn = null; if (dlg.open) dlg.close();
-    recMode = "an"; sfAn = { id: p.id, show: true }; // V334 · the results show straight away (no "ดูผลการแนะนำ" button)
+    recMode = "an"; sfAn = { id: p.id, show: true }; poNeed = null; // V364 · the options start at the first need // V334 · the results show straight away (no "ดูผลการแนะนำ" button)
     go("greet"); window.scrollTo(0, 0);
   }
   function sfAnPage(p) {
     const rs = recList(p);
-    const card = '<div class="rc-card"><div class="rc-h"><span class="rc-ic">' + REC_BULB + '</span><div><b>1. ผลการแนะนำจากระบบ</b><span class="muted">ระบบช่วยวิเคราะห์จากความต้องการและข้อมูลประกอบการวางแผนล่าสุด</span>' + (rs.length ? '<span class="rc-cnt">พบ ' + rs.length + " เรื่องที่ควรคุย</span>" : "") + "</div></div>" +
+    const card = '<div class="rc-card"><div class="rc-h"><span class="rc-ic">' + REC_BULB + '</span><div><b>1. ผลการแนะนำจากระบบ</b><span class="muted">ระบบช่วยวิเคราะห์จากความต้องการและข้อมูลประกอบการวางแผนล่าสุด' + (p.lws && p.lws.sc ? ' <b class="rc-lwnote">และบัญชีชีวิตดี 4 ด้าน</b>' : "") + "</span>" + (rs.length ? '<span class="rc-cnt">พบ ' + rs.length + " เรื่องที่ควรคุย</span>" : "") + "</div></div>" +
       "</div>";
-    const list = !sfAn.show ? "" : rs.length ? '<div class="kn-recs" id="sfRecs">' + rs.map(([i, t, d]) => '<div class="kn-r"><span class="kn-ri" aria-hidden="true"><svg viewBox="0 0 24 24">' + REC_ICO[i] + '</svg></span><div><b>' + t + '</b><span class="muted">' + esc(d) + "</span></div></div>").join("") + "</div>"
+    const list = !sfAn.show ? "" : rs.length ? '<div class="kn-recs" id="sfRecs">' + rs.map(([i, t, d, lw]) => '<div class="kn-r"><span class="kn-ri" aria-hidden="true"><svg viewBox="0 0 24 24">' + REC_ICO[i] + '</svg></span><div><b>' + t + (lw ? '<em class="rc-lw">4 บัญชีชีวิต</em>' : "") + '</b><span class="muted">' + esc(d) + "</span></div></div>").join("") + "</div>"
       : '<p class="muted sf-note" id="sfRecs">ข้อมูลยังไม่พอให้ระบบแนะนำ · กลับไปเพิ่มข้อมูลผู้มุ่งหวังได้</p>';
     return '<div class="sf-hd"><div id="ppHd">' + hdHtml(p, false, "") + "</div>" + coInfo(p) + svLink(p) + "</div>" + '<div class="home pp"><div id="sfBox" data-sfk="an">' + sfPath(2, false) +
-      '<section class="panel sf-panel sf-an">' + card + list + '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-sf="anback">ย้อนกลับ</button><button class="btn primary sf-go" type="button" data-sf="ango">ถัดไป</button></div></section></div></div>';
+      '<section class="panel sf-panel sf-an">' + card + list + (sfAn.show ? poSection(p, rs) : "") + '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-sf="anback">ย้อนกลับ</button><button class="btn primary sf-go" type="button" data-sf="ango">' + ((sfAn.pick || []).length ? "นำเสนอ " + sfAn.pick.length + " แผน" : "ถัดไป") + "</button></div></section></div></div>"; // V364 · ทางเลือกผลิตภัณฑ์
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-sf]"); if (!b || current !== "greet") return;
@@ -9248,13 +9416,17 @@ window.addEventListener("error", function (e) {
     if (box.dataset.sfk === "an") {
       if (k === "anback") { sfAn = null; recMode = "tc"; return leaveGreet(); }
       // ถัดไป → ขั้นเสนอขาย: its form "บันทึกผลการเสนอขาย" (the stage-4 form, kept until that stage is redesigned)
-      if (k === "ango") { sfAn = null; return sfPrOpen(p); } // V332 · the new presentation form
+      if (k === "ango") { const rows = poRows(); sfAn = null; return sfPrOpen(p, false, rows); } // V332 · the new presentation form · V364 · with the options ticked
+      if (k === "poneed") { poNeed = v; const y = window.scrollY; box.innerHTML = sfAnPage(p).split('<div id="sfBox" data-sfk="an">')[1].replace(/<\/div><\/div>$/, ""); return window.scrollTo(0, y); }
+      if (k === "popick") { const pk = sfAn.pick || (sfAn.pick = []), i = pk.indexOf(v); if (i >= 0) pk.splice(i, 1); else { if (pk.length >= PO_MAX) return toast("เลือกได้สูงสุด " + PO_MAX + " แผน · เอาแผนที่เลือกไว้ออกก่อน"); pk.push(v); }
+        const y = window.scrollY; box.innerHTML = sfAnPage(p).split('<div id="sfBox" data-sfk="an">')[1].replace(/<\/div><\/div>$/, ""); return window.scrollTo(0, y); }
       return;
     }
     if (!sfKn) return;
     const flush = () => { clearTimeout(knowTimer); save(); };
     if (k === "poladd") { sfPolRows(p).push({ id: "pol" + Date.now().toString(36) }); sfKnDraw(p); const n = document.querySelector('.sf-pol:last-of-type input'); if (n) n.focus(); return; }
     if (k === "poldel") { sfPolRows(p).splice(+v, 1); sfPolSave(p); return sfKnDraw(p); }
+    if (k === "next" || k === "done" || (k === "tab" && +v !== sfKn.tab)) { const miss = [...document.querySelectorAll("#sfBox [data-knoth]")].find((i) => !i.value.trim()); if (miss) { flush(); return othMark(miss); } } // V364 · "อื่น ๆ" needs its words
     const leaving1 = sfKn.tab === 0 && (k === "next" || (k === "tab" && +v !== 0));
     if (leaving1 && !sfAgeOk(p)) { flush(); sfKn.ageErr = true; sfKnDraw(p); const a = $("#kn_page"); if (a) { a.focus(); a.scrollIntoView && a.scrollIntoView({ block: "center" }); } return; }
     if (k === "back") { flush(); if (sfKn.tab === 0) return leaveGreet(); sfKn.tab--; sfKn.fresh = false; sfKnDraw(p); return window.scrollTo(0, 0); } // V326 · back one part; from part 1, back to where the form was opened
@@ -9284,7 +9456,7 @@ window.addEventListener("error", function (e) {
   const sfLastRound = (p) => { const r = roundsOf(p); return r ? offersOf(p).filter((o) => o.round === r) : []; };
   // the agreed plans of the last round that still need their quotation number
   const sfQtWait = (p) => p.stage === STG.PRESENT && sfLastRound(p).some((o) => o.reply === "yes") ? sfLastRound(p).filter((o) => o.reply === "yes") : [];
-  function sfPrOpen(p, quote) {
+  function sfPrOpen(p, quote, picks) { // V364 · picks: the options ticked on ขั้น 3 become the plans
     if (current !== "greet") { greetBack = current; greetY = window.scrollY; }
     greetId = p.id; personId = p.id; greetHist = false; tc = null; tcPage = null; cfPage = null; cfDlg = null; sfL = null; sfKn = null; sfAn = null; if (dlg.open) dlg.close();
     const wait = sfQtWait(p);
@@ -9293,7 +9465,8 @@ window.addEventListener("error", function (e) {
     else {
       const prev = sfLastRound(p);
       const pc0 = SF_PCAT_OF[(needsOf(p).cats || [])[0]] || "";
-      sfPr = { id: p.id, quote: false, why: [], decl: "", rows: prev.length ? prev.map((o) => { const pc = o.pcat || SF_PCAT_OF[o.cat] || ""; return { pcat: pc, cat: o.cat, plan: o.plan || "", own: !!o.plan && !((sfPc(pc) || {}).items || []).includes(o.plan), premium: o.premium, sum: o.sum || "", reply: "" }; }) : [{ pcat: pc0, cat: "", plan: "", own: false, premium: "", sum: "", reply: "" }] };
+      const dr = p.prDraft && (p.prDraft.rows || []).length ? p.prDraft.rows.map((o) => Object.assign({ cat: "", reply: "" }, o)) : null; // V364 · a draft opens as it was kept
+      sfPr = { id: p.id, quote: false, why: [], decl: "", out: "", agree: [], rows: picks && picks.length ? picks : dr ? dr : prev.length ? prev.slice(0, 3).map((o) => { const pc = o.pcat || SF_PCAT_OF[o.cat] || ""; return { pcat: pc, cat: o.cat, plan: o.plan || "", own: !!o.plan && !((sfPc(pc) || {}).items || []).includes(o.plan), premium: o.premium, sum: o.sum || "", reply: "" }; }) : [{ pcat: pc0, cat: "", plan: "", own: false, premium: "", sum: "", reply: "" }] };
     }
     go("greet"); window.scrollTo(0, 0);
   }
@@ -9311,27 +9484,49 @@ window.addEventListener("error", function (e) {
     return '<select id="pr_sel' + i + '" data-prsel><option value="">เลือกแบบประกัน</option>' + c.items.map((t) => '<option value="' + esc(t) + '"' + (!o.own && o.plan === t ? " selected" : "") + ">" + esc(t) + "</option>").join("") +
       '<option value="' + SF_OWN + '"' + (o.own ? " selected" : "") + ">แบบอื่น (พิมพ์ชื่อ)</option></select>";
   }
+  /* V364 · แผนที่นำเสนอ: plans A / B / C (up to 3) prepared side by side, no answer per plan · a draft can be kept before meeting the customer ·
+     after presenting, one result for the round: ตกลง (which plans) · ขอคิดก่อน · ขอปรับแผน · ไม่เอาทั้งหมด → the same answers per plan as before
+     (agreed = yes, the others = no and marked "ไม่ได้เลือก"; think / adjust / no = every plan), so every rule after it stays the same */
+  const SF_PLAN_L = ["A", "B", "C"], SF_PR_MAX = 3;
+  const SF_PR_OUT = [["yes", "ตกลง"], ["think", "ขอคิดก่อน"], ["adjust", "ขอปรับแผน"], ["no", "ไม่เอาทั้งหมด"]];
+  function sfPrApply() { // the round's answer onto each plan
+    const out = sfPr.out, ag = sfPr.agree || [];
+    sfPr.rows.forEach((o, i) => { o.reply = !out ? "" : out === "yes" ? (ag.includes(i) ? "yes" : "no") : out; if (out === "yes" && !ag.includes(i)) o.alt = true; else delete o.alt; });
+  }
+  const sfPrReady = () => !!sfPr.out && (sfPr.out !== "yes" || (sfPr.agree || []).length > 0) && (sfPr.out !== "no" || !!sfPr.decl);
   function sfPrForm(p) {
-    const rows = sfPr.rows, s = sfPrState(rows), money = (v) => (+v ? (+v).toLocaleString("th-TH") : "");
+    const rows = sfPr.rows, money = (v) => (+v ? (+v).toLocaleString("th-TH") : ""), out = sfPr.out || "", ag = sfPr.agree || [];
     const recs = recList(p).map((x) => x[1]);
-    const card = (o, i) => '<div class="sf-pol sf-plan" data-pi="' + i + '"><div class="sf-pol-h"><b>นำเสนอครั้งที่ ' + (i + 1) + "</b>" + (rows.length > 1 ? '<button type="button" class="linkbtn sf-pol-del" data-sf="prdel" data-v="' + i + '" aria-label="ลบนำเสนอครั้งที่ ' + (i + 1) + '">ลบ</button>' : "") + "</div>" +
+    const nm = (o) => o.plan || sfPcatName(o) || "ยังไม่ได้เลือกแบบประกัน";
+    const card = (o, i) => '<div class="sf-pol sf-plan" data-pi="' + i + '"><div class="sf-pol-h"><b><span class="sf-pl sf-pl' + i + '">' + SF_PLAN_L[i] + "</span>" + (o.from ? esc(sfPcatName(o)) + " · " + esc(o.from) : "แผน " + SF_PLAN_L[i]) + "</b>" + (rows.length > 1 ? '<button type="button" class="linkbtn sf-pol-del" data-sf="prdel" data-v="' + i + '" aria-label="ลบแผน ' + SF_PLAN_L[i] + '">ลบ</button>' : "") + "</div>" +
       '<p class="sf-mini">ผลิตภัณฑ์ที่นำเสนอ</p><div class="sf-pcats">' + SF_PCATS.map((c) => sfOpt("prcat", c.k, c.t, "", o.pcat === c.k)).join("") + "</div>" +
       '<div class="sf-pol-g sf-plan-g"><div class="field sf-wide"><label for="pr_sel' + i + '">เลือกแบบประกันที่นำเสนอ</label>' + sfPlanSel(o, i) + "</div>" +
-      (o.own ? '<div class="field sf-wide"><label for="pr_plan' + i + '">ชื่อแบบประกัน</label><input id="pr_plan' + i + '" data-pr="plan" maxlength="80" autocomplete="off" value="' + esc(o.plan || "") + '"></div>' : "") +
+      (o.own ? '<div class="field sf-wide"><label for="pr_plan' + i + '">ชื่อแบบประกัน</label><input id="pr_plan' + i + '" data-pr="plan" maxlength="120" autocomplete="off" value="' + esc(o.plan || "") + '"></div>' : "") +
       '<div class="field"><label for="pr_prem' + i + '">เบี้ยต่อปี (บาท)</label><input id="pr_prem' + i + '" data-pr="premium" type="text" inputmode="numeric" autocomplete="off" value="' + money(o.premium) + '"></div>' +
-      '<div class="field"><label for="pr_sum' + i + '">ทุนประกัน (บาท)</label><input id="pr_sum' + i + '" data-pr="sum" type="text" inputmode="numeric" autocomplete="off" value="' + money(o.sum) + '"></div></div>' +
-      '<p class="sf-mini">ผู้มุ่งหวังตอบว่า</p><div class="sf-row4">' + SF_REPLY.map(([k, t]) => sfOpt("prrep", k, t, "", o.reply === k)).join("") + "</div></div>";
-    const why = s.allNo ? '<div class="sf-q" id="sfWhy"><p class="sf-qt">2. เหตุผลที่ปฏิเสธ <small class="muted">ติ๊ก 1 ข้อ</small></p><div class="sf-row2">' + SF_WHY.map((x) => sfOpt("prdecl", esc(x), x, "", sfPr.decl === x)).join("") + "</div></div>"
-      : s.wait ? '<div class="sf-q"><p class="sf-qt">2. เหตุผลที่ขอคิดก่อน / ขอปรับแผน <small class="muted">ไม่บังคับ · เลือกได้หลายข้อ</small></p><div class="pf-chips">' + ADJ_WHY.map((x) => '<button type="button" class="pf-chip" data-sf="prwhy" data-v="' + esc(x) + '" aria-pressed="' + sfPr.why.includes(x) + '">' + x + "</button>").join("") + "</div></div>" : "";
-    const sum = s.open.length ? "" : '<p class="sf-sum"><b>สรุป:</b> ' + [s.yes ? "ตกลง " + s.yes + " แผน" : "", s.wait ? "ขอคิดก่อน / ขอปรับแผน " + s.wait + " แผน" : "", s.no ? "ไม่เอา " + s.no + " แผน" : ""].filter(Boolean).join(" · ") +
-      (s.yes ? " · ต่อไปใส่เลขที่ใบเสนอขายและใบคำขอของแผนที่ตกลง" : s.wait ? " · ระบบตั้งภารกิจติดตามให้ใน 3 วัน" : " · ปิดโอกาสขาย ระบบลบรายชื่อเองหลัง " + DECLINE_KEEP + " วัน") + "</p>";
-    const btn = s.open.length ? ['<button class="btn primary sf-go" type="button" disabled>บันทึก</button>', ""]
-      : s.yes ? ['<button class="btn primary sf-go" type="button" data-sf="prsave">บันทึกการเสนอขาย</button>', ""]
-      : s.wait ? ['<button class="btn sf-go sf-later" type="button" data-sf="prsave">บันทึก</button>', ""]
-      : ['<button class="btn danger sf-go" type="button" data-sf="prsave"' + (sfPr.decl ? "" : " disabled") + ">ยืนยันปฏิเสธ</button>", ""];
+      '<div class="field"><label for="pr_sum' + i + '">ทุนประกัน (บาท)</label><input id="pr_sum' + i + '" data-pr="sum" type="text" inputmode="numeric" autocomplete="off" value="' + money(o.sum) + '"></div></div></div>';
+    let n = 1;
+    const cmp = rows.length > 1 ? '<div class="sf-q" id="sfCmp"><p class="sf-qt">' + (++n) + '. เปรียบเทียบแผน</p><div class="sf-cmp-w"><table class="sf-cmp"><thead><tr><th></th>' + rows.map((o, i) => '<th><span class="sf-pl sf-pl' + i + '">' + SF_PLAN_L[i] + "</span></th>").join("") + "</tr></thead><tbody>" +
+      "<tr><th>ผลิตภัณฑ์</th>" + rows.map((o) => "<td>" + esc(sfPcatName(o) || "—") + "</td>").join("") + "</tr>" +
+      "<tr><th>แบบประกัน</th>" + rows.map((o) => "<td>" + esc(o.plan || "—") + "</td>").join("") + "</tr>" +
+      "<tr><th>ทุนประกัน</th>" + rows.map((o) => '<td class="n">' + (money(o.sum) || "—") + "</td>").join("") + "</tr>" +
+      '<tr class="tot"><th>เบี้ย/ปี</th>' + rows.map((o) => '<td class="n">' + (money(o.premium) || "—") + "</td>").join("") + "</tr></tbody></table></div></div>" : "";
+    const res = '<div class="sf-q" id="sfOut"><p class="sf-qt">' + (++n) + '. ผลการนำเสนอ <small class="muted">บันทึกหลังนำเสนอแล้ว</small></p><div class="sf-row4 sf-out">' + SF_PR_OUT.map(([k, t]) => sfOpt("prout", k, t, "", out === k)).join("") + "</div>" +
+      (out === "yes" ? '<p class="sf-mini">ตกลงแผนไหน <small class="muted">เลือกได้มากกว่า 1</small></p><div class="pf-chips sf-agree">' + rows.map((o, i) => '<button type="button" class="pf-chip" data-sf="pragree" data-v="' + i + '" aria-pressed="' + ag.includes(i) + '"><span class="sf-pl sf-pl' + i + '">' + SF_PLAN_L[i] + "</span>" + esc(nm(o)) + (+o.premium ? " · " + money(o.premium) : "") + "</button>").join("") + "</div>" : "") + "</div>";
+    const why = out === "no" ? '<div class="sf-q" id="sfWhy"><p class="sf-qt">' + (++n) + '. เหตุผลที่ปฏิเสธ <small class="muted">ติ๊ก 1 ข้อ</small></p><div class="sf-row2">' + SF_WHY.map((x) => sfOpt("prdecl", esc(x), x, "", sfPr.decl === x)).join("") + "</div>" + (isOth(sfPr.decl) ? othField("prwhy:" + p.id, "เหตุผล", "", "เช่น ย้ายไปต่างประเทศ") : "") + "</div>"
+      : out === "think" || out === "adjust" ? '<div class="sf-q"><p class="sf-qt">' + (++n) + '. เหตุผลที่ขอคิดก่อน / ขอปรับแผน <small class="muted">ไม่บังคับ · เลือกได้หลายข้อ</small></p><div class="pf-chips">' + ADJ_WHY.map((x) => '<button type="button" class="pf-chip" data-sf="prwhy" data-v="' + esc(x) + '" aria-pressed="' + sfPr.why.includes(x) + '">' + x + "</button>").join("") + "</div></div>" : "";
+    const tot = ag.reduce((a, i) => a + (+(rows[i] || {}).premium || 0), 0), skip = rows.map((o, i) => i).filter((i) => !ag.includes(i));
+    const sum = !sfPrReady() ? "" : '<p class="sf-sum"><b>สรุป:</b> ' + (out === "yes" ? "ตกลง " + ag.length + " แผน" + (tot ? " · เบี้ยรวม " + tot.toLocaleString("th-TH") + " บาท/ปี" : "") + (skip.length ? " · แผน " + skip.map((i) => SF_PLAN_L[i]).join(", ") + " ไม่ได้เลือก" : "") + " · ต่อไปใส่เลขที่ใบเสนอขายและใบคำขอของแผนที่ตกลง"
+      : out === "no" ? "ไม่เอาทั้งหมด · ปิดโอกาสขาย ระบบลบรายชื่อเองหลัง " + DECLINE_KEEP + " วัน" : (out === "think" ? "ขอคิดก่อน" : "ขอปรับแผน") + " " + rows.length + " แผน · ระบบตั้งภารกิจติดตามให้ใน 3 วัน") + "</p>";
+    const btn = !out ? '<button class="btn primary sf-go" type="button" disabled>บันทึกผล</button>'
+      : out === "yes" ? '<button class="btn primary sf-go" type="button" data-sf="prsave"' + (ag.length ? "" : " disabled") + ">บันทึกการเสนอขาย</button>"
+      : out === "no" ? '<button class="btn danger sf-go" type="button" data-sf="prsave"' + (sfPr.decl ? "" : " disabled") + ">ยืนยันปฏิเสธ</button>"
+      : '<button class="btn sf-go sf-later" type="button" data-sf="prsave">บันทึก</button>';
     return sfPath(3, false) +
-      '<section class="panel sf-panel sf-pr"><div class="sf-q"><p class="sf-qt">1. แผนที่นำเสนอ</p>' + (recs.length ? '<p class="sf-topics">จากผลการแนะนำ: <b>' + recs.join(" · ") + "</b></p>" : "") + '<div class="sf-plans">' + rows.map(card).join("") + '<button type="button" class="sf-add-tile" data-sf="pradd"><span aria-hidden="true">+</span> เสนออีกแผน</button></div></div>' + why + sum +
-      (btn[1] ? '<p class="sf-note">' + btn[1] + "</p>" : "") + '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-sf="prback">ย้อนกลับ</button>' + btn[0] + "</div></section>";
+      '<section class="panel sf-panel sf-pr"><div class="sf-q"><p class="sf-qt">1. แผนที่นำเสนอ <small class="muted">เตรียมได้สูงสุด ' + SF_PR_MAX + " แผน ให้ผู้มุ่งหวังเปรียบเทียบ</small></p>" + (recs.length ? '<p class="sf-topics">จากผลการแนะนำ: <b>' + recs.join(" · ") + "</b></p>" : "") + '<div class="sf-plans">' + rows.map(card).join("") +
+      (rows.length < SF_PR_MAX ? '<button type="button" class="sf-add-tile" data-sf="pradd"><span aria-hidden="true">+</span> เพิ่มแผน ' + SF_PLAN_L[rows.length] + "</button>" : '<p class="muted sf-hint">ครบ ' + SF_PR_MAX + " แผนแล้ว · ลบแผนเพื่อเพิ่มแผนอื่น</p>") + "</div></div>" + cmp + res + why + sum +
+      (!out ? '<p class="sf-note">ยังไม่ได้นำเสนอ? กด “บันทึกร่าง” เก็บแผนไว้ก่อนได้</p>' : "") +
+      '<button class="btn ghost sf-draft" type="button" data-sf="prdraft">บันทึกร่าง (ยังไม่ได้นำเสนอ)</button>' +
+      '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-sf="prback">ย้อนกลับ</button>' + btn + "</div></section>";
   }
   function sfQtForm(p) {
     const wait = sfQtWait(p), ok = sfQtOk(p);
@@ -9340,19 +9535,29 @@ window.addEventListener("error", function (e) {
       '<button class="btn sf-ext" type="button" data-act="bla" data-id="' + p.id + '">เข้าสู่ Smart App</button></div>' +
       wait.map((o) => '<div class="sf-pol" data-qid="' + o.id + '"><div class="sf-pol-h"><b>' + esc(o.plan || sfPcatName(o)) + '</b></div><p class="sf-mini">' + [sfPcatName(o), o.premium ? "เบี้ย " + baht0(o.premium) + " บาท/ปี" : "", +o.sum ? "ทุน " + (+o.sum).toLocaleString("th-TH") : ""].filter(Boolean).join(" · ") + "</p>" + '<div class="sf-pol-g sf-qt-g">' + [
         ["q", "เลขที่ใบเสนอขาย"], ["a", "เลขที่ใบคำขอ"]].map(([k, t]) => '<div class="field"><label for="qt_' + o.id + k + '">' + t + ' <span class="req" aria-hidden="true">*</span></label><input id="qt_' + o.id + k + '" data-qt="' + o.id + '" data-qk="' + k + '" maxlength="30" autocomplete="off" required aria-required="true" value="' + esc(sfPr.nums[o.id + ":" + k] || "") + '"></div>').join("") + "</div></div>").join("") + // V360 · the plan card closes here, so the buttons sit at the end of the form like every step
-      (other.length ? '<p class="muted sf-hint">' + other.map((o) => esc(o.plan || sfPcatName(o) || "แผนอื่น") + " " + REPLY[o.reply][0]).join(" · ") + " · ไม่ต้องใส่เลขตอนนี้</p>" : "") +
+      (other.length ? '<p class="muted sf-hint">' + other.map((o) => esc(o.plan || sfPcatName(o) || "แผนอื่น") + " " + (o.alt ? "ไม่ได้เลือก" : REPLY[o.reply][0])).join(" · ") + " · ไม่ต้องใส่เลขตอนนี้</p>" : "") +
       '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-sf="qtback">ย้อนกลับ</button><button class="btn primary sf-go" type="button" data-sf="qtsave"' + (ok ? "" : " disabled") + ">ปิดการขาย</button></div></section>";
   }
   function sfPrPage(p) { return '<div class="sf-hd"><div id="ppHd">' + hdHtml(p, false, "") + "</div>" + coInfo(p) + svLink(p) + "</div>" + '<div class="home pp"><div id="sfBox" data-sfk="pr">' + (sfPr.quote ? sfQtForm(p) : sfPrForm(p)) + "</div></div>"; }
   const sfPrDraw = (p) => { const b = $("#sfBox"); if (b) b.innerHTML = sfPr.quote ? sfQtForm(p) : sfPrForm(p); };
+  // V364 · บันทึกร่าง: the plans are kept with the name (no contact, no task, the stage stays) until the result is saved
+  function sfPrDraft(p) {
+    if (masked(p)) return;
+    p.prDraft = { at: todayISO, rows: sfPr.rows.map((o) => ({ pcat: o.pcat || "", plan: (o.plan || "").trim(), own: !!o.own, premium: o.premium || "", sum: o.sum || "", ...(o.from ? { from: o.from } : {}) })) };
+    save(); sfPr = null; recMode = "tc"; leaveGreet(); toast("บันทึกร่างแผนแล้ว · กลับมาบันทึกผลหลังนำเสนอได้", true);
+  }
   function sfPrSave(p) {
-    const rows = sfPr.rows, s = sfPrState(rows); if (s.open.length || (s.allNo && !sfPr.decl) || masked(p) || sfPr.busy) return;
+    if (!sfPrReady() || masked(p) || sfPr.busy) return;
+    if (sfPr.out === "no" && isOth(sfPr.decl) && othNeed("prwhy:" + p.id)) return; // V364 · "อื่น ๆ" needs its words
+    sfPrApply(); // V364 · the round's answer onto each plan
+    const rows = sfPr.rows, s = sfPrState(rows); if (s.open.length || (s.allNo && !sfPr.decl)) return;
     sfPr.busy = true;
     const snap = JSON.stringify(S); let ok = true;
     try {
-      if (s.allNo) recordContact(p, { meet: false, reach: "talked", out: "no", nx: "", picks: [sfPr.decl], note: "", date: todayISO, time: "", months: 1, offers: [], why: [], pick: "", chance: "", early: false, policy: null, journey: false }, null);
+      if (s.allNo) recordContact(p, { meet: false, reach: "talked", out: "no", nx: "", picks: [sfPr.decl], note: isOth(sfPr.decl) ? "เหตุผลที่ปฏิเสธ: " + othVal("prwhy:" + p.id) : "", date: todayISO, time: "", months: 1, offers: [], why: [], pick: "", chance: "", early: false, policy: null, journey: false }, null);
       else recordContact(p, { meet: false, reach: "talked", out: "yes", nx: p.stage === STG.ANALYZE ? "presented" : "again", noAppt: true, holdApply: true, sj: true, journey: true, picks: [], note: "", date: todayISO, time: "", months: 1,
-        offers: rows.map((o) => ({ cat: (sfPc(o.pcat) || {}).cat || o.cat || "", pcat: o.pcat || "", plan: (o.plan || "").trim(), premium: o.premium ? String(o.premium) : "", sum: o.sum || "", reply: o.reply })), why: sfPr.why.slice(), pick: "", chance: "", early: false, policy: null }, null);
+        offers: rows.map((o) => ({ cat: (sfPc(o.pcat) || {}).cat || o.cat || "", pcat: o.pcat || "", plan: (o.plan || "").trim(), premium: o.premium ? String(o.premium) : "", sum: o.sum || "", reply: o.reply, ...(o.alt ? { alt: true } : {}) })), why: sfPr.why.slice(), pick: "", chance: "", early: false, policy: null }, null);
+      delete p.prDraft; // V364 · the draft is now the round
       save();
     } catch (err) { ok = false; }
     if (!ok) { try { S = JSON.parse(snap); save(); } catch (e2) {} sfPr.busy = false; render(); return toast("บันทึกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง", true); }
@@ -9383,15 +9588,16 @@ window.addEventListener("error", function (e) {
     if (sfPr.quote) { if (k === "qtsave") return sfQtSave(p); if (k === "qtback") return sfQtLeave(p); return; }
     const r = b.closest("[data-pi]"), row = r ? sfPr.rows[+r.dataset.pi] : null;
     if (k === "prcat" && row) { row.pcat = row.pcat === v ? "" : v; if (!row.own && !((sfPc(row.pcat) || {}).items || []).includes(row.plan)) row.plan = ""; }
-    else if (k === "prrep" && row) row.reply = v;
-    else if (k === "prdel") sfPr.rows.splice(+v, 1);
-    else if (k === "pradd") { sfPr.rows.push({ pcat: "", cat: "", plan: "", own: false, premium: "", sum: "", reply: "" }); if (!sfPrState(sfPr.rows).allNo) sfPr.decl = ""; sfPrDraw(p); const n = document.querySelector(".sf-plan:last-of-type"); if (n && n.scrollIntoView) n.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+    else if (k === "prout") { sfPr.out = v; sfPr.agree = v === "yes" ? (sfPr.rows.length === 1 ? [0] : sfPr.agree || []) : []; if (v !== "no") sfPr.decl = ""; if (v !== "think" && v !== "adjust") sfPr.why = []; } // V364 · one result for the round
+    else if (k === "pragree") { const ag = sfPr.agree || (sfPr.agree = []), i = ag.indexOf(+v); i >= 0 ? ag.splice(i, 1) : ag.push(+v); ag.sort(); }
+    else if (k === "prdraft") return sfPrDraft(p);
+    else if (k === "prdel") { const d = +v; sfPr.rows.splice(d, 1); sfPr.agree = (sfPr.agree || []).filter((i) => i !== d).map((i) => (i > d ? i - 1 : i)); }
+    else if (k === "pradd") { if (sfPr.rows.length >= SF_PR_MAX) return; sfPr.rows.push({ pcat: "", cat: "", plan: "", own: false, premium: "", sum: "", reply: "" }); sfPrDraw(p); const n = document.querySelector(".sf-plan:last-of-type"); if (n && n.scrollIntoView) n.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
     else if (k === "prwhy") { const i = sfPr.why.indexOf(v); i >= 0 ? sfPr.why.splice(i, 1) : sfPr.why.push(v); }
     else if (k === "prdecl") sfPr.decl = v;
     else if (k === "prsave") return sfPrSave(p);
     else if (k === "prback") { sfPr = null; recMode = "tc"; return leaveGreet(); }
     else return;
-    if (!sfPrState(sfPr.rows).allNo) sfPr.decl = "";
     sfPrDraw(p);
   });
   document.addEventListener("change", (e) => {
@@ -9588,6 +9794,99 @@ window.addEventListener("error", function (e) {
     else if (e.target.id === "isDate" && sfIs) { sfIs.date = e.target.value; sfIsDraw(p); }
     else if (e.target.id === "isTime" && sfIs) sfIs.time = e.target.value;
   });
+  /* ---------- V364 · ทางเลือกผลิตภัณฑ์ (ขั้น 3 วิเคราะห์ข้อมูล) ----------
+     Each need the system recommends has 3 options, one per customer group: Option 1 Mass · Option 2 Upper Mass · Option 3 HNW.
+     The group comes from รายได้ครอบครัวต่อปี (part 2; รายได้ต่อปี when it is missing) and its option is highlighted.
+     The agent ticks up to 3 options to present; "นำเสนอ N แผน" opens ขั้น 4 with those plans filled in.
+     The plans, cover and premiums are SAMPLE figures: Admin changes them on the page "ทางเลือกผลิตภัณฑ์" (S.prodOpts) ---------- */
+  const PO_SEGS = [["mass", "Mass", "Option 1", "พื้นฐาน"], ["upper", "Upper Mass", "Option 2", "แนะนำ"], ["hnw", "HNW", "Option 3", "ครบที่สุด"]];
+  const PO_NEEDS = [["health", "สุขภาพ"], ["fam", "รายได้ครอบครัว"], ["retire", "เกษียณ"], ["edu", "การศึกษา"], ["save", "ออมเงิน"], ["tax", "ลดหย่อนภาษี"], ["acc", "อุบัติเหตุ"]];
+  const PO_MAX = 3; // plans to present side by side (ขั้น 4)
+  // sample options · pcat = the product category of ขั้น 4 · cover = what it pays · sum = ทุนประกัน · prem = เบี้ยโดยประมาณต่อปี
+  const PO_DEF = {
+    health: [{ pcat: "health", plan: "บีแอลเอ แฮปปี้ เฮลธ์ พรีเมียร์", cover: "ค่ารักษา 1 ล้านบาท/ปี · ห้องเดี่ยวมาตรฐาน", sum: 1000000, prem: 18000 },
+      { pcat: "health", plan: "บีแอลเอ แฮปปี้ เฮลธ์ พรีเมียร์ + สัญญาเพิ่มเติม แฮปปี้ ซีไอ", cover: "ค่ารักษา 5 ล้านบาท/ปี · โรคร้ายแรง 500,000", sum: 5000000, prem: 36000 },
+      { pcat: "health", plan: "บีแอลเอ แฮปปี้ เฮลธ์ พรีเมียร์ + บีแอลเอ ลองไลฟ์แคร์ 99", cover: "ค่ารักษา 30 ล้านบาท/ปี · โรคร้ายแรง 2,000,000", sum: 30000000, prem: 98000 }],
+    fam: [{ pcat: "life", plan: "ห่วงรัก สุดคุ้ม", cover: "คุ้มครองชีวิต 500,000", sum: 500000, prem: 12000 },
+      { pcat: "life", plan: "ห่วงรัก พรีเมียร์ 99/20", cover: "คุ้มครองชีวิต 2,000,000 ถึงอายุ 99", sum: 2000000, prem: 35000 },
+      { pcat: "life", plan: "ห่วงรัก พรีเมียร์ 9901 (มีเงินปันผล)", cover: "คุ้มครองชีวิต 10,000,000 · มีเงินปันผล", sum: 10000000, prem: 150000 }],
+    retire: [{ pcat: "retire", plan: "บีแอลเอ เพนชั่น 888", cover: "บำนาญปีละ 30,000 ตั้งแต่อายุ 60", sum: 300000, prem: 24000 },
+      { pcat: "retire", plan: "บีแอลเอ เพนชั่น แอนด์ แคร์ 888", cover: "บำนาญปีละ 100,000 · คุ้มครองชีวิตระหว่างทาง", sum: 1000000, prem: 60000 },
+      { pcat: "retire", plan: "แฮปปี้ เพนชั่น (มีเงินปันผล)", cover: "บำนาญปีละ 300,000 · มีเงินปันผล", sum: 3000000, prem: 200000 }],
+    edu: [{ pcat: "edu", plan: "บีแอลเอ ปันสุข 80/20", cover: "ทุนการศึกษา 200,000", sum: 200000, prem: 20000 },
+      { pcat: "edu", plan: "กรุงเทพ สมาร์ท คิดส์", cover: "ทุนการศึกษา 500,000 ตามช่วงชั้น", sum: 500000, prem: 48000 },
+      { pcat: "edu", plan: "กรุงเทพ สมาร์ท คิดส์", cover: "ทุนการศึกษา 2,000,000 ตามช่วงชั้น", sum: 2000000, prem: 180000 }],
+    save: [{ pcat: "save", plan: "บีแอลเอ เซฟวิ่ง 168", cover: "ออมระยะสั้น ทุน 100,000", sum: 100000, prem: 20000 },
+      { pcat: "save", plan: "บีแอลเอ เซฟวิ่ง แอนด์ แคร์ 168", cover: "ออม + คุ้มครอง ทุน 500,000", sum: 500000, prem: 100000 },
+      { pcat: "save", plan: "เพรสทีจ เซฟวิ่ง 12/6", cover: "ออมเงินก้อนใหญ่ ทุน 2,000,000", sum: 2000000, prem: 400000 }],
+    tax: [{ pcat: "save", plan: "บีแอลเอ เซฟวิ่ง 168", cover: "ลดหย่อนภาษีได้ตามเบี้ยที่จ่าย", sum: 100000, prem: 20000 },
+      { pcat: "retire", plan: "บีแอลเอ เพนชั่น 888", cover: "ลดหย่อนเพิ่มในหมวดบำนาญ", sum: 500000, prem: 60000 },
+      { pcat: "save", plan: "เพรสทีจ เซฟวิ่ง 12/6", cover: "ลดหย่อนเต็มสิทธิ์ 100,000", sum: 2000000, prem: 400000 }],
+    acc: [{ pcat: "pa", plan: "พีเอ อุ่นใจรัก", cover: "อุบัติเหตุ 200,000", sum: 200000, prem: 1500 },
+      { pcat: "pa", plan: "ประกันภัยอุบัติเหตุส่วนบุคคล (PA)", cover: "อุบัติเหตุ 1,000,000 · ค่ารักษา 50,000", sum: 1000000, prem: 4500 },
+      { pcat: "pa", plan: "ประกันภัยอุบัติเหตุส่วนบุคคล (PA)", cover: "อุบัติเหตุ 5,000,000 · ค่ารักษา 200,000", sum: 5000000, prem: 15000 }]
+  };
+  const poOpts = (need) => { const o = ((S.prodOpts || {})[need]); return o && o.length === 3 ? o : PO_DEF[need] || []; };
+  // the customer group from the yearly family income (or own income)
+  function poSeg(p) {
+    const inc = knowVal(p, "famInc") || knowVal(p, "income"), i = KNOW_OPT.income.indexOf(inc);
+    return i < 0 ? "" : i <= 1 ? "mass" : i <= 3 ? "upper" : "hnw";
+  }
+  const poSegName = (k) => (PO_SEGS.find((x) => x[0] === k) || [])[1] || "";
+  const poMoney = (v) => (+v ? (+v).toLocaleString("th-TH") : "—");
+  let poNeed = null; // the need shown (per page visit)
+  // the section under the recommendations on ขั้น 3 · picks live in sfAn.pick ("need:0".."need:2")
+  function poSection(p, rs) {
+    const needs = rs.map((r) => r[0]).filter((k) => PO_DEF[k]);
+    if (!needs.length) return "";
+    if (!sfAn.pick) sfAn.pick = [];
+    if (!needs.includes(poNeed)) poNeed = needs[0];
+    const seg = poSeg(p), title = (k) => (rs.find((r) => r[0] === k) || [])[1] || (PO_NEEDS.find((x) => x[0] === k) || [])[1];
+    const card = (o, i) => { const sg = PO_SEGS[i], id = poNeed + ":" + i, on = sfAn.pick.includes(id), best = sg[0] === seg;
+      return '<div class="po-opt' + (best ? " best" : "") + (on ? " on" : "") + '">' + (best ? '<span class="po-best">ตรงกับกลุ่มลูกค้า</span>' : "") +
+        '<div class="po-h"><b>' + sg[2] + " · " + sg[3] + '</b><span class="po-seg ' + sg[0] + '">' + sg[1] + "</span></div>" +
+        '<p class="po-plan">' + esc(o.plan) + "</p><dl><dt>ความคุ้มครอง</dt><dd>" + esc(o.cover || "—") + "</dd><dt>ทุนประกัน</dt><dd>" + poMoney(o.sum) + "</dd><dt>เบี้ยโดยประมาณ</dt><dd><b>" + poMoney(o.prem) + "</b> บาท/ปี</dd></dl>" +
+        '<button type="button" class="po-pick" data-sf="popick" data-v="' + id + '" aria-pressed="' + on + '"><span class="po-box" aria-hidden="true">' + (on ? "✓" : "") + "</span>เลือกไปนำเสนอ</button></div>"; };
+    const n = sfAn.pick.length;
+    return '<div class="po-sec" id="poSec"><p class="sf-qt">2. ทางเลือกผลิตภัณฑ์</p>' +
+      '<p class="po-segl">กลุ่มลูกค้า: ' + (seg ? '<span class="po-seg ' + seg + '">' + poSegName(seg) + "</span> <small class=\"muted\">จากรายได้" + (knowVal(p, "famInc") ? "ครอบครัว " + esc(knowVal(p, "famInc")) : " " + esc(knowVal(p, "income"))) + " บาท/ปี</small>" : '<small class="muted">ยังไม่มีรายได้ครอบครัว · กรอกในส่วนที่ 2 ระบบจะบอกทางเลือกที่ตรงกลุ่มลูกค้า</small>') + "</p>" +
+      (needs.length > 1 ? '<div class="pf-chips po-needs">' + needs.map((k) => '<button type="button" class="pf-chip" data-sf="poneed" data-v="' + k + '" aria-pressed="' + (k === poNeed) + '">' + esc(title(k)) + (sfAn.pick.some((x) => x.startsWith(k + ":")) ? " ✓" : "") + "</button>").join("") + "</div>" : "") +
+      '<div class="po-grid">' + poOpts(poNeed).map(card).join("") + "</div>" +
+      '<p class="po-note">ตัวเลขเป็นตัวอย่างประกอบการเปรียบเทียบ · เบี้ยจริงขึ้นกับอายุ เพศ และการพิจารณารับประกัน' + (n ? " · เลือกแล้ว " + n + " จาก " + PO_MAX + " แผน" : " · เลือกได้สูงสุด " + PO_MAX + " แผน") + "</p></div>";
+  }
+  // the picks as ขั้น 4 rows
+  function poRows() {
+    return (sfAn && sfAn.pick || []).map((id) => { const [k, i] = id.split(":"), o = poOpts(k)[+i]; if (!o) return null;
+      const items = (sfPc(o.pcat) || {}).items || [];
+      return { pcat: o.pcat, cat: "", plan: o.plan, own: !items.includes(o.plan), premium: o.prem ? String(o.prem) : "", sum: o.sum ? String(o.sum) : "", reply: "", from: "Option " + (+i + 1) + " · " + poSegName(PO_SEGS[+i][0]) }; }).filter(Boolean);
+  }
+  /* Admin · ทางเลือกผลิตภัณฑ์: the 3 options of each need (plan · cover · sum · premium) */
+  let poEd = null;
+  function vProdOpts() {
+    if (!poEd || !PO_DEF[poEd.need]) poEd = { need: "health" };
+    const k = poEd.need, os = poOpts(k), custom = !!((S.prodOpts || {})[k]);
+    const row = (o, i) => '<fieldset class="po-ed"><legend>' + PO_SEGS[i][2] + ' · <span class="po-seg ' + PO_SEGS[i][0] + '">' + PO_SEGS[i][1] + "</span></legend>" +
+      '<div class="form-grid"><div class="field full"><label for="po_plan' + i + '">แบบประกัน</label><input id="po_plan' + i + '" data-po="plan" data-i="' + i + '" maxlength="120" value="' + esc(o.plan) + '"></div>' +
+      '<div class="field full"><label for="po_cover' + i + '">ความคุ้มครอง (ข้อความสั้น)</label><input id="po_cover' + i + '" data-po="cover" data-i="' + i + '" maxlength="80" value="' + esc(o.cover || "") + '"></div>' +
+      '<div class="field"><label for="po_sum' + i + '">ทุนประกัน (บาท)</label><input id="po_sum' + i + '" data-po="sum" data-i="' + i + '" inputmode="numeric" value="' + (+o.sum || "") + '"></div>' +
+      '<div class="field"><label for="po_prem' + i + '">เบี้ยโดยประมาณต่อปี (บาท)</label><input id="po_prem' + i + '" data-po="prem" data-i="' + i + '" inputmode="numeric" value="' + (+o.prem || "") + '"></div></div></fieldset>';
+    return head() + '<div class="home po-admin"><section class="panel"><div class="panel-head"><div><h2>ทางเลือกผลิตภัณฑ์ตามกลุ่มลูกค้า</h2><span class="sub">ตัวแทนเห็นในขั้นวิเคราะห์ข้อมูล · Mass ไม่เกิน 500,000 · Upper Mass 500,001–3,000,000 · HNW มากกว่า 3,000,000 บาท/ปี (รายได้ครอบครัว)</span></div></div>' +
+      '<div class="pf-chips po-needs">' + PO_NEEDS.map(([n, t]) => '<button type="button" class="pf-chip" data-poed="need" data-v="' + n + '" aria-pressed="' + (n === k) + '">' + t + "</button>").join("") + "</div>" +
+      (custom ? "" : '<p class="po-note">ตอนนี้เป็นตัวเลขตัวอย่าง · แก้ให้ตรงกับแบบประกันและเบี้ยจริง แล้วกดบันทึก</p>') +
+      os.map(row).join("") + '<div class="step-nav"><button class="btn" type="button" data-poed="reset"' + (custom ? "" : " disabled") + '>คืนค่าตัวอย่าง</button><button class="btn primary" type="button" data-poed="save">บันทึก</button></div></section></div>';
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-poed]"); if (!b || current !== "prodopts") return;
+    const k = b.dataset.poed;
+    if (k === "need") { poEd.need = b.dataset.v; return render(); }
+    if (k === "reset") { if (S.prodOpts) delete S.prodOpts[poEd.need]; save(); render(); return toast("คืนค่าตัวอย่างแล้ว"); }
+    if (k === "save") {
+      const os = poOpts(poEd.need).map((o) => Object.assign({}, o)), num = (v) => +String(v || "").replace(/[^0-9]/g, "") || 0;
+      document.querySelectorAll("[data-po]").forEach((el) => { const o = os[+el.dataset.i]; if (!o) return; const f = el.dataset.po; o[f] = f === "sum" || f === "prem" ? num(el.value) : el.value.trim(); });
+      const bad = os.findIndex((o) => !o.plan); if (bad >= 0) { const el = $("#po_plan" + bad); if (el) el.focus(); return toast("กรอกชื่อแบบประกันให้ครบทั้ง 3 ทางเลือก"); }
+      S.prodOpts = S.prodOpts || {}; S.prodOpts[poEd.need] = os; save(); render(); return toast("บันทึกทางเลือกผลิตภัณฑ์แล้ว");
+    }
+  });
   function copyText(txt, ok) { try { navigator.clipboard.writeText(txt).then(() => toast(ok), () => toast("คัดลอกไม่ได้ ให้กดค้างที่ข้อความเพื่อเลือก")); } catch (err) { toast("คัดลอกไม่ได้ ให้กดค้างที่ข้อความเพื่อเลือก"); } }
   // V169 · the home task "เพิ่มช่องทางติดต่อ": one name opens the contact popup straight away; several names → pick one, then the same popup
   function dlgPickContact(list) {
@@ -9656,7 +9955,9 @@ window.addEventListener("error", function (e) {
       fld("อายุ (ปี)", "age", '<input type="number" inputmode="numeric" min="1" max="99" value="' + esc(p.age) + '" placeholder="ไม่บังคับ">') +
       // V267 · อาชีพ: a dropdown grouped like "กลุ่มอาชีพ / อาชีพ" in ส่วนที่ 1; a job typed before V267 stays as its own option
       fld("อาชีพ", "job", '<select><option value="">ไม่บังคับ · เลือกอาชีพ</option>' + (p.job && !Object.values(OCC).some((l) => l.includes(p.job)) ? '<option value="' + esc(p.job) + '" selected>' + esc(p.job) + "</option>" : "") + Object.keys(OCC).map((g) => '<optgroup label="' + esc(g) + '">' + OCC[g].map((o) => '<option value="' + esc(g + "|" + o) + '"' + (p.job === o ? " selected" : "") + ">" + esc(o === "อื่น ๆ" ? "อื่น ๆ (" + g + ")" : o) + "</option>").join("") + "</optgroup>").join("") + "</select>") +
+      '<div class="field full oth-f" id="pJobOth"' + (isOth(p.job) ? "" : " hidden") + '><label for="f-jobOther">ระบุอาชีพ <span class="req" aria-hidden="true">*</span></label><input id="f-jobOther" name="jobOther" maxlength="60" autocomplete="off" required data-label="อาชีพ" placeholder="เช่น นักบัญชีอิสระ" value="' + esc(((p.know && p.know.oth) || {}).occ || "") + '"></div>' + // V364
       '<fieldset class="full met-chips"><legend>แหล่งที่มา <small>(ไม่บังคับ · แตะซ้ำเพื่อยกเลิก)</small></legend><div class="mc-row">' + MET.map((m, i) => '<label class="mchip" title="' + m + '"><input type="radio" name="met" value="' + i + '"' + (p.met === m ? " checked" : "") + "><span>" + MET_SHORT[i] + "</span></label>").join("") + "</div></fieldset>" +
+      '<div class="field full oth-f" id="pMetOth"' + (isOth(p.met) ? "" : " hidden") + '><label for="f-metOther">ระบุแหล่งที่มา <span class="req" aria-hidden="true">*</span></label><input id="f-metOther" name="metOther" maxlength="60" autocomplete="off" required data-label="แหล่งที่มา" placeholder="เช่น เพื่อนบ้าน" value="' + esc(((p.know && p.know.oth) || {}).pmet || "") + '"></div>' + // V364
       // V318 · ช่องทางติดต่อ ตั้งแต่ตอนเพิ่มรายชื่อ: ติ๊กได้เลยถ้ามีอยู่แล้ว ไม่บังคับ · ไม่เก็บเบอร์จริงไว้ในระบบ (เหมือนหน้าอื่นทุกจุด)
       (isNew ? '<fieldset class="full met-chips"><legend>ช่องทางติดต่อ <small>(ไม่บังคับ)</small></legend><div class="mc-row">' +
         '<label class="mchip"><input type="checkbox" name="cSaved"' + (p.cSaved ? " checked" : "") + '><span>บันทึกเบอร์แล้ว</span></label>' +
@@ -9667,11 +9968,12 @@ window.addEventListener("error", function (e) {
     (d) => {
       const [jg, jo] = (d.job || "").includes("|") ? d.job.split("|") : ["", d.job || ""];
       const rec = { name: isNew ? khun(d.name) : d.name, age: +d.age || "", job: jo, met: d.met != null ? MET[+d.met] : p.met || "" };
+      const oth = {}; if (isOth(jo) && d.jobOther) oth.occ = d.jobOther.slice(0, 60); if (isOth(rec.met) && d.metOther) oth.pmet = d.metOther.slice(0, 60); // V364 · the words of "อื่น ๆ"
       if (d.temp) rec.temp = d.temp;
       if (isNew) {
         // added by the agent, so the company channel is always "เพิ่มรายชื่อโดยผู้ใช้"
         const np = Object.assign({ id: nid("p"), agentId: defaultOwner(), source: SOURCES[0], temp: "warm", stage: 0, listed: true, created: todayISO, addedAt: Date.now() * 1000 + S.seq, last: null, lastResult: null, note: d.note }, rec);
-        if (d.sex || jg) np.know = Object.assign(d.sex ? { sex: d.sex } : {}, jg ? { occGroup: jg, occ: jo } : {});
+        if (d.sex || jg || oth.occ || oth.pmet) np.know = Object.assign(d.sex ? { sex: d.sex } : {}, jg ? { occGroup: jg, occ: jo } : {}, oth.occ || oth.pmet ? { oth } : {});
         if (extra) { np.source = extra.source; np.lws = extra.lws; if (extra.done) extra.done(); } // V351 · added from สำรวจ 4 บัญชีชีวิต
         if (d.cSaved) np.cSaved = true; if (d.cLine) np.cLine = true; // V318 · ติ๊กได้ตั้งแต่ตอนเพิ่มรายชื่อ ไม่ต้องกลับมาเพิ่มทีหลัง
         S.prospects.push(np);
@@ -9684,12 +9986,17 @@ window.addEventListener("error", function (e) {
         Object.assign(p, rec, { note: cleanNote(d.note) });
         if (d.sex) knowOf(p).sex = d.sex; else if (p.know) delete p.know.sex;
         if (jg) Object.assign(knowOf(p), { occGroup: jg, occ: jo });
+        { const kn = knowOf(p); kn.oth = Object.assign(kn.oth || {}, oth); if (!isOth(jo)) delete kn.oth.occ; if (!isOth(rec.met)) delete kn.oth.pmet; } // V364
         const ct = S.tasks.find((t) => t.kind === "collect" && t.prospectId === p.id && t.status !== "done");
         if (ct && hasContact(p)) { ct.status = "done"; ct.result = "เพิ่มข้อมูลติดต่อแล้ว"; ct.doneDate = todayISO; }
         toast("บันทึกการแก้ไขแล้ว");
       }
     }, isNew ? "เพิ่มรายชื่อ" : "บันทึก");
   }
+  // V364 · "อื่น ๆ" of อาชีพ / แหล่งที่มา opens its box (required while shown)
+  const pOthSync = () => { const f = dlgForm, j = f.querySelector('[name="job"]'), m = f.querySelector('[name="met"]:checked'), bj = $("#pJobOth"), bm = $("#pMetOth");
+    if (bj && j) bj.hidden = !isOth(String(j.value).split("|").pop()); if (bm) bm.hidden = !(m && isOth(MET[+m.value])); };
+  ["change", "click"].forEach((ev) => dlgForm.addEventListener(ev, (e) => { if (e.target.closest && e.target.closest('[name="job"], [name="met"], .mchip') && $("#pJobOth")) setTimeout(pOthSync, 0); }));
   function dlgEvent(p, pu) {
     const ps = S.prospects.filter(inScope).filter((x) => !isEnded(x) && statusOf(x) !== "no").sort((a, b) => a.name.localeCompare(b.name, "th"));
     evPs = ps;
@@ -10307,12 +10614,12 @@ window.addEventListener("error", function (e) {
     return lwDownload(f);
   }
   let lwsPhotoOpen = false;
-  function lwsPhoto(f) {
+  function lwsPhoto(f, alt) { // V364 · also the birthday card (alt)
     const r = new FileReader();
     r.onload = () => {
       lwsPhotoOpen = true;
       const el = document.createElement("div"); el.className = "lws-photo"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "บันทึกรูปภาพ");
-      el.innerHTML = '<div class="lws-photo-in"><p class="lws-photo-tip"><b>กดค้างที่รูป</b> แล้วเลือก “บันทึกลงในรูปภาพ”</p><img alt="ผลสำรวจ 4 บัญชีชีวิต" src="' + r.result + '">' +
+      el.innerHTML = '<div class="lws-photo-in"><p class="lws-photo-tip"><b>กดค้างที่รูป</b> แล้วเลือก “บันทึกลงในรูปภาพ”</p><img alt="' + (alt || "ผลสำรวจ 4 บัญชีชีวิต") + '" src="' + r.result + '">' +
         '<button class="btn lws-go" type="button" data-lwph="close">เสร็จแล้ว</button></div>';
       el._file = f; document.body.appendChild(el); el.querySelector("[data-lwph=close]").focus();
     };
@@ -10325,11 +10632,11 @@ window.addEventListener("error", function (e) {
     if (el) el.remove(); lwsPhotoOpen = false;
     if (b.dataset.lwph === "file" && f) lwDownload(f);
   });
-  async function lwDownload(f) {
+  async function lwDownload(f, okMsg) { // V364 · okMsg: the birthday card says its own
     // inside claude.ai the viewer confirms the save; opened as a plain page, the browser downloads it
     const dl = window.claude && window.claude.use ? await window.claude.use("downloads").catch(() => null) : null;
-    if (dl) { try { await dl.save({ filename: f.name, data: f }); toast("บันทึกผลแล้ว"); } catch (e) { toast(e && e.code === "declined" ? "ยกเลิกการบันทึกผล" : "บันทึกผลไม่ได้ · ถ่ายภาพหน้าจอแทนได้"); } return; }
-    try { const u = URL.createObjectURL(f), a = document.createElement("a"); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); toast("บันทึกผลแล้ว"); } catch (e) { toast("บันทึกผลไม่ได้ · ถ่ายภาพหน้าจอแทนได้"); }
+    if (dl) { try { await dl.save({ filename: f.name, data: f }); toast(okMsg || "บันทึกผลแล้ว"); } catch (e) { toast(e && e.code === "declined" ? "ยกเลิกการบันทึกผล" : "บันทึกผลไม่ได้ · ถ่ายภาพหน้าจอแทนได้"); } return; }
+    try { const u = URL.createObjectURL(f), a = document.createElement("a"); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); toast(okMsg || "บันทึกผลแล้ว"); } catch (e) { toast("บันทึกผลไม่ได้ · ถ่ายภาพหน้าจอแทนได้"); }
   }
   /* ---------- V341 · สำรวจ 4 บัญชีชีวิต · the link the prospect opens on their own phone ----------
      Same items and scoring as above (booklet). The link carries only the agent (#lw-<agent id>). Nothing is sent until the prospect presses
@@ -10361,7 +10668,7 @@ window.addEventListener("error", function (e) {
     lw.only = only || null;
     const ki = only ? LC_ACC.findIndex((a) => a.k === only) : lwsNextAcc(0);
     if (ki < 0) { lw.step = "res"; return; }
-    if (lwDone(LC_ACC[ki].k)) { lw.ak = LC_ACC[ki].k; lw.step = "acc"; return; } // V351 · a done account shows its own result
+    if (lwDone(LC_ACC[ki].k)) { lw.step = "res"; return; } // V364 · a done account → the overall result (no result page per account)
     lw.k = ki; lw.i = lwsFirstGap(LC_ACC[ki].k); lw.step = "q";
   }
   function lwsTileStat(ans, k) { // the status line on an account card once it is done
@@ -10371,11 +10678,11 @@ window.addEventListener("error", function (e) {
   }
   const lwsTiles = (ans, card) => '<div class="lw-tiles lws-tiles">' + LC_ACC.map((a) => { const st = lwsTileStat(ans, a.k);
     return '<button type="button" class="lw-tile lws-acc' + (st ? " is-done" : "") + '" style="--c:' + a.c + '" ' + (card ? 'data-lwsact="acc"' : 'data-lws="acc"') + ' data-k="' + a.k + '" aria-label="' + a.t + (st ? " · ดูผล" : " · ทำ 16 ข้อ") + '"><i>' + lcSvg(a.ico, 26) + "</i><b>" + a.t + "</b><small>" + a.about + "</small>" + st + "</button>"; }).join("") + "</div>";
-  function lwsOpen(agentId, go, card) {
+  function lwsOpen(agentId, go, card, forP) { // V364 · forP: done with this prospect on the data form; the result goes with the name
     if (document.querySelector(".lw-mode")) return;
-    const m = lwsMem[agentId] || (lwsMem[agentId] = { ans: {}, lock: {} });
+    const mk = forP ? agentId + ":" + forP : agentId, m = lwsMem[mk] || (lwsMem[mk] = { ans: {}, lock: {} });
     LC_ACC.forEach((a) => (m.ans[a.k] = m.ans[a.k] || []));
-    lw = { self: true, agent: agentId, card: !!card, step: "intro", k: 0, i: 0, only: null, ans: m.ans, lock: m.lock, name: "", f: { first: "", last: "", age: "", prov: "", phone: "", email: "", consent: "", pn: false }, err: {} };
+    lw = { self: true, agent: agentId, card: !!card, forP: forP || null, mk, step: "intro", k: 0, i: 0, only: null, ans: m.ans, lock: m.lock, name: "", f: { first: "", last: "", age: "", prov: "", phone: "", email: "", consent: "", pn: false }, err: {} };
     if (go) lwsGo(go === "all" ? null : go);
     const el = document.createElement("div"); el.className = "lw-mode lws"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "สำรวจ 4 บัญชีชีวิต");
     document.body.appendChild(el); document.documentElement.classList.add("lw-on"); lwsDraw();
@@ -10402,13 +10709,13 @@ window.addEventListener("error", function (e) {
         "</div>";
     } else if (lw.step === "q") {
       const a = LC_ACC[lw.k], q = lwItems(a)[lw.i], cur = lw.ans[a.k][lw.i], tot = lw.only ? 16 : 64, n = lw.only ? lw.i : lw.k * 16 + lw.i;
-      h = '<header class="lws-hd">' + LWS_BACK + '<i class="lws-hi" style="--c:' + a.c + '">' + lcSvg(a.ico, 16) + "</i><b>" + lwsName(a) + '</b><span class="lws-hn">' + (lw.i + 1) + "/16</span></header>" + '<div class="lws-b"><p class="lws-cnt">' + (lw.only ? "ด้านนี้" : "ทั้งหมด") + " ข้อ " + (n + 1) + " จาก " + tot + "</p>" +
+      const fl = lw.flash ? lcAcc(lw.flash) : null, nDone = LC_ACC.filter((x) => lwDone(x.k)).length; lw.flash = null; // V364 · the note after an account is done
+      h = '<header class="lws-hd">' + LWS_BACK + '<i class="lws-hi" style="--c:' + a.c + '">' + lcSvg(a.ico, 16) + "</i><b>" + lwsName(a) + '</b><span class="lws-hn">' + (lw.i + 1) + "/16</span></header>" + '<div class="lws-b">' +
+        (fl ? '<div class="lws-flash" role="status"><i aria-hidden="true">✓</i><span>เสร็จด้าน' + fl.t + "แล้ว<b>ต่อด้านที่ " + (nDone + 1) + " " + a.t + '</b></span><em aria-hidden="true">' + LC_ACC.map((x) => '<s class="' + (lwDone(x.k) ? "on" : "") + '"></s>').join("") + "</em></div>" : "") + '<p class="lws-cnt">' + (lw.only ? "ด้านนี้" : "ทั้งหมด") + " ข้อ " + (n + 1) + " จาก " + tot + "</p>" +
         '<div class="lws-prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + n + '" aria-label="ความคืบหน้า"><i style="width:' + ((n / tot) * 100).toFixed(1) + '%"></i></div>' +
         '<div class="lw-qcard" style="--c:' + a.c + '"><div class="lw-art">' + LW_ART(a, lw.i) + '</div><p class="lw-qt">' + esc(q.t) + "</p></div>" +
         '<div class="lws-yn"><button type="button" class="' + (cur === true ? "on" : "") + '" data-lws="yes" aria-pressed="' + (cur === true) + '">ใช่</button><button type="button" class="' + (cur === false ? "on" : "") + '" data-lws="no" aria-pressed="' + (cur === false) + '">ไม่ใช่</button></div>' +
         (typeof cur === "boolean" ? '<p class="lws-prev">คำตอบที่เลือกไว้ยังอยู่ · แตะเพื่อเปลี่ยนได้</p>' : "") + "</div>";
-    } else if (lw.step === "acc") {
-      h = lwsAccPage(lcAcc(lw.ak));
     } else if (lw.step === "res") {
       h = lwsResPage();
     } else if (lw.step === "form") {
@@ -10427,23 +10734,19 @@ window.addEventListener("error", function (e) {
     }
     el.innerHTML = '<div class="lws-wrap lws-s-' + lw.step + '">' + h + "</div>"; el.scrollTop = 0;
   }
-  // V351 · after the 16 items of one account: its score, level, the deposits / withdrawals said "yes", three deposits to start with, and the next account one tap away
-  function lwsAccPage(a) {
-    const ans = lw.ans[a.k] || [], items = lwItems(a), v = lwScore(a.k), lv = lcLevel(v);
-    const dep = items.filter((q, i) => q.sign > 0 && ans[i]).length, wd = items.filter((q, i) => q.sign < 0 && ans[i]).length;
-    const tips = items.map((q, i) => (q.sign > 0 && !ans[i] ? q.t : "")).filter(Boolean).slice(0, 3);
-    const nx = lwsNextAcc(LC_ACC.indexOf(a) + 1), nAcc = nx >= 0 ? LC_ACC[nx] : null, n = LC_ACC.filter((x) => lwDone(x.k)).length;
-    const dots = '<div class="lws-dots" aria-label="ทำแล้ว ' + n + ' จาก 4 ด้าน">' + LC_ACC.map((x) => '<span class="' + (lwDone(x.k) ? "on" : "") + '"></span>').join("") + "</div>";
-    return '<header class="lws-hd">' + LWS_BACK + "<b>ผลด้าน" + a.t + '</b><span class="lws-hn">' + n + " จาก 4 ด้าน</span></header>" +
-      '<div class="lws-b lws-acc-r">' + dots + '<div class="lws-ah"><i class="lws-big-i" style="--c:' + a.c + '">' + lcSvg(a.ico, 30) + "</i><b>" + lwsName(a) + "</b><small>" + a.about + "</small></div>" +
-      '<div class="lws-score"><b class="' + (v < 0 ? "neg" : "") + '">' + lwsNum(v) + '</b><small>จาก 8 คะแนน</small></div><div class="lws-lvrow"><span class="lws-lvc ' + lv[1] + '">' + lv[0] + "</span></div>" +
-      '<div class="lws-scale" aria-hidden="true"><i class="bar"></i><i class="pin" style="left:' + (((v + 8) / 16) * 100).toFixed(1) + '%"></i><span style="left:0">−8</span><span style="left:50%">0</span><span style="left:100%">+8</span></div>' +
-      '<p class="lws-dw">ตอบ “ใช่” รายการฝาก ' + dep + " ข้อ · รายการถอน " + wd + " ข้อ</p>" +
-      (tips.length ? '<div class="lws-tips"><b>ลองเริ่มเติมจาก</b><ul>' + tips.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ul></div>" : '<div class="lws-tips"><b>ฝากครบทุกรายการแล้ว</b><p>รักษาไว้ให้สม่ำเสมอ</p></div>') +
-      (nAcc ? '<button class="btn lws-go lws-next" type="button" data-lws="next">ทำด้านต่อไป · ' + nAcc.t + " " + lcSvg('<path d="M5 12h14M13 6l6 6-6 6"/>', 20) + "</button>" +
-          '<div class="lws-two"><button class="btn lws-share" type="button" data-lws="cards">เลือกด้านอื่น</button><button class="btn lws-share" type="button" data-lws="res">ดูผลที่ทำแล้ว</button></div>'
-        : '<button class="btn lws-go lws-next" type="button" data-lws="res">ดูผลรวม 4 ด้าน ' + lcSvg('<path d="M5 12h14M13 6l6 6-6 6"/>', 20) + "</button>") + "</div>";
+  // V364 · บัญชีชีวิตดี 4 ด้าน on part 2 of the prospect data form: start it with the prospect, or its saved result (scores only)
+  function lwFormCard(p) {
+    const r = p.lws && p.lws.sc ? p.lws : null, lock = masked(p);
+    if (!r) return '<div class="lw-fc"><div class="lw-fc-h"><b>บัญชีชีวิตดี 4 ด้าน</b><small class="muted">ไม่บังคับ</small></div><p class="muted">ชวนผู้มุ่งหวังตอบ 64 ข้อ “ใช่ / ไม่ใช่” ประมาณ 8–10 นาที ระบบนำผลไปช่วยแนะนำผลิตภัณฑ์</p>' +
+      '<div class="lw-fc-g off">' + LC_ACC.map((a) => '<div class="lw-fc-a"><i style="--c:' + a.c + '">' + lcSvg(a.ico, 18) + "</i><b>" + a.t + "</b></div>").join("") + "</div>" +
+      (lock ? "" : '<button class="btn primary lw-fc-go" type="button" data-lwsact="forp" data-id="' + p.id + '">ทำแบบสำรวจกับผู้มุ่งหวัง</button><button class="linkbtn lw-fc-link" type="button" data-lwsact="share">ส่งลิงก์ให้ผู้มุ่งหวังทำเอง</button><small class="muted lw-fc-hint">ผลจากลิงก์จะเข้ารายชื่อนี้เมื่อเบอร์มือถือตรงกัน</small>') + "</div>";
+    const done = LC_ACC.filter((a) => r.sc[a.k] != null), all = done.length === 4, bal = all ? lcBalance(r.sc) : null;
+    return '<div class="lw-fc is-done"><div class="lw-fc-h"><b>บัญชีชีวิตดี 4 ด้าน</b><small class="muted">ทำเมื่อ ' + thDate(String(r.at || todayISO).slice(0, 10), { day: "numeric", month: "short", year: "2-digit" }) + "</small></div>" +
+      '<div class="lw-fc-lv ' + (bal ? bal[1] : "") + '"><b>' + (bal ? bal[0] : "ทำแล้ว " + done.length + " จาก 4 ด้าน") + "</b>" + ((r.low || []).length && bal && bal[0] !== "ชีวิตสมดุล" ? "<span>ควรเติม <b>" + r.low.map((k) => lcAcc(k).t).join(" และ ") + "</b> ก่อน</span>" : "") + "</div>" +
+      '<div class="lw-fc-g">' + LC_ACC.map((a) => { const v = r.sc[a.k], lv = v == null ? null : lcLevel(v); return '<div class="lw-fc-a' + (bal && bal[0] !== "ชีวิตสมดุล" && (r.low || []).includes(a.k) ? " low" : "") + '"><i style="--c:' + a.c + '">' + lcSvg(a.ico, 18) + "</i><b>" + a.t + "</b>" + (v == null ? '<small class="muted">ยังไม่ทำ</small>' : '<span class="lw-fc-v' + (v < 0 ? " neg" : "") + '">' + lwsNum(v) + '</span><span class="lws-lvc ' + lv[1] + '">' + lv[0] + "</span>") + "</div>"; }).join("") + "</div>" +
+      (lock ? "" : '<button class="btn lw-fc-go" type="button" data-lwsact="forp" data-id="' + p.id + '">ทำแบบสำรวจใหม่</button>') + "</div>";
   }
+  // V364 · the result page of one account is gone: the survey moves on to the next account by itself
   // V351 · the overall result: level → the booklet's chart with the account names at the corners → what each account is → the criteria → actions
   function lwsResPage() {
     const sc = lwsScores(), done = LC_ACC.filter((a) => sc[a.k] != null), all = done.length === 4;
@@ -10461,7 +10764,10 @@ window.addEventListener("error", function (e) {
       '<h4>วิธีเช็ก “สมดุลชีวิต” (ตามคู่มือ)</h4><div class="lws-tri"><div class="ok"><b>ชีวิตสมดุล</b>ไม่มีบัญชีไหนต่ำกว่า 0 และอย่างน้อย 3 บัญชีอยู่ในระดับ 4 คะแนนขึ้นไป</div><div class="warm"><b>เริ่มเสียสมดุล</b>มี 1–2 บัญชีต่ำกว่า 0 หรือมีช่องว่างคะแนนระหว่างบัญชีมากกว่า 6 คะแนน</div><div class="hot"><b>เสี่ยงเสียสมดุลระยะยาว</b>มีบัญชีต่ำกว่า −3 ติดต่อกันหลายด้าน หรือมีเพียงด้านเดียวที่สูงมาก แต่ด้านอื่นติดลบ</div></div></details>';
     const more = !all ? '<button class="btn lws-go" type="button" data-lws="next">ทำด้านอื่นต่อ ' + lcSvg('<path d="M5 12h14M13 6l6 6-6 6"/>', 20) + "</button>" : "";
     // the agent with the prospect: add them as a name (the list form) · the prospect on their own phone: ask for a call back
-    const act = lw.card ? '<button class="btn ' + (all ? "lws-go" : "lws-share") + '" type="button" data-lws="add">' + lcSvg('<path d="M12 5v14M5 12h14"/>', 20) + "เพิ่มผู้มุ่งหวัง</button>"
+    const fp = lw.forP && findP(lw.forP);
+    if (fp && done.length && !masked(fp)) { const r = lwsResult(); fp.lws = Object.assign({}, fp.lws || {}, { level: r.level, low: r.low, at: r.at, sc: r.sc, by: "agent" }); save(); } // V364 · scores only, never the answers
+    const act = fp ? '<p class="lws-saved" role="status">' + lcSvg('<path d="M20 6L9 17l-5-5"/>', 20) + "บันทึกผลให้ " + esc(pName(fp)) + ' แล้ว</p><button class="btn lws-go" type="button" data-lws="close">กลับไปกรอกข้อมูลผู้มุ่งหวัง</button>'
+      : lw.card ? '<button class="btn ' + (all ? "lws-go" : "lws-share") + '" type="button" data-lws="add">' + lcSvg('<path d="M12 5v14M5 12h14"/>', 20) + "เพิ่มผู้มุ่งหวัง</button>"
       : '<div class="lws-cta' + (all ? "" : " soft") + '"><b>ชีวิตดีในแบบคุณ วางแผนต่อได้</b><p>ให้ที่ปรึกษาช่วยแนะนำแนวทางดูแลและวางแผนชีวิตทั้ง 4 ด้าน ให้เหมาะกับเป้าหมายของคุณ</p><button class="btn ' + (all ? "lws-go" : "lws-share") + '" type="button" data-lws="form">รับคำปรึกษาฟรี</button></div>';
     return lwsHead("ผลสำรวจสมดุลชีวิตของคุณ", true) + '<div class="lws-b lws-res">' + head + lwsChart(sc) + more + rows + crit + act +
       '<button class="btn lw-save" type="button" data-lws="save">' + lcSvg(LWS_DL, 22) + "บันทึกรูปภาพ</button>" +
@@ -10505,6 +10811,7 @@ window.addEventListener("error", function (e) {
       if (c.dataset.lwsact === "share") return lwsShare(me().id);
       if (c.dataset.lwsact === "all") return lwsOpen(me().id, "all", true);
       if (c.dataset.lwsact === "acc") return lwsOpen(me().id, c.dataset.k, true);
+      if (c.dataset.lwsact === "forp") { const p = findP(c.dataset.id); if (!p || masked(p)) return; delete lwsMem[me().id + ":" + p.id]; return lwsOpen(me().id, "all", true, p.id); } // V364 · from the prospect data form
       return;
     }
     const m = e.target.closest(".lw-mode.lws"); if (!m || !lw || !lw.self) return;
@@ -10516,7 +10823,11 @@ window.addEventListener("error", function (e) {
     else if (k === "yes" || k === "no") {
       acc && (lw.ans[acc.k][lw.i] = k === "yes");
       if (lw.i < 15) lw.i++;
-      else { lw.ak = acc.k; lw.lock[acc.k] = true; lw.step = "acc"; } // V351 · every account ends on its own result (answers final from here)
+      else { // V364 · no result page per account: straight on to the next account still open (a short note), the overall result after all 4
+        const nx = lwsNextAcc(lw.k + 1);
+        if (nx < 0) lw.step = "res";
+        else { lw.flash = acc.k; lw.k = nx; lw.i = lwsFirstGap(LC_ACC[nx].k); if (lw.only) lw.only = LC_ACC[nx].k; }
+      }
     } else if (k === "back") {
       if (lw.step === "q") { // answers are kept · never back into an account already summed up
         let pj = lw.k - 1; while (pj >= 0 && lw.lock[LC_ACC[pj].k]) pj--; // skip accounts already summed up
@@ -10533,7 +10844,7 @@ window.addEventListener("error", function (e) {
     }
     else if (k === "save") return lwShare();
     else if (k === "share") return lwsShare(lw.agent);
-    else if (k === "again") { const ag = lw.agent, cd = lw.card; delete lwsMem[ag]; lwsClose(); return cd ? undefined : lwsOpen(ag); } // V344 · start over from the intro, answers cleared
+    else if (k === "again") { const ag = lw.agent, cd = lw.card; delete lwsMem[lw.mk || ag]; lwsClose(); return cd ? undefined : lwsOpen(ag); } // V344 · start over from the intro, answers cleared
     else if (k === "close") return lwsClose();
     else return;
     lwsDraw();
@@ -10545,6 +10856,159 @@ window.addEventListener("error", function (e) {
     lw.err = lwsCheck(); if (Object.keys(lw.err).length) { lwsDraw(); const f = document.querySelector('.lws [aria-invalid="true"], .lws .bad input'); if (f) f.focus(); return; }
     lwsSubmit();
   });
+  /* ---------- V364 · Welcome · the first time a person opens AAM each day (not Admin) ----------
+     B1 "พระอาทิตย์ส่งยิ้ม": a greeting by the time of day and one line of encouragement · no work figures.
+     On the person's birthday the birthday card (H2 "เค้กเทียนสว่าง") shows instead, and it can be saved to the phone's photos.
+     Same card as the wheel and the gift box (.celebrate · .cel-card · ✕ · glossy picture with glow and sparkles).
+     Seen once a day per device (localStorage "aam-hello": user → date) · nothing is added to the saved data except the
+     birthday day and month of each user (S.ubday, "MM-DD", no year), set by Admin on the การใช้งาน page. */
+  const WL_KEY = "aam-hello";
+  const WL_FROM = "สายงานกลยุทธ์ช่องทางตัวแทนและที่ปรึกษาทางการเงิน";
+  const WL_MSG = [
+    "ทุกการพูดคุยของคุณวันนี้ คือการส่งต่อความห่วงใยให้อีกหนึ่งครอบครัว",
+    "ความตั้งใจของคุณ ทำให้หลายครอบครัวอุ่นใจขึ้น",
+    "ก้าวเล็ก ๆ ทุกวัน พาไปถึงเป้าหมายใหญ่ได้เสมอ",
+    "เริ่มวันด้วยรอยยิ้ม แล้วสิ่งดี ๆ จะตามมาค่ะ",
+    "เมื่อวานคุณทำได้ดีแล้ว วันนี้ก็ทำได้แน่นอน",
+    "ความใส่ใจเล็ก ๆ ของคุณ สร้างความมั่นใจให้คนรอบข้างได้มากกว่าที่คิด",
+    "ทุกคำแนะนำที่จริงใจ คือของขวัญที่มีค่าสำหรับทุกครอบครัว",
+    "วันนี้เป็นอีกวันที่ดี ในการช่วยให้ใครสักคนวางแผนชีวิตได้มั่นคงขึ้น"
+  ];
+  const WL_MON = "สัปดาห์ใหม่ พลังใหม่ ไปด้วยกันนะคะ";
+  const HBD_MSG = [
+    "ขอบคุณที่ตั้งใจดูแลทุกครอบครัวเสมอ ขอให้ปีนี้เป็นปีที่ดีที่สุดของคุณค่ะ",
+    "ขอให้ปีนี้สดใสทุกวัน สุขภาพแข็งแรง และสำเร็จในทุกสิ่งที่ตั้งใจนะคะ",
+    "วันนี้เป็นวันของคุณ ขอให้มีแต่รอยยิ้มและเรื่องดี ๆ ตลอดทั้งปีนะคะ"
+  ];
+  const wlHash = (s) => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 1000003; return h; };
+  // one message a day, never the same as yesterday's
+  function wlMsg(day) {
+    if (parse(day).getDay() === 1) return WL_MON;
+    const i = wlHash(day) % WL_MSG.length, y = wlHash(iso(addDays(parse(day), -1))) % WL_MSG.length;
+    return WL_MSG[i === y ? (i + 1) % WL_MSG.length : i];
+  }
+  const hbdMsg = (id, year) => { const i = wlHash(id + year) % HBD_MSG.length, y = wlHash(id + (year - 1)) % HBD_MSG.length; return HBD_MSG[i === y ? (i + 1) % HBD_MSG.length : i]; };
+  const wlHello = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? "อรุณสวัสดิ์ค่ะ" : h >= 12 && h < 17 ? "สวัสดีตอนบ่ายค่ะ" : "สวัสดีตอนเย็นค่ะ"; };
+  function wlSeen() { try { return JSON.parse(localStorage.getItem(WL_KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function wlMark(id) { try { const o = wlSeen(); o[id] = todayISO; localStorage.setItem(WL_KEY, JSON.stringify(o)); } catch (e) {} }
+  // birthdays: day and month only · the sample data gives every user one, once (a saved one is never replaced)
+  function ensureUserBdays() {
+    S.ubday = S.ubday || {};
+    USERS.forEach((u) => { if (!S.ubday[u.id]) { const h = wlHash("bd" + u.id), m = (h % 12) + 1, d = (Math.floor(h / 12) % 28) + 1; S.ubday[u.id] = pad(m) + "-" + pad(d); } });
+  }
+  const ubday = (id) => ((S.ubday || {})[id]) || "";
+  const isBday = (id) => !!ubday(id) && ubday(id) === todayISO.slice(5);
+  const bdayText = (mmdd) => (mmdd ? +mmdd.slice(3) + " " + MON_TH[+mmdd.slice(0, 2) - 1] : "");
+  // called by render(): home page, nothing else on top, once a day
+  function maybeWelcome() {
+    if (S.role === "admin" || current !== "home" || document.querySelector(".lw-mode, .lws-photo")) return;
+    const id = me().id; if (!id || wlSeen()[id] === todayISO) return;
+    if (document.querySelector(".celebrate")) { if (!isBday(id)) wlMark(id); return; } // one popup at a time: a celebration greets today · the birthday card waits for the next home page
+    wlMark(id);
+    if (isBday(id)) hbdOpen(id); else welcomeOpen(id);
+  }
+  const WL_SPK = (x, y, k, c) => '<path transform="translate(' + x + " " + y + ") scale(" + k + ')" d="M0 -9 L2.6 -2.6 L9 0 L2.6 2.6 L0 9 L-2.6 2.6 L-9 0 L-2.6 -2.6 Z" fill="' + c + '"/>';
+  const WL_SUN = (cx, cy, r) => '<g transform="translate(' + cx + " " + cy + ") scale(" + (r / 46) + ')"><circle r="46" fill="url(#wlSun)"/><ellipse cx="-16" cy="-24" rx="14" ry="8" fill="#fff" opacity=".55" transform="rotate(-25 -16 -24)"/>' +
+    '<ellipse cx="-15" cy="-2" rx="5" ry="6.5" fill="#5A3A00"/><ellipse cx="15" cy="-2" rx="5" ry="6.5" fill="#5A3A00"/><circle cx="-13" cy="-4.5" r="1.8" fill="#fff"/><circle cx="17" cy="-4.5" r="1.8" fill="#fff"/>' +
+    '<path d="M-13 14 Q0 27 13 14" stroke="#5A3A00" stroke-width="4" fill="#C2410C" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-29" cy="10" rx="8" ry="5" fill="#FF8A65" opacity=".55"/><ellipse cx="29" cy="10" rx="8" ry="5" fill="#FF8A65" opacity=".55"/></g>';
+  const WL_DEFS = '<defs><radialGradient id="wlGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7FD3F5" stop-opacity=".9"/><stop offset=".55" stop-color="#00AEEF" stop-opacity=".25"/><stop offset="1" stop-color="#00AEEF" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="wlSun" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".45" stop-color="#FFD84D"/><stop offset="1" stop-color="#F5A600"/></radialGradient>' +
+    '<linearGradient id="wlRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#FFB81C"/></linearGradient>' +
+    '<linearGradient id="hbF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2EC4F7"/><stop offset="1" stop-color="#0079C9"/></linearGradient>' +
+    '<linearGradient id="hbF2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4EA4E"/><stop offset="1" stop-color="#9DB51A"/></linearGradient>' +
+    '<linearGradient id="hbT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3F5FD"/></linearGradient></defs>';
+  // B1 · the smiling sun with soft clouds
+  const WL_ART = '<svg class="wl-art" viewBox="0 0 300 200" aria-hidden="true">' + WL_DEFS + '<circle cx="150" cy="104" r="96" fill="url(#wlGlow)"/>' +
+    '<g fill="url(#wlRay)">' + [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((a) => '<path transform="translate(150 100) rotate(' + a + ')" d="M-7 -60 Q0 -86 7 -60 Z"/>').join("") + "</g>" +
+    WL_SUN(150, 100, 50) + '<ellipse cx="150" cy="188" rx="56" ry="7" fill="#0058A9" opacity=".14"/>' +
+    '<g fill="#fff" stroke="#D6EEF9" stroke-width="2"><path d="M30 150 a16 16 0 0 1 22 -14 a20 20 0 0 1 36 6 a13 13 0 0 1 0 26 h-52 a12 12 0 0 1 -6 -18z"/><path d="M216 160 a14 14 0 0 1 20 -12 a18 18 0 0 1 32 5 a11 11 0 0 1 0 23 h-46 a11 11 0 0 1 -6 -16z"/></g>' +
+    WL_SPK(50, 50, 1.1, "#BCD631") + WL_SPK(252, 38, .9, "#00AEEF") + WL_SPK(269, 111, .8, "#BCD631") + WL_SPK(29, 107, .8, "#00AEEF") + "</svg>";
+  // H2 · the two-tier cake with three candles (also drawn into the saved picture)
+  const HB_CANDLE = (x, y, h) => '<g transform="translate(' + x + " " + y + ')"><rect x="4" y="12" width="6" height="' + (h - 14) + '" rx="2" fill="#fff" stroke="#9FDDF6"/><path d="M4 18 l6 -3 M4 25 l6 -3 M4 32 l6 -3" stroke="#00AEEF" stroke-width="1.6"/>' +
+    '<path d="M7 1 C11 6 10 10 7 11 C4 10 3 6 7 1z" fill="#FFB81C"/><path d="M7 5 C8.6 7.5 8.3 9 7 9.6 C5.7 9 5.4 7.5 7 5z" fill="#FFF3B0"/></g>';
+  const HB_CAKE = '<circle cx="150" cy="112" r="96" fill="url(#wlGlow)"/><ellipse cx="150" cy="198" rx="84" ry="9" fill="#0058A9" opacity=".18"/><ellipse cx="150" cy="190" rx="92" ry="12" fill="#fff" stroke="#D3DFEA" stroke-width="2"/>' +
+    '<path d="M76 140 V182 Q150 200 224 182 V140 Z" fill="url(#hbF)"/><ellipse cx="150" cy="140" rx="74" ry="14" fill="url(#hbT)"/>' +
+    '<path d="M76 140 q0 14 10 14 q8 0 8 -8 q4 14 14 12 q10 -2 8 -8 q6 12 18 10 q10 -2 8 -10 q6 14 18 12 q10 -2 8 -8 q6 12 18 10 q12 -2 8 -10 q6 10 14 8 q8 -2 6 -12" fill="#fff"/>' +
+    '<path d="M84 158 V176" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".3"/><circle cx="110" cy="172" r="4" fill="#BCD631"/><circle cx="150" cy="178" r="4" fill="#BCD631"/><circle cx="190" cy="172" r="4" fill="#BCD631"/>' +
+    '<path d="M104 96 V132 Q150 146 196 132 V96 Z" fill="url(#hbF2)"/><ellipse cx="150" cy="96" rx="46" ry="10" fill="url(#hbT)"/>' +
+    '<path d="M104 96 q0 12 8 12 q8 0 6 -8 q4 12 12 10 q8 -2 6 -8 q6 12 14 10 q8 -2 6 -8 q6 12 14 10 q8 -2 6 -8 q4 10 10 8 q6 -2 4 -10" fill="#fff"/>' +
+    '<path d="M112 110 V126" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/>' + HB_CANDLE(122, 52, 44) + HB_CANDLE(143, 46, 48) + HB_CANDLE(164, 52, 44) +
+    '<circle cx="150" cy="50" r="18" fill="#FFE27A" opacity=".35"/>' + WL_SPK(50, 50, 1.1, "#BCD631") + WL_SPK(252, 42, .9, "#00AEEF") + WL_SPK(265, 117, .8, "#BCD631") + WL_SPK(35, 127, .8, "#00AEEF");
+  const HB_ART = '<svg class="wl-art" viewBox="0 0 300 210" aria-hidden="true">' + WL_DEFS + HB_CAKE + "</svg>";
+  function wlCard(cls, label, inner, onClick) {
+    toastQ.length = 0;
+    const el = document.createElement("div");
+    el.className = "celebrate wl-pop"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", label);
+    el.innerHTML = '<canvas class="confetti" aria-hidden="true"></canvas><div class="cel-card wl-card ' + cls + '"><button type="button" class="cel-x" data-wl="close" aria-label="ปิด">✕</button>' + inner + "</div>";
+    document.body.appendChild(el);
+    const close = () => { el.remove(); document.removeEventListener("keydown", onKey); render(); };
+    const onKey = (e) => { if (e.key === "Escape" && !document.querySelector(".lws-photo")) close(); };
+    document.addEventListener("keydown", onKey);
+    el.addEventListener("click", (e) => { const b = e.target.closest("[data-wl]"); if (!b) { if (e.target === el) close(); return; } if (b.dataset.wl === "close" || b.dataset.wl === "go") return close(); if (onClick) onClick(b.dataset.wl, b); });
+    (el.querySelector(".cel-btns .btn") || el.querySelector(".cel-x")).focus();
+    return el;
+  }
+  function welcomeOpen(id) {
+    const u = userById(id);
+    wlCard("wl-hello", wlHello() + " " + firstName(u),
+      '<div class="sec-tag">' + thDate(todayISO, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + "</div>" + WL_ART +
+      "<h2>" + wlHello() + "<br>" + esc(firstName(u)) + '</h2><div class="wl-quote"><p>' + wlMsg(todayISO) + "</p></div>" +
+      '<div class="cel-btns"><button class="btn add-one" type="button" data-wl="go">พร้อมเริ่มวันใหม่</button></div>');
+  }
+  function hbdOpen(id) {
+    const u = userById(id), msg = hbdMsg(id, +todayISO.slice(0, 4));
+    const el = wlCard("wl-hbd", "สุขสันต์วันเกิด " + firstName(u),
+      '<div class="sec-tag">วันพิเศษของคุณ · ' + thDate(todayISO, { day: "numeric", month: "long" }) + "</div>" + HB_ART +
+      "<h2>สุขสันต์วันเกิดค่ะ<br>" + esc(firstName(u)) + ' 🎂</h2><div class="wl-quote"><p>' + msg + '</p></div><p class="wl-from">ด้วยรักจาก<br>สายงานกลยุทธ์ช่องทางตัวแทน<br>และที่ปรึกษาทางการเงิน</p>' +
+      '<div class="cel-btns"><button class="btn add-one" type="button" data-wl="go">อธิษฐานแล้ว เป่าเทียนเลย</button>' +
+      '<button class="btn ghost wl-save" type="button" data-wl="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>บันทึกการ์ดลงอัลบั้มรูป</button></div>',
+      (k, b) => { if (k === "save") hbdSave(u, msg, b); });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) confetti(el.querySelector("canvas"));
+  }
+  // the card as a 1080 × 1350 picture: the share sheet (save to Photos) → a full picture to press and hold → a file
+  function hbdImage(u, msg) {
+    const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const x = cv.getContext("2d"), D = "'IBM Plex Sans Thai', Anuphan, Prompt, sans-serif";
+    const bg = x.createRadialGradient(W / 2, 400, 40, W / 2, 400, 900); bg.addColorStop(0, "#E6F7FE"); bg.addColorStop(.5, "#F7FCFF"); bg.addColorStop(1, "#FFFFFF");
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    const hd = x.createLinearGradient(0, 0, W, 0); hd.addColorStop(0, "#0058A9"); hd.addColorStop(1, "#00AEEF"); x.fillStyle = hd; x.fillRect(0, 0, W, 22); x.fillStyle = "#BCD631"; x.fillRect(0, 22, W, 8);
+    [[80, 120, "#00AEEF", 20], [180, 300, "#BCD631", -30], [940, 150, "#0058A9", 40], [1000, 360, "#BCD631", -12], [60, 520, "#7FD3F5", 60], [900, 600, "#00AEEF", -40]].forEach(([px, py, c, r]) => { x.save(); x.translate(px, py); x.rotate(r * Math.PI / 180); x.fillStyle = c; x.fillRect(-11, -17, 22, 34); x.restore(); });
+    const wrap = (t, max) => { const ws = typeof Intl !== "undefined" && Intl.Segmenter ? [...new Intl.Segmenter("th", { granularity: "word" }).segment(t)].map((w) => w.segment) : [...t]; const out = []; let cur = "";
+      ws.forEach((w) => { if (x.measureText(cur + w).width > max && cur.trim()) { out.push(cur.trim()); cur = w; } else cur += w; }); if (cur.trim()) out.push(cur.trim()); return out; };
+    const text = () => {
+      x.textAlign = "center"; x.fillStyle = "#0058A9"; x.font = "700 88px " + D; x.fillText("สุขสันต์วันเกิดค่ะ", W / 2, 680); x.fillText(firstName(u) + " 🎂", W / 2, 790);
+      x.font = "600 42px " + D; const ls = wrap(msg, 760), bh = 70 + ls.length * 64, by = 850;
+      x.fillStyle = "#DDF3FC"; x.beginPath(); if (x.roundRect) x.roundRect(110, by, 860, bh, 36); else x.rect(110, by, 860, bh); x.fill();
+      x.fillStyle = "#00294F"; ls.forEach((l, i) => x.fillText(l, W / 2, by + 78 + i * 64));
+      x.fillStyle = "#4F6378"; x.font = "500 32px " + D; x.fillText("ด้วยรักจาก", W / 2, by + bh + 62); x.fillText(WL_FROM, W / 2, by + bh + 108);
+      x.fillStyle = "#0058A9"; x.fillRect(0, H - 92, W, 92); x.fillStyle = "#fff"; x.textAlign = "left"; x.font = "700 34px " + D; x.fillText("AAM · Agent Activity Management", 56, H - 34);
+      x.textAlign = "right"; x.font = "500 30px " + D; x.fillText(thDate(todayISO, { day: "numeric", month: "short", year: "numeric" }), W - 56, H - 34);
+    };
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" width="760" height="532">' + WL_DEFS + HB_CAKE + "</svg>";
+    return new Promise((ok) => {
+      const done = () => { text(); try { cv.toBlob((b) => ok(b ? new File([b], "การ์ดวันเกิด " + firstName(u).replace(/[\\/:*?"<>|]/g, "") + ".png", { type: "image/png" }) : null), "image/png"); } catch (e) { ok(null); } };
+      const img = new Image(); img.onload = () => { try { x.drawImage(img, (W - 760) / 2, 70, 760, 532); } catch (e) {} done(); }; img.onerror = done;
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    });
+  }
+  async function hbdSave(u, msg, b) {
+    if (b) b.disabled = true;
+    const f = await hbdImage(u, msg); if (b) b.disabled = false;
+    if (!f) return toast("สร้างรูปไม่ได้ · ถ่ายภาพหน้าจอแทนได้");
+    try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    if (matchMedia("(pointer: coarse)").matches && !lwsPhotoOpen) return lwsPhoto(f, "การ์ดวันเกิด");
+    return lwDownload(f, "บันทึกการ์ดแล้ว");
+  }
+  // Admin · the birthday of a user (day and month)
+  function ubdayEdit(id) {
+    const u = userById(id); if (!u) return;
+    const cur = ubday(id), d = cur ? +cur.slice(3) : 0, m = cur ? +cur.slice(0, 2) : 0;
+    openDialog("วันเกิดของ" + esc(staffName(u)),
+      '<p class="muted">เก็บเฉพาะวันและเดือน ใช้แสดงการ์ดอวยพรวันเกิดเมื่อเปิดแอปในวันนั้น</p><div class="row2"><div class="field"><label for="ubD">วัน</label><select id="ubD" name="d" required data-label="วัน"><option value="">เลือกวัน</option>' +
+      Array.from({ length: 31 }, (_, i) => '<option value="' + (i + 1) + '"' + (d === i + 1 ? " selected" : "") + ">" + (i + 1) + "</option>").join("") + '</select></div><div class="field"><label for="ubM">เดือน</label><select id="ubM" name="m" required data-label="เดือน"><option value="">เลือกเดือน</option>' +
+      MON_TH.map((t, i) => '<option value="' + (i + 1) + '"' + (m === i + 1 ? " selected" : "") + ">" + t + "</option>").join("") + "</select></div></div>",
+      (v) => { const mm = +v.m, dd = Math.min(+v.d, new Date(2024, mm, 0).getDate()); S.ubday = S.ubday || {}; S.ubday[id] = pad(mm) + "-" + pad(dd); toast("บันทึกวันเกิดแล้ว"); }, "บันทึก");
+  }
   /* ---------- event wiring ---------- */
   document.addEventListener("click", (e) => {
     const vtb = e.target.closest("[data-vtab]"); if (vtb) { setViewTab(vtb.dataset.vtab); pDetail = null; gStep = null; gDraft = null; gView = null; render(); return; }
@@ -10595,6 +11059,8 @@ window.addEventListener("error", function (e) {
  // V337 · the WHAM menu is gone (V296): every role with a list opens it on that stage
       case "detail": return openPerson(id);
       case "spin": return spinWheel(me().id);
+      case "ubday": return ubdayEdit(t.dataset.id); // V364 · Admin sets a user's birthday (day and month)
+      case "hbdCard": return hbdOpen(me().id); // V364 · the birthday card again (รางวัลของฉัน, all day on the birthday)
       case "openGift": return openGift(me().id);
       case "prizeGiven": { const z = (S.prizes || []).find((x) => x.id === id); if (z) { z.status = "given"; z.givenDate = todayISO; z.by = me().id; save(); render(); toast("บันทึกการส่งมอบ " + prizeOf(z.item).name + " ให้ " + agentName(z.agentId) + " แล้ว"); } return; }
       // the card's "บันทึกการติดต่อ" goes to that person's page, straight to the contact form (no popup)
@@ -10866,6 +11332,7 @@ window.addEventListener("error", function (e) {
 
   // V261 · a new session (sign-in) starts UM and TM at "ของฉัน"; moving between pages keeps the choice
   try { if (!sessionStorage.getItem("aam-session")) { sessionStorage.setItem("aam-session", "1"); if (S.role === "manager" || S.role === "tm") { S.view = me().id; S.viewTeam = "all"; save(); } } } catch (e) {}
+  ensureUserBdays(); // V364 · before the first screen: the greeting knows whose birthday it is
   render(); try { $("#main").setAttribute("data-ok", "1"); } catch (e) {}
   // V226 · after a refresh, open the same person or record page again (where it leads back stays the same)
   (function restorePage() {
@@ -10880,7 +11347,7 @@ window.addEventListener("error", function (e) {
     } catch (e) { try { localStorage.removeItem("aam-page"); } catch (e2) {} }
   })();
   // V337 · default: a first visit (nothing saved in this browser yet) shows the sample data, the same as the button ใส่ข้อมูลตัวอย่าง (saved data is never replaced)
-  function demoReset() { demoOpen = false; const r = S.role; S = seed(); purgeContacts(); ensureStatus(); rollYear(); ensureGoals(); ensureSurveys(); S.role = r; save(); render(); }
+  function demoReset() { demoOpen = false; const r = S.role; S = seed(); purgeContacts(); ensureStatus(); rollYear(); ensureGoals(); ensureSurveys(); ensureUserBdays(); S.role = r; save(); render(); }
   // V363 · a full page (not modal) closes with Esc like before
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dlg.open && !dlg.matches(":modal")) { e.preventDefault(); dlg.close(); } });
   ensureSurveys(); save(); // V361 · the sample questionnaires and survey results are added once, next to the data already saved (nothing is replaced)

@@ -66,7 +66,9 @@
       fld("อายุ (ปี)", "age", '<input type="number" inputmode="numeric" min="1" max="99" value="' + esc(p.age) + '" placeholder="ไม่บังคับ">') +
       // V267 · อาชีพ: a dropdown grouped like "กลุ่มอาชีพ / อาชีพ" in ส่วนที่ 1; a job typed before V267 stays as its own option
       fld("อาชีพ", "job", '<select><option value="">ไม่บังคับ · เลือกอาชีพ</option>' + (p.job && !Object.values(OCC).some((l) => l.includes(p.job)) ? '<option value="' + esc(p.job) + '" selected>' + esc(p.job) + "</option>" : "") + Object.keys(OCC).map((g) => '<optgroup label="' + esc(g) + '">' + OCC[g].map((o) => '<option value="' + esc(g + "|" + o) + '"' + (p.job === o ? " selected" : "") + ">" + esc(o === "อื่น ๆ" ? "อื่น ๆ (" + g + ")" : o) + "</option>").join("") + "</optgroup>").join("") + "</select>") +
+      '<div class="field full oth-f" id="pJobOth"' + (isOth(p.job) ? "" : " hidden") + '><label for="f-jobOther">ระบุอาชีพ <span class="req" aria-hidden="true">*</span></label><input id="f-jobOther" name="jobOther" maxlength="60" autocomplete="off" required data-label="อาชีพ" placeholder="เช่น นักบัญชีอิสระ" value="' + esc(((p.know && p.know.oth) || {}).occ || "") + '"></div>' + // V364
       '<fieldset class="full met-chips"><legend>แหล่งที่มา <small>(ไม่บังคับ · แตะซ้ำเพื่อยกเลิก)</small></legend><div class="mc-row">' + MET.map((m, i) => '<label class="mchip" title="' + m + '"><input type="radio" name="met" value="' + i + '"' + (p.met === m ? " checked" : "") + "><span>" + MET_SHORT[i] + "</span></label>").join("") + "</div></fieldset>" +
+      '<div class="field full oth-f" id="pMetOth"' + (isOth(p.met) ? "" : " hidden") + '><label for="f-metOther">ระบุแหล่งที่มา <span class="req" aria-hidden="true">*</span></label><input id="f-metOther" name="metOther" maxlength="60" autocomplete="off" required data-label="แหล่งที่มา" placeholder="เช่น เพื่อนบ้าน" value="' + esc(((p.know && p.know.oth) || {}).pmet || "") + '"></div>' + // V364
       // V318 · ช่องทางติดต่อ ตั้งแต่ตอนเพิ่มรายชื่อ: ติ๊กได้เลยถ้ามีอยู่แล้ว ไม่บังคับ · ไม่เก็บเบอร์จริงไว้ในระบบ (เหมือนหน้าอื่นทุกจุด)
       (isNew ? '<fieldset class="full met-chips"><legend>ช่องทางติดต่อ <small>(ไม่บังคับ)</small></legend><div class="mc-row">' +
         '<label class="mchip"><input type="checkbox" name="cSaved"' + (p.cSaved ? " checked" : "") + '><span>บันทึกเบอร์แล้ว</span></label>' +
@@ -77,11 +79,12 @@
     (d) => {
       const [jg, jo] = (d.job || "").includes("|") ? d.job.split("|") : ["", d.job || ""];
       const rec = { name: isNew ? khun(d.name) : d.name, age: +d.age || "", job: jo, met: d.met != null ? MET[+d.met] : p.met || "" };
+      const oth = {}; if (isOth(jo) && d.jobOther) oth.occ = d.jobOther.slice(0, 60); if (isOth(rec.met) && d.metOther) oth.pmet = d.metOther.slice(0, 60); // V364 · the words of "อื่น ๆ"
       if (d.temp) rec.temp = d.temp;
       if (isNew) {
         // added by the agent, so the company channel is always "เพิ่มรายชื่อโดยผู้ใช้"
         const np = Object.assign({ id: nid("p"), agentId: defaultOwner(), source: SOURCES[0], temp: "warm", stage: 0, listed: true, created: todayISO, addedAt: Date.now() * 1000 + S.seq, last: null, lastResult: null, note: d.note }, rec);
-        if (d.sex || jg) np.know = Object.assign(d.sex ? { sex: d.sex } : {}, jg ? { occGroup: jg, occ: jo } : {});
+        if (d.sex || jg || oth.occ || oth.pmet) np.know = Object.assign(d.sex ? { sex: d.sex } : {}, jg ? { occGroup: jg, occ: jo } : {}, oth.occ || oth.pmet ? { oth } : {});
         if (extra) { np.source = extra.source; np.lws = extra.lws; if (extra.done) extra.done(); } // V351 · added from สำรวจ 4 บัญชีชีวิต
         if (d.cSaved) np.cSaved = true; if (d.cLine) np.cLine = true; // V318 · ติ๊กได้ตั้งแต่ตอนเพิ่มรายชื่อ ไม่ต้องกลับมาเพิ่มทีหลัง
         S.prospects.push(np);
@@ -94,12 +97,17 @@
         Object.assign(p, rec, { note: cleanNote(d.note) });
         if (d.sex) knowOf(p).sex = d.sex; else if (p.know) delete p.know.sex;
         if (jg) Object.assign(knowOf(p), { occGroup: jg, occ: jo });
+        { const kn = knowOf(p); kn.oth = Object.assign(kn.oth || {}, oth); if (!isOth(jo)) delete kn.oth.occ; if (!isOth(rec.met)) delete kn.oth.pmet; } // V364
         const ct = S.tasks.find((t) => t.kind === "collect" && t.prospectId === p.id && t.status !== "done");
         if (ct && hasContact(p)) { ct.status = "done"; ct.result = "เพิ่มข้อมูลติดต่อแล้ว"; ct.doneDate = todayISO; }
         toast("บันทึกการแก้ไขแล้ว");
       }
     }, isNew ? "เพิ่มรายชื่อ" : "บันทึก");
   }
+  // V364 · "อื่น ๆ" of อาชีพ / แหล่งที่มา opens its box (required while shown)
+  const pOthSync = () => { const f = dlgForm, j = f.querySelector('[name="job"]'), m = f.querySelector('[name="met"]:checked'), bj = $("#pJobOth"), bm = $("#pMetOth");
+    if (bj && j) bj.hidden = !isOth(String(j.value).split("|").pop()); if (bm) bm.hidden = !(m && isOth(MET[+m.value])); };
+  ["change", "click"].forEach((ev) => dlgForm.addEventListener(ev, (e) => { if (e.target.closest && e.target.closest('[name="job"], [name="met"], .mchip') && $("#pJobOth")) setTimeout(pOthSync, 0); }));
   function dlgEvent(p, pu) {
     const ps = S.prospects.filter(inScope).filter((x) => !isEnded(x) && statusOf(x) !== "no").sort((a, b) => a.name.localeCompare(b.name, "th"));
     evPs = ps;

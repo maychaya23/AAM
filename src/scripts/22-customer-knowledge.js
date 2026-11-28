@@ -11,7 +11,7 @@
     sex: ["ชาย", "หญิง"],
     moto: ["ใช้", "ไม่ใช้"]
   };
-  KNOW_OPT.want = KNOW_OPT.have;
+  KNOW_OPT.want = KNOW_OPT.have.concat(["อื่น ๆ"]); // V364 · สิ่งที่สนใจ: + "อื่น ๆ" with its box
   // V356 · words saved before V356 are read as today's (nothing stored is rewritten until the agent changes it)
   const CAT_OLD = { "คุ้มครองชีวิตแบบตลอดชีพ": "คุ้มครองชีวิต", "คุ้มครองอุบัติเหตุ (PA)": "คุ้มครองอุบัติเหตุ", "เพื่อการเกษียณ": "เตรียมเกษียณ (บำนาญ)" };
   const catNow = (a) => Array.from(new Set((a || []).map((x) => CAT_OLD[x] || x)));
@@ -122,10 +122,10 @@
     const chip = (x) => '<button type="button" class="pf-chip" data-kn="marital" data-v="' + esc(x) + '" aria-pressed="' + (v === x) + '">' + x + "</button>";
     const kids = kidsOf(p), old60 = ms.filter((m) => (m.rel === "บิดา" || m.rel === "มารดา") && memAge(m) >= 60).length;
     return '<div class="kn-f kn-fam"><span class="lbl kn-famh">' + famIco + "ครอบครัว</span>" +
-      '<span class="lbl">สถานภาพ</span><div class="pf-chips">' + KNOW_OPT.marital.map(chip).join("") + "</div>" +
+      '<span class="lbl">สถานภาพ</span><div class="pf-chips">' + KNOW_OPT.marital.map(chip).join("") + "</div>" + (isOth(v) ? knOthField(p, "marital", "สถานภาพ", "เช่น แยกกันอยู่") : "") +
       '<span class="lbl">สมาชิกครอบครัว <small class="muted">(ไม่บังคับ)</small></span>' +
       (ms.length ? '<div class="fam-list">' + ms.map((m) => { const a = memAge(m);
-        return '<div class="fam-m"><span class="fam-av" aria-hidden="true">' + esc((m.rel || "?").slice(0, 1)) + '</span><div class="fam-t"><b>' + esc(m.name || "ไม่ระบุชื่อ") + " · " + esc(m.rel) + "</b><span>" + [m.sex, a != null ? a + " ปี" : ""].filter(Boolean).join(" · ") + "</span></div>" +
+        return '<div class="fam-m"><span class="fam-av" aria-hidden="true">' + esc((m.rel || "?").slice(0, 1)) + '</span><div class="fam-t"><b>' + esc(m.name || "ไม่ระบุชื่อ") + " · " + esc(isOth(m.rel) && m.relOther ? m.relOther : m.rel) + "</b><span>" + [m.sex, a != null ? a + " ปี" : ""].filter(Boolean).join(" · ") + "</span></div>" +
           (lock ? "" : '<button type="button" class="btn sm ghost fam-ed" data-kfam="' + m.id + '" aria-label="แก้ไข ' + esc(m.name || m.rel) + '">' + ico("edit") + "</button>") + "</div>"; }).join("") + "</div>" : "") +
       (lock ? "" : '<button type="button" class="fam-add" data-kfam="new">' + ico("plus") + "เพิ่มสมาชิก</button>") +
       (kids != null || old60 ? '<div class="fam-sum">' + (kids != null ? '<span class="chip info">' + (kids ? "มีบุตร " + kids + " คน" : "ไม่มีบุตร") + "</span>" : "") + (old60 ? '<span class="chip info">ผู้สูงอายุในครอบครัว ' + old60 + "</span>" : "") + "</div>" : "") +
@@ -138,6 +138,7 @@
     const a = memAge(m);
     openDialog(id ? "แก้ไขสมาชิกครอบครัว" : "เพิ่มสมาชิกครอบครัว", '<p class="dlg-sub">ของ ' + esc(pName(p)) + '</p><div class="form-grid fam-grid">' +
       '<fieldset class="full met-chips"><legend>ความสัมพันธ์</legend>' + rad("rel", FAM_REL, m.rel) + "</fieldset>" +
+      '<div class="field full oth-f" id="famRelOth"' + (isOth(m.rel) ? "" : " hidden") + '><label for="famRelOther">ระบุความสัมพันธ์ <span class="req" aria-hidden="true">*</span></label><input id="famRelOther" name="relOther" maxlength="60" autocomplete="off" required data-label="ความสัมพันธ์" placeholder="เช่น หลาน · ป้า · ลูกบุญธรรม" value="' + esc(m.relOther || "") + '"></div>' + // V364
       fld("ชื่อ", "name", '<input value="' + esc(m.name) + '" maxlength="40" autocomplete="off" placeholder="ชื่อเล่นหรือชื่อจริง ไม่ต้องใส่นามสกุล">') +
       '<fieldset class="met-chips"><legend>เพศ</legend>' + rad("sex", ["ชาย", "หญิง"], m.sex) + "</fieldset>" +
       '<div class="field full"><span class="lbl" id="kn_dob_l">วันเกิด <small class="muted">(ไม่บังคับ)</small></span>' + dobSel("fam", m.dob) + "</div>" +
@@ -150,11 +151,17 @@
         if ((d.fd || d.fm || d.fy) && !dob) { toast("เลือก วัน เดือน และปีเกิด ให้ครบ หรือเว้นว่างทั้งหมด"); return false; }
         const age = dob ? ageFromDob(dob) : d.age === "" ? "" : Math.max(0, Math.min(120, +d.age));
         const rec = { id: m.id || "fm" + Date.now().toString(36), rel, name: name.slice(0, 40), sex: d.sex || "", dob: dob || "", age };
+        if (isOth(rel)) rec.relOther = String(d.relOther || "").trim().slice(0, 60); // V364
         const i = ms.findIndex((x) => x.id === rec.id); if (i >= 0) ms[i] = rec; else ms.push(rec);
         knowOf(p).updated = todayISO; save(); setTimeout(() => { knowRedraw(p); knowFlash("fam"); }, 0); toast(i >= 0 ? "บันทึกการแก้ไขแล้ว" : "เพิ่ม " + name + " แล้ว"); },
       "บันทึก", id ? '<button class="btn danger-ghost" type="button" data-kfamdel="' + id + '">ลบสมาชิกคนนี้</button>' : "");
     dlgForm.classList.add("pol-dlg");
   }
+  // V364 · "อื่น ๆ" opens its box in the member form
+  document.addEventListener("change", (e) => {
+    if (!e.target.closest || !e.target.closest(".fam-grid") || e.target.name !== "rel") return;
+    const b = $("#famRelOth"); if (b) { b.hidden = !isOth(e.target.value); if (!b.hidden) { const i = $("#famRelOther"); if (i) i.focus(); } }
+  });
   // the age follows the birthday while it is being chosen in the member form
   document.addEventListener("change", (e) => {
     if (!e.target.closest || !e.target.closest(".fam-grid") || !/^f[dmy]$/.test(e.target.name || "")) return;
@@ -187,7 +194,7 @@
       const fromDob = knowOf(p).dob && ageFromDob(knowOf(p).dob) != null;
       if (fromDob) return '<div class="kn-f field"><label for="kn_page">' + KNOW_LBL[k] + '</label><div class="kn-agecalc" id="kn_page"><b>' + ageFromDob(knowOf(p).dob) + '</b><span>คำนวณจากวันเกิด</span></div></div>'; // V356
       return '<div class="kn-f field"><label for="kn_page">' + KNOW_LBL[k] + '</label><input id="kn_page" data-knt="page" type="number" inputmode="numeric" min="1" max="99" autocomplete="off" required aria-required="true"' + (err ? ' aria-invalid="true" aria-describedby="kn_page_err"' : "") + ' value="' + esc(p.age) + '">' + (err ? '<small class="sf-err" id="kn_page_err">กรอกอายุ (1–99 ปี) ก่อน จึงไปต่อได้</small>' : '<small class="muted">ไม่ทราบวันเกิด ใส่อายุเองได้</small>') + "</div>"; }
-    if (k === "pmet") return '<div class="kn-f field"><label for="kn_pmet">' + KNOW_LBL[k] + '</label><select id="kn_pmet" data-kns="pmet"><option value="">ไม่ระบุ</option>' + MET.map((m) => "<option" + (m === p.met ? " selected" : "") + ">" + m + "</option>").join("") + "</select></div>";
+    if (k === "pmet") return '<div class="kn-f field"><label for="kn_pmet">' + KNOW_LBL[k] + '</label><select id="kn_pmet" data-kns="pmet"><option value="">ไม่ระบุ</option>' + MET.map((m) => "<option" + (m === p.met ? " selected" : "") + ">" + m + "</option>").join("") + "</select>" + (isOth(p.met) ? "</div>" + knOthField(p, "pmet", "ช่องทางที่รู้จัก", "เช่น เพื่อนบ้าน") : "</div>"); // V364
     if (k === "pols") return polsField(p);
     if (k === "have") {
       const hl = knowVal(p, "hasLife"); if (!hl) return "";
@@ -197,13 +204,13 @@
     const v = knowVal(p, k), lbl = '<span class="lbl">' + KNOW_LBL[k] + "</span>";
     const chip = (x, on) => '<button type="button" class="pf-chip" data-kn="' + k + '" data-v="' + esc(x) + '" aria-pressed="' + on + '">' + x + "</button>";
     if (KNOW_OPT[k]) { const old = (KNOW_MULTI.includes(k) ? v : [v]).filter((x) => x && !KNOW_OPT[k].includes(x)); // V356 · a value saved before the options changed stays visible
-      return '<div class="kn-f">' + lbl + (KNOW_MULTI.includes(k) ? ' <small class="muted">เลือกได้หลายข้อ</small>' : "") + '<div class="pf-chips">' + KNOW_OPT[k].map((x) => chip(x, KNOW_MULTI.includes(k) ? v.includes(x) : v === x)).join("") + old.map((x) => chip(x, true).replace("</button>", ' <small class="kn-oldv">ค่าเดิม</small></button>')).join("") + "</div>" + (old.length && k === "income" ? '<small class="muted">ช่วงรายได้เปลี่ยนแล้ว · แตะช่วงใหม่ที่ตรงที่สุด</small>' : "") + "</div>"; }
+      return '<div class="kn-f">' + lbl + (KNOW_MULTI.includes(k) ? ' <small class="muted">เลือกได้หลายข้อ</small>' : "") + '<div class="pf-chips">' + KNOW_OPT[k].map((x) => chip(x, KNOW_MULTI.includes(k) ? v.includes(x) : v === x)).join("") + old.map((x) => chip(x, true).replace("</button>", ' <small class="kn-oldv">ค่าเดิม</small></button>')).join("") + "</div>" + (old.length && k === "income" ? '<small class="muted">ช่วงรายได้เปลี่ยนแล้ว · แตะช่วงใหม่ที่ตรงที่สุด</small>' : "") + (KNOW_OPT[k].some(isOth) && knOthOn(v) ? knOthField(p, k, KNOW_LBL[k] || "", "พิมพ์รายละเอียด") : "") + "</div>"; }
     if (k === "special") return '<div class="kn-f field"><label for="kn_special">บันทึกเพิ่มเติม</label><textarea id="kn_special" data-knt="special" rows="2" placeholder="เช่น อยากมีเงินก้อนให้ลูกเรียนต่อ">' + esc(v) + '</textarea><small class="muted kn-warn">ไม่ต้องบันทึกข้อมูลสุขภาพหรือโรคประจำตัว</small></div>';
     if (k === "prov") return '<div class="kn-f field"><label for="kn_prov">' + KNOW_LBL[k] + '</label><select id="kn_prov" data-kns="prov"><option value="">เลือกจังหวัด</option>' + PROVINCES.map((o) => "<option" + (o === v ? " selected" : "") + ">" + o + "</option>").join("") + "</select></div>";
     if (k === "occGroup") return '<div class="kn-f field"><label for="kn_occGroup">' + KNOW_LBL[k] + '</label><select id="kn_occGroup" data-kns="occGroup"><option value="">เลือกกลุ่มอาชีพ</option>' + Object.keys(OCC).map((g) => "<option" + (g === v ? " selected" : "") + ">" + g + "</option>").join("") + "</select></div>";
     if (k === "occ") { const g = knowVal(p, "occGroup"), list = OCC[g] || [];
-      return '<div class="kn-f field"><label for="kn_occ">' + KNOW_LBL[k] + '</label><select id="kn_occ" data-kns="occ"' + (g ? "" : " disabled") + '><option value="">' + (g ? "เลือกอาชีพ" : "เลือกกลุ่มอาชีพก่อน") + "</option>" + list.map((o) => "<option" + (o === v ? " selected" : "") + ">" + o + "</option>").join("") + "</select>" + (p.job && !v ? '<small class="muted">ที่บันทึกไว้: ' + esc(p.job) + "</small>" : "") + "</div>"; }
-    if (k === "title") return '<div class="kn-f field"><label for="kn_title">' + KNOW_LBL[k] + '</label><select id="kn_title" data-kns="title"><option value="">เลือก</option>' + KNOW_OPT.title.map((o) => "<option" + (o === v ? " selected" : "") + ">" + o + "</option>").join("") + "</select></div>";
+      return '<div class="kn-f field"><label for="kn_occ">' + KNOW_LBL[k] + '</label><select id="kn_occ" data-kns="occ"' + (g ? "" : " disabled") + '><option value="">' + (g ? "เลือกอาชีพ" : "เลือกกลุ่มอาชีพก่อน") + "</option>" + list.map((o) => "<option" + (o === v ? " selected" : "") + ">" + o + "</option>").join("") + "</select>" + (p.job && !v ? '<small class="muted">ที่บันทึกไว้: ' + esc(p.job) + "</small>" : "") + (isOth(v) ? knOthField(p, "occ", "อาชีพ", "เช่น นักบัญชีอิสระ") : "") + "</div>"; } // V364
+    if (k === "title") return '<div class="kn-f field"><label for="kn_title">' + KNOW_LBL[k] + '</label><select id="kn_title" data-kns="title"><option value="">เลือก</option>' + KNOW_OPT.title.map((o) => "<option" + (o === v ? " selected" : "") + ">" + o + "</option>").join("") + "</select></div>" + (isOth(v) ? knOthField(p, "title", "คำนำหน้า", "เช่น ดร. · ว่าที่ ร.ต.") : ""); // V364
     if (k === "dob") return '<div class="kn-f field kn-dobf"><span class="lbl" id="kn_dob_l">' + KNOW_LBL[k] + ' <small class="muted">(ไม่บังคับ)</small></span>' + dobSel("kdob", knowOf(p).dob, dobDraft.id === p.id ? dobDraft : null) +
       '<small class="muted">ใส่วันเกิดแล้ว ระบบคำนวณอายุให้เอง' + (knowOf(p).dob ? ' · <button type="button" class="linkbtn" data-kdobclr="1">ล้างวันเกิด</button>' : "") + "</small></div>"; // V356 · วัน / เดือน / ปี พ.ศ.
     if (k === "fam") return famField(p);
@@ -272,8 +279,21 @@
     const hiInc = ["300,001–600,000", "มากกว่า 600,000", "300,001–500,000", "500,001–1,000,000", "1,000,001–3,000,000", "3,000,001–5,000,000", "มากกว่า 5,000,000"].includes(v("income")) || ["30,001–60,000", "60,001–100,000", "มากกว่า 100,000"].includes(v("finInc"));
     if (hiInc) out.push(["tax", "ใช้สิทธิ์ลดหย่อนภาษี", ["รายได้ " + (v("income") ? v("income") + " บาท/ปี" : v("finInc") + " บาท/เดือน"), TODAY.getMonth() >= 8 ? "ใกล้สิ้นปี" : ""].filter(Boolean).join(" · ")]);
     if ((v("occGroup") === "ช่าง / แรงงาน / ขับรถ" || v("moto") === "ใช้") && !pt("อุบัติเหตุ") && !has("have", "คุ้มครองอุบัติเหตุ")) out.push(["acc", "คุ้มครองอุบัติเหตุ", [v("occGroup") === "ช่าง / แรงงาน / ขับรถ" ? "อาชีพ" + (v("occ") || "ช่าง / แรงงาน / ขับรถ") : "ขับขี่รถจักรยานยนต์", "ยังไม่มีประกันอุบัติเหตุ"].join(" · ")]);
+    lwRecs(p, out, age); // V364 · the 4 life accounts done with the prospect add their reason (and the account to grow comes first)
     if (has("saving", "ยังไม่มี") && (v("finInc") || v("income")) && v("finExp")) out.push(["save", "เริ่มออมอย่างสม่ำเสมอ", (v("income") ? "รายได้ " + v("income") + " บาท/ปี" : "รายได้ " + v("finInc") + " บาท/เดือน") + " · รายจ่าย " + v("finExp") + " บาท/เดือน · ยังไม่มีการออม"]);
-    return out.slice(0, 5);
+    return out.sort((a, b) => (a[4] == null ? 99 : a[4]) - (b[4] == null ? 99 : b[4])).slice(0, 5);
+  }
+  // V364 · กายฟิต low → health · เงินพร้อม low → saving (under 35) or retirement · ความสัมพันธ์ดี / ใจสมดุล low → family income cover
+  // an account counts as low under 3 (เริ่มรั่วไหล or lower), or under 6 when it is the one to grow first; x[3] marks the reason as from the survey, x[4] its score (lowest first)
+  function lwRecs(p, out, age) {
+    const sc = p.lws && p.lws.sc; if (!sc) return;
+    const grow = p.lws.level && p.lws.level !== "ชีวิตสมดุล" ? p.lws.low || [] : []; // the account(s) to grow first, when life is out of balance
+    const add = (key, title, k) => { const v = sc[k]; if (v == null || (v >= 3 && !(grow.includes(k) && v < 6))) return;
+      const why = lcAcc(k).t + " " + (v > 0 ? "+" + v : v < 0 ? "−" + Math.abs(v) : "0") + " (" + lcLevel(v)[0] + ")", ex = out.find((x) => x[0] === key);
+      if (ex) { ex[2] = why + (ex[2] ? " · " + ex[2] : ""); ex[3] = true; ex[4] = Math.min(ex[4] == null ? 99 : ex[4], v); } else out.push([key, title, why, true, v]); };
+    add("health", "เพิ่มความคุ้มครองสุขภาพ", "body");
+    if (age && age < 35) add("save", "เริ่มออมอย่างสม่ำเสมอ", "money"); else add("retire", "เริ่มวางแผนเกษียณ", "money");
+    const rel = ["bond", "mind"].filter((k) => sc[k] != null).sort((a, b) => sc[a] - sc[b])[0]; if (rel) add("fam", "คุ้มครองรายได้ครอบครัว", rel);
   }
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-kpol]"), dl = e.target.closest("[data-kpoldel]"); if (!a && !dl) return;
@@ -355,8 +375,11 @@
     toast("บันทึกความต้องการแล้ว · " + pName(p) + " เข้าสู่ขั้นวิเคราะห์ข้อมูล");
   }
   function knowSet(p, k, v) {
+    if (k === "pmet" && !isOth(v) && knowOf(p).oth) delete knowOf(p).oth.pmet; // V364
     if (P_KEYS[k]) { if (k === "ptemp") p.temp = TEMP_BY_LBL[v] || p.temp; else if (k === "pname") { if (String(v).trim()) p.name = String(v).trim(); } else if (k === "page") p.age = +v || ""; else p[P_KEYS[k]] = v; save(); return; }
-    const kn = knowOf(p); kn[k] = v; if (k === "occGroup") kn.occ = ""; kn.updated = todayISO; save(); }
+    const kn = knowOf(p); kn[k] = v; if (k === "occGroup") kn.occ = ""; kn.updated = todayISO;
+    if (kn.oth) { if (!knOthOn(v)) delete kn.oth[k]; if (k === "occGroup") delete kn.oth.occ; } // V364 · the words go with "อื่น ๆ"
+    save(); }
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-kn]"); if (!b) return;
     const p = findP(personId); if (!p || masked(p)) return;
@@ -378,6 +401,13 @@
     else scrollToConv();
   });
   let knowTimer = null;
+  document.addEventListener("input", (e) => { // V364 · the words of "อื่น ๆ" on the prospect data form
+    const k = e.target.dataset && e.target.dataset.knoth; if (!k) return;
+    const p = findP(personId); if (!p || masked(p)) return;
+    const kn = knowOf(p); kn.oth = kn.oth || {}; kn.oth[k] = e.target.value.trim().slice(0, 60);
+    const w = e.target.closest(".oth-f"); if (w && kn.oth[k]) { w.classList.remove("bad"); const m = w.querySelector(".oth-err"); if (m) m.remove(); e.target.removeAttribute("aria-invalid"); }
+    clearTimeout(knowTimer); knowTimer = setTimeout(() => { kn.updated = todayISO; save(); }, 400);
+  });
   document.addEventListener("input", (e) => {
     const k = e.target.dataset && e.target.dataset.knt; if (!k) return;
     const p = findP(personId); if (!p || masked(p)) return;
@@ -482,6 +512,31 @@
     const step = p.listed ? "รายชื่อ" : isEnded(p) ? "ปิดโอกาสการขาย" : STAGES[p.stage].label, n = p.listed ? 1 : p.stage + 2;
     return '<div class="pg-ctx"><span class="pg-who">' + esc(p.name) + '</span><span class="chip info">ขั้นที่ ' + n + " · " + step + "</span></div>";
   }
+  /* V364 · every "อื่น ๆ" choice has a box to say what it is (required while "อื่น ๆ" is chosen, up to 60 letters) ·
+     OTH keeps what is typed until the form is saved (key = what + whose); othNeed() stops the save with a red line under the box */
+  const OTH = {};
+  const isOth = (v) => /^อื่น ?ๆ/.test(String(v || ""));
+  function othField(key, label, val, ph) {
+    const v = OTH[key] != null ? OTH[key] : (val || ""); if (OTH[key] == null && val) OTH[key] = val;
+    return '<div class="field oth-f"><label for="oth_' + esc(key) + '">ระบุ' + label + ' <span class="req" aria-hidden="true">*</span></label><input id="oth_' + esc(key) + '" data-oth="' + esc(key) + '" maxlength="60" autocomplete="off" value="' + esc(v) + '" placeholder="' + esc(ph || "พิมพ์รายละเอียด") + '"></div>';
+  }
+  const othVal = (key) => String(OTH[key] || "").trim().slice(0, 60);
+  function othMark(i) {
+    if (i) { const w = i.closest(".oth-f"); if (w) { w.classList.add("bad"); if (!w.querySelector(".oth-err")) w.insertAdjacentHTML("beforeend", '<small class="oth-err" role="alert">กรุณาระบุรายละเอียด</small>'); } i.setAttribute("aria-invalid", "true"); i.scrollIntoView({ block: "center" }); i.focus({ preventScroll: true }); }
+    toast("กรุณาระบุรายละเอียดของ “อื่น ๆ”"); return true;
+  }
+  function othNeed(key) { return othVal(key) ? false : othMark(document.getElementById("oth_" + key)); }
+  // the prospect data form saves as it is typed: the words of "อื่น ๆ" live in know.oth[field]
+  const knOthOn = (v) => (Array.isArray(v) ? v.some(isOth) : isOth(v));
+  const knOth = (p, k) => (((knowOf(p).oth) || {})[k]) || "";
+  const knOthField = (p, k, label, ph) => '<div class="field oth-f kn-oth"><label for="knoth_' + k + '">ระบุ' + label + ' <span class="req" aria-hidden="true">*</span></label><input id="knoth_' + k + '" data-knoth="' + k + '" maxlength="60" autocomplete="off" value="' + esc(knOth(p, k)) + '" placeholder="' + esc(ph || "พิมพ์รายละเอียด") + '"' + (masked(p) ? " disabled" : "") + "></div>";
+  // shown elsewhere as the words typed ("อื่น ๆ: …")
+  const knShow = (p, k, v) => (isOth(v) && knOth(p, k) ? "อื่น ๆ: " + knOth(p, k) : v);
+  document.addEventListener("input", (e) => {
+    const k = e.target.dataset && e.target.dataset.oth; if (k == null) return;
+    OTH[k] = e.target.value; const w = e.target.closest(".oth-f");
+    if (w && e.target.value.trim()) { w.classList.remove("bad"); const m = w.querySelector(".oth-err"); if (m) m.remove(); e.target.removeAttribute("aria-invalid"); }
+  });
   function openDialog(title, html, onSubmit, submitLabel, extraBtns) {
     dlg.classList.remove("sheet");
     const asPage = !isConfirm(title); dlg.classList.toggle("as-page", asPage);
@@ -728,7 +783,7 @@
     return msg + '<p class="cv-q">คุยเรื่องอะไร <small>เลือกได้หลายข้อ</small></p><div class="pf-chips">' +
       AF_TOPICS.filter(([k]) => k !== "deliver" || (pol && !pol.delivered)).map(([k, l]) => '<button type="button" class="pf-chip" data-aft="' + k + '" aria-pressed="' + on(k) + '">' + l + "</button>").join("") + "</div>" +
       (on("ref") ? '<p class="cv-q cf-sub">ได้รายชื่อกี่คน <small>บันทึกชื่อในขั้นถัดไป</small></p><div class="pf-chips">' + [0, 1, 2, 3, 4, 5].map((n) => '<button type="button" class="pf-chip" data-afn="' + n + '" aria-pressed="' + (af.n === n) + '">' + (n ? n + " คน" : "ยังไม่ได้") + "</button>").join("") + "</div>" : "") +
-      (on("deliver") ? '<p class="cv-q cf-sub">ส่งมอบทางไหน</p><div class="pf-chips">' + DELIVER_CH.map((t) => '<button type="button" class="pf-chip" data-afch="' + esc(t) + '" aria-pressed="' + (af.deliverCh === t) + '">' + t + "</button>").join("") + "</div>" +
+      (on("deliver") ? '<p class="cv-q cf-sub">ส่งมอบทางไหน</p><div class="pf-chips">' + DELIVER_CH.map((t) => '<button type="button" class="pf-chip" data-afch="' + esc(t) + '" aria-pressed="' + (af.deliverCh === t) + '">' + t + "</button>").join("") + "</div>" + (isOth(af.deliverCh) ? othField("dch:" + af.p.id, "ช่องทางส่งมอบ", "", "เช่น ฝากไว้ที่สาขา") : "") +
         '<label class="rv-opt"><input type="checkbox" id="afRemind"' + (af.remind === false ? "" : " checked") + '><span><b>ใส่เตือนครบรอบในปฏิทิน</b><small>ระบบเตือนล่วงหน้า ' + REVIEW_DAYS + " วันก่อนครบรอบทบทวนกรมธรรม์ทุกปี</small></span></label>" : "") +
       (on("more") ? '<p class="muted ct-note">หลังบันทึก ระบบจะเปิดตัวช่วยความต้องการ เพื่อคุยเรื่องความคุ้มครองที่ลูกค้าสนใจ</p>' : "") +
       (on("service") ? '<p class="muted ct-note">เรื่องเคลมและบริการ แนะนำให้ลูกค้าติดต่อช่องทางของบริษัท · จดสั้นๆ ได้ด้านล่าง ไม่ต้องใส่ข้อมูลสุขภาพ</p>' : "") +
@@ -736,13 +791,15 @@
       '<div class="step-nav eq"><button class="btn" type="button" data-af="back">ย้อนกลับ</button><button class="btn after-btn" type="button" data-af="save"' + (af.topics.length ? "" : " disabled") + ">บันทึก</button></div>";
   }
   function afSave(kind) {
-    const p = af.p, t = af.task, note = cleanNote(($("#afNote") || {}).value || ""); tcDraft.set("af:" + p.id, "");
+    const p = af.p, t = af.task;
+    if (kind !== "noanswer" && kind !== "callback" && af.topics.includes("deliver") && isOth(af.deliverCh) && othNeed("dch:" + p.id)) return; // V364
+    const note = cleanNote(($("#afNote") || {}).value || ""); tcDraft.set("af:" + p.id, "");
     let label;
     if (kind === "noanswer") { label = NO_REPLY; p.noAnswer = (p.noAnswer || 0) + 1; }
     else if (kind === "callback") { const d = ($("#afDate") || {}).value || iso(addDays(TODAY, 1)); addCallback(p, d, "ลูกค้าขอให้ติดต่อกลับ"); label = CALL_BACK; }
     else {
       const names = af.topics.map((k) => AF_TOPICS.find((x) => x[0] === k)[1]);
-      if (af.topics.includes("deliver")) { const pol = polLast(p); if (pol) { pol.delivered = todayISO; if (af.deliverCh) pol.deliverCh = af.deliverCh; } const rm = $("#afRemind"); if (rm && !rm.checked) p.remind = false; else delete p.remind; } // V305
+      if (af.topics.includes("deliver")) { const pol = polLast(p); if (pol) { pol.delivered = todayISO; if (af.deliverCh) pol.deliverCh = isOth(af.deliverCh) ? "อื่น ๆ: " + othVal("dch:" + p.id) : af.deliverCh; } const rm = $("#afRemind"); if (rm && !rm.checked) p.remind = false; else delete p.remind; } // V305
       if (af.topics.includes("ref")) { p.refAsked = todayISO; p.refAsks = (p.refAsks || 0) + 1; }
       label = "หลังการขาย · " + names.join(", ") + (af.topics.includes("ref") ? " (ได้ " + af.n + " คน)" : "");
       p.noAnswer = 0;

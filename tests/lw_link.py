@@ -7,8 +7,7 @@ from helpers import STORE_KEY
 async def answer(pg, pattern, start=0):
     for g in range(start, 64):
         await pg.click('.lws [data-lws="%s"]' % ("yes" if pattern(g) else "no"))
-        if g % 16 == 15:  # V351 · every account ends on its own result: carry on, or open the overall result after the last one
-            await pg.wait_for_timeout(60); await pg.click('.lws .lws-next')
+        if g % 16 == 15: await pg.wait_for_timeout(60)  # V364 · no result page per account: the next account (or the overall result) follows by itself
 
 async def main(b):
     C = Check("lw_link")

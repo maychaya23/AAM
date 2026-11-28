@@ -54,7 +54,7 @@ async def day2(b, st):
     await pg.click('[data-sfstep="2"]'); await pg.wait_for_timeout(300)
     await pg.click('[data-sf="ango"]'); await pg.wait_for_timeout(400)
     C.ok(await pg.locator('#sfBox[data-sfk="pr"] .sf-plan').count() == 1, "ถัดไป opens บันทึกผลการเสนอขาย (V332 form)")
-    C.ok(await pg.locator('.sf-go[disabled]').count() == 1, "บันทึก waits until every plan has an answer")
+    C.ok(await pg.locator('.sf-go[disabled]').count() == 1, "บันทึกผล waits for the result of the round (V364)")
     C.ok(await pg.locator('.sf-pcats [data-sf="prcat"]').count() == 8, "ผลิตภัณฑ์ที่นำเสนอ: the 8 categories of the company wheel (V336)")
     C.ok(await pg.locator('#pr_sel0[disabled]').count() == 1 or await pg.locator('.sf-pcats [aria-pressed="true"]').count() == 1, "the product list waits for a category")
     await pg.click('[data-sf="prcat"][data-v="save"]'); await pg.wait_for_timeout(120)
@@ -66,7 +66,7 @@ async def day2(b, st):
     await pg.click('[data-sf="prcat"][data-v="save"]'); await pg.wait_for_timeout(120)
     await pg.select_option("#pr_sel0", "บีแอลเอ เซฟวิ่ง 168"); await pg.wait_for_timeout(120)
     await pg.fill("#pr_prem0", "20000")
-    await pg.click('[data-sf="prrep"][data-v="think"]'); await pg.wait_for_timeout(150)
+    await pg.click('[data-sf="prout"][data-v="think"]'); await pg.wait_for_timeout(150) # V364 · one result for the round
     C.ok(await text_of(pg, ".sf-go") == "บันทึก", "ขอคิดก่อน: the button says บันทึก (V336)")
     C.ok("ติดตามให้ใน 3 วัน" in (await text_of(pg, ".sf-sum") or ""), "the summary still says the follow-up in 3 days")
     C.ok("ลูกค้า" not in (await text_of(pg, "#sfBox") or ""), "the form says ผู้มุ่งหวัง, never ลูกค้า")
@@ -84,7 +84,7 @@ async def day3(b, st):
     await person(pg, NAME)
     C.ok(await pg.locator('#sfBox[data-sfk="pr"] .sf-plan').count() == 1, "a name at เสนอขาย opens on บันทึกผลการเสนอขาย, last plan filled in")
     C.ok(await pg.input_value("#pr_sel0") == "บีแอลเอ เซฟวิ่ง 168" and await pg.locator('.sf-pcats [data-v="save"][aria-pressed="true"]').count() == 1, "the product and category of the last round are carried over")
-    await pg.click('[data-sf="prrep"][data-v="yes"]'); await pg.wait_for_timeout(150)
+    await pg.click('[data-sf="prout"][data-v="yes"]'); await pg.wait_for_timeout(150) # V364 · one plan → agreed straight away
     C.ok(await text_of(pg, ".sf-go") == "บันทึกการเสนอขาย", "ตกลง: the button says บันทึกการเสนอขาย")
     await pg.click('[data-sf="prsave"]'); await pg.wait_for_timeout(400)
     p = await prospect(pg, NAME)

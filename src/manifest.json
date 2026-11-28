@@ -29,6 +29,7 @@
     "styles/25-v356-data-list.css",
     "styles/26-tools-survey.css",
     "styles/27-responsive.css",
+    "styles/28-v364.css",
     "html/10-body.html",
     "scripts/00-error-screen.js",
     "html/20-app-script-open.html",
@@ -57,8 +58,10 @@
     "scripts/22-customer-knowledge.js",
     "scripts/22b-stage-forms.js",
     "scripts/22c-stage-close.js",
+    "scripts/22d-product-options.js",
     "scripts/23-social-posts.js",
     "scripts/23b-life-check.js",
+    "scripts/23c-welcome.js",
     "scripts/24-event-wiring-and-boot.js",
     "html/90-end.html"
   ]
