@@ -1,6 +1,6 @@
   /* ---------- V364 · ทางเลือกผลิตภัณฑ์ (ขั้น 3 วิเคราะห์ข้อมูล) ----------
      Each need the system recommends has 3 options, one per customer group: Option 1 Mass · Option 2 Upper Mass · Option 3 HNW.
-     The group comes from รายได้ครอบครัวต่อปี (part 2; รายได้ต่อปี when it is missing) and its option is highlighted.
+     The group comes from รายได้ต่อปี (part 1; V367) and its option is highlighted.
      The agent ticks up to 3 options to present; "นำเสนอ N แผน" opens ขั้น 4 with those plans filled in.
      The plans, cover and premiums are SAMPLE figures: Admin changes them on the page "ทางเลือกผลิตภัณฑ์" (S.prodOpts) ---------- */
   const PO_SEGS = [["mass", "Mass", "Option 1", "พื้นฐาน"], ["upper", "Upper Mass", "Option 2", "แนะนำ"], ["hnw", "HNW", "Option 3", "ครบที่สุด"]];
@@ -31,9 +31,9 @@
       { pcat: "pa", plan: "ประกันภัยอุบัติเหตุส่วนบุคคล (PA)", cover: "อุบัติเหตุ 5,000,000 · ค่ารักษา 200,000", sum: 5000000, prem: 15000 }]
   };
   const poOpts = (need) => { const o = ((S.prodOpts || {})[need]); return o && o.length === 3 ? o : PO_DEF[need] || []; };
-  // the customer group from the yearly family income (or own income)
+  // the customer group from รายได้ต่อปี (V367 · รายได้ครอบครัวต่อปี left the form, so it no longer sets the group)
   function poSeg(p) {
-    const inc = knowVal(p, "famInc") || knowVal(p, "income"), i = KNOW_OPT.income.indexOf(inc);
+    const inc = knowVal(p, "income"), i = KNOW_OPT.income.indexOf(inc);
     return i < 0 ? "" : i <= 1 ? "mass" : i <= 3 ? "upper" : "hnw";
   }
   const poSegName = (k) => (PO_SEGS.find((x) => x[0] === k) || [])[1] || "";
@@ -42,9 +42,9 @@
      Option 1–3 compact (phone: one row each · tablet and up: 3 side by side) · picks live in sfAn.pick ("need:0".."need:2") */
   // the customer group, once, above the needs
   function poHead(p) {
-    const seg = poSeg(p), inc = knowVal(p, "famInc") || knowVal(p, "income");
-    return '<p class="po-segl">กลุ่มลูกค้า: ' + (seg ? '<span class="po-seg ' + seg + '">' + poSegName(seg) + '</span> <small class="muted">จากรายได้' + (knowVal(p, "famInc") ? "ครอบครัว " : " ") + esc(inc) + " บาท/ปี</small>"
-      : '<small class="muted">ยังไม่มีรายได้ครอบครัว · กรอกในส่วนที่ 2 ระบบจะบอกทางเลือกที่ตรงกลุ่มลูกค้า</small>') + "</p>";
+    const seg = poSeg(p), inc = knowVal(p, "income");
+    return '<p class="po-segl">กลุ่มลูกค้า: ' + (seg ? '<span class="po-seg ' + seg + '">' + poSegName(seg) + '</span> <small class="muted">จากรายได้ต่อปี ' + esc(inc) + " บาท/ปี</small>"
+      : '<small class="muted">ยังไม่มีรายได้ต่อปี · กรอกในส่วนที่ 1 ระบบจะบอกทางเลือกที่ตรงกลุ่มลูกค้า</small>') + "</p>";
   }
   // the 3 options of one need
   function poGroup(p, need, title) {

@@ -400,9 +400,11 @@
   // V364 · บัญชีชีวิตดี 4 ด้าน on part 2 of the prospect data form: start it with the prospect, or its saved result (scores only)
   function lwFormCard(p) {
     const r = p.lws && p.lws.sc ? p.lws : null, lock = masked(p);
-    if (!r) return '<div class="lw-fc"><div class="lw-fc-h"><b>บัญชีชีวิตดี 4 ด้าน</b><small class="muted">ไม่บังคับ</small></div><p class="muted">ชวนผู้มุ่งหวังตอบ 64 ข้อ “ใช่ / ไม่ใช่” ประมาณ 8–10 นาที ระบบนำผลไปช่วยแนะนำผลิตภัณฑ์</p>' +
-      '<div class="lw-fc-g off">' + LC_ACC.map((a) => '<div class="lw-fc-a"><i style="--c:' + a.c + '">' + lcSvg(a.ico, 18) + "</i><b>" + a.t + "</b></div>").join("") + "</div>" +
-      (lock ? "" : '<button class="btn primary lw-fc-go" type="button" data-lwsact="forp" data-id="' + p.id + '">ทำแบบสำรวจกับผู้มุ่งหวัง</button><button class="linkbtn lw-fc-link" type="button" data-lwsact="share">ส่งลิงก์ให้ผู้มุ่งหวังทำเอง</button><small class="muted lw-fc-hint">ผลจากลิงก์จะเข้ารายชื่อนี้เมื่อเบอร์มือถือตรงกัน</small>') + "</div>";
+    // V367 · not done yet: the whole card starts the survey with the prospect (no buttons; the link is sent from เครื่องมือชวนคุย)
+    if (!r) { const head = '<span class="lw-fc-h"><b>บัญชีชีวิตดี 4 ด้าน</b><small class="muted">ไม่บังคับ</small></span><span class="lw-fc-p muted">ชวนผู้มุ่งหวังตอบ 64 ข้อ “ใช่ / ไม่ใช่” ประมาณ 8–10 นาที ระบบนำผลไปช่วยแนะนำผลิตภัณฑ์</span>' +
+        '<span class="lw-fc-g">' + LC_ACC.map((a) => '<span class="lw-fc-a"><i style="--c:' + a.c + '">' + lcSvg(a.ico, 18) + "</i><b>" + a.t + "</b></span>").join("") + "</span>";
+      return lock ? '<div class="lw-fc">' + head.replace('class="lw-fc-g"', 'class="lw-fc-g off"') + "</div>"
+        : '<button type="button" class="lw-fc lw-fc-tap" data-lwsact="forp" data-id="' + p.id + '">' + head + '<span class="lw-fc-cta">แตะเพื่อเริ่มทำแบบสำรวจกับผู้มุ่งหวัง<i aria-hidden="true">›</i></span></button>'; }
     const done = LC_ACC.filter((a) => r.sc[a.k] != null), all = done.length === 4, bal = all ? lcBalance(r.sc) : null;
     return '<div class="lw-fc is-done"><div class="lw-fc-h"><b>บัญชีชีวิตดี 4 ด้าน</b><small class="muted">ทำเมื่อ ' + thDate(String(r.at || todayISO).slice(0, 10), { day: "numeric", month: "short", year: "2-digit" }) + "</small></div>" +
       '<div class="lw-fc-lv ' + (bal ? bal[1] : "") + '"><b>' + (bal ? bal[0] : "ทำแล้ว " + done.length + " จาก 4 ด้าน") + "</b>" + ((r.low || []).length && bal && bal[0] !== "ชีวิตสมดุล" ? "<span>ควรเติม <b>" + r.low.map((k) => lcAcc(k).t).join(" และ ") + "</b> ก่อน</span>" : "") + "</div>" +

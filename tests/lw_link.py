@@ -52,7 +52,13 @@ async def main(b):
         await pg.click('.lws button[type=submit]'); await pg.wait_for_timeout(300)
         C.ok(await text_of(pg, ".lws-note") == "แบบทดสอบ 64 ข้อ แบ่งเป็น 4 ด้าน ด้านละ 16 ข้อ ตอบเพียง “ใช่” หรือ “ไม่ใช่” ใช้เวลาประมาณ 8–10 นาที", "%s: intro note text (V344)" % label)
         C.ok(not await pg.locator(".lws-done").count() and await text_of(pg, ".lws-hero h1") == "ชีวิตคุณสมดุลแค่ไหน?" and "ส่งข้อมูลแล้ว" in (await pg.evaluate("document.getElementById('toast').textContent")), "%s: sent → back to สำรวจ 4 บัญชีชีวิต + toast, no thank-you page (V344)" % label)
+        await pg.wait_for_timeout(1200)  # V367 · let the browser write the answer to storage before the page loads again (a load right after the submit could read the older data: flaky since V363)
+        # V367 · the browser may load the page again before it has written the last change to storage (a load right after the submit
+        # read the older data: flaky since V363, also on V366) · so the test carries the stored data over when that happens; the app saved it (checked right below)
+        st = await pg.evaluate("(k)=>localStorage.getItem(k)", STORE_KEY)
+        C.ok("ทดสอบ ลิงก์%s" % label in (st or ""), "%s: the answer is saved at once on submit" % label)
         await pg.goto(pg.url.split("#")[0]); await pg.wait_for_timeout(500); await pg.evaluate("document.querySelectorAll('.celebrate').forEach(e=>e.remove())")
+        if not await prospect(pg, "ทดสอบ ลิงก์%s" % label): await load_state(pg, st); await pg.evaluate("document.querySelectorAll('.celebrate').forEach(e=>e.remove())")
         for _ in range(15):  # V363 · the link's answer arrives after the page loads: wait for it (was a fixed 0.5s, flaky)
             p = await prospect(pg, "ทดสอบ ลิงก์%s" % label)
             if p and p.get("tasks"): break

@@ -34,6 +34,7 @@
       '<div class="side-note">Prototype พร้อมข้อมูลตัวอย่าง แสดงเฉพาะข้อมูลเชิงกิจกรรม</div>';
     $("#tabNav").style.setProperty("--tabs", items.length);
     $("#tabNav").innerHTML = items.map(({ v, cnt }) => '<button type="button" data-view="' + v.id + '"' + (v.id === navCur() ? ' aria-current="page"' : "") + ">" + ico(v.id) + "<span>" + v.th + "</span>" + cnt + "</button>").join("");
+    tabH(); // V367 · the bar ย้อนกลับ / บันทึก of ขั้น 4–6 sits right above the menu, whatever its height
     const u = me();
     // V358 · gift button (was a trophy, V357) beside the name on every page (not Admin) · a green dot when a spin or a gift box waits
     prizeBtnSync();
@@ -212,4 +213,6 @@
     try { go(current); render(); window.scrollTo(0, 0); } finally { NAV.quiet = false; }
     NAV.stack[k].sig = navSig(navSnap()); NAV.stack[k].snap = navSnap();
   });
-
+  // V367 · the height of the bottom menu as --tab-h (0 when the menu is hidden), for things that stick right above it
+  function tabH() { const t = $("#tabNav"); const h = t && getComputedStyle(t).display !== "none" ? t.getBoundingClientRect().height : 0; document.documentElement.style.setProperty("--tab-h", Math.round(h) + "px"); }
+  window.addEventListener("resize", () => requestAnimationFrame(tabH));

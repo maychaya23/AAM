@@ -10,8 +10,6 @@
   const AP_DONE = ["issued", "delivered", "declined"];
   const sfPathAt = (p, cur, nx) => { const g = greetId; greetId = p.id; const h = sfPath(cur, nx); greetId = g; return h; };
   const sfHd = (p, k, inner) => '<div class="sf-hd"><div id="ppHd">' + hdHtml(p, false, "") + "</div>" + coInfo(p) + svLink(p) + "</div>" + '<div class="home pp"><div id="sfBox" data-sfk="' + k + '">' + inner + "</div></div>";
-  const sfNav = (back, btn) => '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-sf="' + back + '">ย้อนกลับ</button>' + btn + "</div>";
-  const sfToggle = (key, t, s, on) => sfOpt(key, on ? "0" : "1", t, s, on);
 
   /* ----- ขั้น 5 ปิดการขาย ----- */
   const sfApFor = (p) => !!p && !masked(p) && !p.listed && !isEnded(p) && statusOf(p) !== "no" && p.stage === STG.APPLY;
@@ -25,36 +23,51 @@
   function sfApOpen(p) {
     if (current !== "greet") { greetBack = current; greetY = window.scrollY; }
     greetId = p.id; personId = p.id; greetHist = false; tc = null; tcPage = null; cfPage = null; cfDlg = null; sfL = null; sfKn = null; sfAn = null; sfPr = null; sfIs = null; if (dlg.open) dlg.close();
-    recMode = "ap"; sfAp = { id: p.id, st: {}, fu: iso(addDays(TODAY, 3)), iss: todayISO, why: "", busy: false };
+    recMode = "ap"; sfAp = { id: p.id, st: {}, fu: iso(addDays(TODAY, 3)), iss: todayISO, why: "", busy: false, sheet: "" };
     go("greet"); window.scrollTo(0, 0);
   }
   function sfApState(p) {
     const L = sfApList(p), sel = (a) => sfAp.st[a.key] || a.status, has = (s) => L.some((a) => sel(a) === s);
     return { L, sel, docs: has("docs"), iss: has("issued"), allNo: L.length > 0 && L.every((a) => sel(a) === "declined") };
   }
+  // V367 · each plan: its card with the current status in one row (colour dot) and "อัปเดต" → a sheet with the 6 statuses and the fields each one needs
+  const AP_DOT = { received: "#00AEEF", docs: "#F28C00", review: "#7A8F1F", approved: "#1E9E5A", issued: "#0058A9", declined: "#D93025" };
+  const sfApDay = (d) => thDate(d, { day: "numeric", month: "short" });
+  function sfApSub(st, k) {
+    if (k === "docs" && sfAp.fu) return "นัดติดตามเอกสาร " + sfApDay(sfAp.fu);
+    if (k === "issued" && sfAp.iss) return "ออกกรมธรรม์ " + sfApDay(sfAp.iss) + " · ไปขั้นออกกรมธรรม์";
+    return (AP_OPTS.find((x) => x[0] === k) || [])[2] || "";
+  }
+  function sfApSheet(p, s) {
+    const a = s.L.find((x) => x.key === sfAp.sheet); if (!a) return "";
+    const cur = s.sel(a), i = sfLetter(p, a.offerId);
+    const opts = AP_OPTS.map(([k, t, sub]) => '<button type="button" class="sf-rad" role="radio" data-sf="apst" data-v="' + k + '" aria-checked="' + (cur === k) + '"><i aria-hidden="true"></i><span><b><span class="sf-dot" style="--d:' + AP_DOT[k] + '"></span>' + t + "</b><small>" + sub + "</small></span></button>").join("");
+    const more = cur === "docs" ? '<p class="sf-mini">นัดติดตามเอกสาร</p><div class="pf-chips">' + [["1", "พรุ่งนี้"], ["3", "อีก 3 วัน"], ["7", "อีก 7 วัน"]].map(([d, t]) => '<button type="button" class="pf-chip" data-sf="apfu" data-v="' + d + '" aria-pressed="' + (sfAp.fu === iso(addDays(TODAY, +d))) + '">' + t + "</button>").join("") +
+        '</div><div class="field"><label for="apFu">หรือเลือกวัน</label><input type="date" id="apFu" value="' + sfAp.fu + '" min="' + todayISO + '"></div><p class="muted sf-hint">ระบบใส่ภารกิจ "ติดตามเอกสาร" ในวันที่เลือก</p>'
+      : cur === "issued" ? '<div class="field"><label for="apIss">วันที่ออกกรมธรรม์</label><input type="date" id="apIss" value="' + sfAp.iss + '" max="' + todayISO + '"></div><p class="muted sf-hint">ใช้นับครบรอบทบทวนกรมธรรม์ทุกปี</p>' : "";
+    return '<div class="sf-sheet-bg" data-sf="apclose"></div><div class="sf-sheet" role="dialog" aria-modal="true" aria-labelledby="apTitle" data-apk="' + a.key + '"><div class="sf-sheet-grip" aria-hidden="true"></div>' +
+      '<div class="sf-sheet-h">' + (i >= 0 ? '<span class="sf-pl sf-pl' + i + '">' + SF_PLAN_L[i] + "</span>" : "") + '<b id="apTitle">สถานะใบคำขอ</b><button type="button" class="sf-x" data-sf="apclose" aria-label="ปิด">×</button></div>' +
+      '<div class="sf-sheet-b"><p class="muted sf-hint sf-sheet-sub">' + esc(a.plan || "แผนที่ตกลง") + (a.appNo ? " · " + esc(a.appNo) : "") + '</p><div class="sf-rads" role="radiogroup" aria-label="สถานะใบคำขอ">' + opts + "</div>" + more + "</div>" +
+      '<div class="sf-sheet-f"><button type="button" class="btn primary" data-sf="apclose"' + (cur === "docs" && !sfAp.fu ? " disabled" : "") + ">ตกลง</button></div></div>";
+  }
   function sfApForm(p) {
-    const s = sfApState(p); let n = 1;
-    const row = (a) => '<div class="sf-pol" data-apk="' + a.key + '"><div class="sf-pol-h"><b>' + esc(a.plan || "แผนที่ตกลง") + "</b></div>" +
-      '<p class="sf-mini">' + [a.cat, a.premium ? "เบี้ย " + baht0(a.premium) + " บาท/ปี" : "", a.appNo ? "ใบคำขอเลขที่ " + esc(a.appNo) : ""].filter(Boolean).join(" · ") + "</p>" +
-      '<div class="sf-row2" role="group" aria-label="สถานะใบคำขอ ' + esc(a.plan || "") + '">' + AP_OPTS.map(([k, t, sub]) => sfOpt("apst", k, t, sub, s.sel(a) === k)).join("") + "</div></div>";
-    let body = '<div class="sf-q"><p class="sf-qt">1. สถานะใบคำขอ</p><p class="muted sf-hint">อัปเดตตามที่บริษัทแจ้ง · ดูสถานะล่าสุดได้ใน Smart App</p>' +
-      (s.L.length ? s.L.map(row).join("") : '<p class="muted sf-note">ยังไม่มีแผนที่ตกลง · กลับไปบันทึกที่ขั้นเสนอขาย</p>') +
-      '<button class="btn sf-ext" type="button" data-act="bla" data-id="' + p.id + '">เข้าสู่ Smart App</button></div>';
-    if (s.allNo) body += '<div class="sf-q"><p class="sf-qt">' + (++n) + '. เหตุผล <small class="muted">เลือก 1 ข้อ</small></p><div class="sf-row2">' + AP_WHY.map((x) => sfOpt("apwhy", esc(x), x, "", sfAp.why === x)).join("") + "</div>" +
+    const s = sfApState(p);
+    const row = (a) => { const st = s.sel(a), t = (AP_OPTS.find((x) => x[0] === st) || [])[1] || appSt(st)[1];
+      return sfCard({ i: sfLetter(p, a.offerId), cat: a.cat, plan: a.plan, attr: ' data-apk="' + a.key + '"', mini: [a.appNo ? "ใบคำขอ " + esc(a.appNo) : "", a.premium ? "เบี้ย " + baht0(a.premium) : ""].filter(Boolean).join(" · "),
+        body: '<div class="sf-st"><span class="sf-dot" style="--d:' + (AP_DOT[st] || "#00AEEF") + '"></span><span class="sf-st-t"><b>' + t + "</b><small>" + sfApSub(s, st) + '</small></span><button type="button" class="btn sm" data-sf="apopen" data-v="' + a.key + '" aria-label="อัปเดตสถานะ ' + esc(a.plan || "") + '">อัปเดต</button></div>' }); };
+    let body = '<div class="sf-q"><p class="sf-qt">สถานะใบคำขอ</p><p class="muted sf-hint">อัปเดตตามที่บริษัทแจ้ง</p>' + sfSmart(p, "ดูสถานะล่าสุด") +
+      (s.L.length ? '<div class="sf-plans sf-plans-1">' + s.L.map(row).join("") + "</div>" : '<p class="muted sf-note">ยังไม่มีแผนที่ตกลง · กลับไปบันทึกที่ขั้นเสนอขาย</p>') + "</div>";
+    if (s.allNo) body += '<div class="sf-q"><p class="sf-qt">เหตุผล <small class="muted">เลือก 1 ข้อ</small></p><div class="sf-row2">' + AP_WHY.map((x) => sfOpt("apwhy", esc(x), x, "", sfAp.why === x)).join("") + "</div>" +
       '<p class="muted sf-hint">ยืนยันแล้วรายชื่อจะอยู่ในกลุ่มปฏิเสธ และลบอัตโนมัติหลัง ' + DECLINE_KEEP + " วัน</p></div>";
-    else {
-      if (s.docs) body += '<div class="sf-q"><p class="sf-qt">' + (++n) + '. วันติดตามเอกสาร</p><p class="muted sf-hint">ระบบใส่ภารกิจ "ติดตามเอกสาร" ในวันที่เลือก</p><div class="pf-chips">' +
-        [["1", "พรุ่งนี้"], ["3", "อีก 3 วัน"], ["7", "อีก 7 วัน"]].map(([d, t]) => '<button type="button" class="pf-chip" data-sf="apfu" data-v="' + d + '" aria-pressed="' + (sfAp.fu === iso(addDays(TODAY, +d))) + '">' + t + "</button>").join("") +
-        '</div><div class="field"><label for="apFu">หรือเลือกวัน</label><input type="date" id="apFu" value="' + sfAp.fu + '" min="' + todayISO + '"></div></div>';
-      if (s.iss) body += '<div class="sf-q"><p class="sf-qt">' + (++n) + '. วันที่ออกกรมธรรม์</p><div class="field"><label for="apIss">วันที่ออกกรมธรรม์</label><input type="date" id="apIss" value="' + sfAp.iss + '" max="' + todayISO + '"></div>' +
-        '<p class="muted sf-hint">ใช้นับครบรอบทบทวนกรมธรรม์ทุกปี</p></div>';
-    }
+    const SHORT = { received: "รับใบคำขอ", docs: "รอเอกสาร", review: "รอพิจารณา", approved: "อนุมัติ", issued: "ออกกรมธรรม์", declined: "ไม่อนุมัติ" }, cnt = {};
+    s.L.forEach((a) => { const t = SHORT[s.sel(a)] || ""; cnt[t] = (cnt[t] || 0) + 1; });
+    const line = "<span>" + (s.allNo ? (sfAp.why ? "ไม่อนุมัติทั้งหมด · ปิดโอกาสขาย" : "เลือกเหตุผลก่อน ปุ่มจึงกดได้") : Object.entries(cnt).map(([t, n]) => t + " " + n).join(" · ") + (s.iss ? " · บันทึกแล้วไปขั้นออกกรมธรรม์" : "")) + "</span>";
     const btn = s.allNo ? '<button class="btn danger sf-go" type="button" data-sf="apsave"' + (sfAp.why ? "" : " disabled") + ">ยืนยันปฏิเสธ</button>"
-      : '<button class="btn primary sf-go" type="button" data-sf="apsave"' + (s.L.length && (!s.docs || sfAp.fu) ? "" : " disabled") + ">" + (s.iss ? "ไปขั้นออกกรมธรรม์" : "บันทึก") + "</button>";
-    return sfPathAt(p, 4, s.iss) + '<section class="panel sf-panel sf-ap">' + body + sfNav("apback", btn) + "</section>";
+      : '<button class="btn primary sf-go" type="button" data-sf="apsave"' + (s.L.length && (!s.docs || sfAp.fu) ? "" : " disabled") + ">บันทึก</button>";
+    return sfPathAt(p, 4, s.iss) + '<section class="panel sf-panel sf-ap">' + body + sfBar(line, "apback", btn) + "</section>" + '<div id="sfSheet">' + sfApSheet(p, s) + "</div>";
   }
   const sfApPage = (p) => sfHd(p, "ap", sfApForm(p));
-  const sfApDraw = (p) => { const b = $("#sfBox"); if (b) b.innerHTML = sfApForm(p); };
+  const sfApDraw = (p) => { const b = $("#sfBox"); if (b) b.innerHTML = sfApForm(p); document.body.classList.toggle("sf-sheet-on", !!(sfAp && sfAp.sheet)); };
   function sfApSave(p) {
     if (!sfAp || sfAp.busy || masked(p)) return;
     const s = sfApState(p); if (!s.L.length || (s.allNo && !sfAp.why) || (!s.allNo && s.docs && !sfAp.fu)) return;
@@ -97,22 +110,27 @@
     recMode = "is"; sfIs = { id: p.id, mode: {}, how: ev ? "appt" : "", date: ev ? ev.date : iso(addDays(TODAY, 7)), time: ev ? ev.time || "10:00" : "10:00", remind: p.remind !== false, ref: !p.refAsked, busy: false };
     if (current === "greet") render(); else go("greet"); window.scrollTo(0, 0);
   }
+  // V367 · the policy card like the plan cards (letter, งวดชำระ) · delivery as a list to pick 1 · care after the sale as on/off switches
+  const IS_HOW = [["done", "ส่งมอบแล้ว", "วันนี้"], ["appt", "นัดส่งมอบ", "เลือกวันเวลา · ลงปฏิทินให้"], ["co", "บริษัทส่งให้", "ไปรษณีย์ / อีเมล"]];
   function sfIsForm(p) {
-    const pols = sfIsPols(p);
-    const card = (x, i) => { const m = sfIs.mode[i] || x.mode || "y";
-      return '<div class="sf-pol" data-isi="' + i + '"><div class="sf-pol-h"><b>' + esc(x.plan || catName(x.cat) || "กรมธรรม์") + "</b></div>" +
-        '<p class="sf-mini">' + [x.cat ? catName(x.cat) : "", x.premium ? "เบี้ย " + baht0(x.premium) + " บาท/ปี" : "", x.issuedAt ? "ออกกรมธรรม์ " + thDate(x.issuedAt, { day: "numeric", month: "short", year: "numeric" }) : ""].filter(Boolean).join(" · ") + "</p>" +
-        '<p class="sf-lbl">งวดชำระ</p><div class="pf-chips">' + [["m", "รายเดือน"], ["q", "ราย 3 เดือน"], ["y", "รายปี"]].map(([k, t]) => '<button type="button" class="pf-chip" data-sf="ismode" data-v="' + k + '" aria-pressed="' + (m === k) + '">' + t + "</button>").join("") + "</div></div>"; };
-    const appt = sfIs.how === "appt";
-    const body = '<div class="sf-q"><p class="sf-qt">1. กรมธรรม์ที่ออก</p>' + pols.map(card).join("") + "</div>" +
-      '<div class="sf-q"><p class="sf-qt">2. การส่งมอบกรมธรรม์</p><div class="sf-row3">' + [["done", "ส่งมอบแล้ว", "วันนี้"], ["appt", "นัดส่งมอบ", "เลือกวันเวลา"], ["co", "บริษัทส่งให้", "ไปรษณีย์ / อีเมล"]].map(([k, t, s]) => sfOpt("ishow", k, t, s, sfIs.how === k)).join("") + "</div>" +
+    const pols = sfIsPols(p), appt = sfIs.how === "appt";
+    const card = (x, i) => { const m = sfIs.mode[i] || x.mode || "y", o = offersOf(p).find((y) => y.id === x.offerId) || {};
+      return sfCard({ i: sfLetter(p, x.offerId), cat: o.id ? sfPcatName(o) : x.cat ? catName(x.cat) : "", plan: x.plan || catName(x.cat) || "กรมธรรม์", attr: ' data-isi="' + i + '"',
+        tag: x.issuedAt ? '<span class="sf-ok-t">ออกแล้ว ' + thDate(x.issuedAt, { day: "numeric", month: "short" }) + "</span>" : "",
+        tiles: [["เบี้ยต่อปี", x.premium ? (+x.premium).toLocaleString("th-TH") : ""], ["ทุนประกัน", +o.sum ? (+o.sum).toLocaleString("th-TH") : ""]],
+        body: '<p class="sf-lbl">งวดชำระ</p><div class="pf-chips sf-modes">' + [["m", "รายเดือน"], ["q", "ราย 3 เดือน"], ["y", "รายปี"]].map(([k, t]) => '<button type="button" class="pf-chip" data-sf="ismode" data-v="' + k + '" aria-pressed="' + (m === k) + '">' + t + "</button>").join("") + "</div>" }); };
+    const sw = (key, t, sub, on) => '<button type="button" class="sf-sw" role="switch" data-sf="' + key + '" data-v="' + (on ? "0" : "1") + '" aria-checked="' + on + '"><span><b>' + t + "</b><small>" + sub + '</small></span><i aria-hidden="true"></i></button>';
+    const body = '<div class="sf-q"><p class="sf-qt">กรมธรรม์ที่ออก</p><div class="sf-plans sf-plans-1">' + pols.map(card).join("") + "</div></div>" +
+      '<div class="sf-q"><p class="sf-qt">การส่งมอบกรมธรรม์</p><div class="sf-rads" role="radiogroup" aria-label="การส่งมอบกรมธรรม์">' + IS_HOW.map(([k, t, sub]) => '<button type="button" class="sf-rad" role="radio" data-sf="ishow" data-v="' + k + '" aria-checked="' + (sfIs.how === k) + '"><i aria-hidden="true"></i><span><b>' + t + "</b><small>" + sub + "</small></span></button>").join("") + "</div>" +
       (appt ? '<div class="sf-when2"><div class="field"><label for="isDate">วันนัด</label><input type="date" id="isDate" value="' + sfIs.date + '" min="' + todayISO + '"></div><div class="field"><label for="isTime">เวลา</label><input type="time" id="isTime" value="' + sfIs.time + '"></div></div>' +
         '<p class="muted sf-hint">ลงปฏิทินเป็น "' + EV_TYPES.deliver + '"</p>' : "") + "</div>" +
-      '<div class="sf-q"><p class="sf-qt">3. ดูแลต่อหลังการขาย</p><div class="sf-row2">' +
-      sfToggle("isrem", "เตือนทบทวนกรมธรรม์", "ทุกปี · ก่อนครบรอบ " + REVIEW_DAYS + " วัน", sfIs.remind) +
-      sfToggle("isref", "ขอรายชื่อแนะนำ", appt ? "ภารกิจหลังวันนัดส่งมอบ 1 วัน" : "ภารกิจพรุ่งนี้", sfIs.ref) + "</div></div>";
+      '<div class="sf-q"><p class="sf-qt">ดูแลต่อหลังการขาย</p><div class="sf-sws">' +
+      sw("isrem", "เตือนทบทวนกรมธรรม์", "ทุกปี · ก่อนครบรอบ " + REVIEW_DAYS + " วัน", sfIs.remind) +
+      sw("isref", "ขอรายชื่อแนะนำ", appt ? "ภารกิจหลังวันนัดส่งมอบ 1 วัน" : "ภารกิจพรุ่งนี้", sfIs.ref) + "</div></div>";
+    const how = !sfIs.how ? "เลือกการส่งมอบก่อน ปุ่มจึงกดได้" : sfIs.how === "done" ? "ส่งมอบแล้ววันนี้" : sfIs.how === "co" ? "บริษัทส่งให้" : sfIs.date ? "นัดส่งมอบ " + thDate(sfIs.date, { day: "numeric", month: "short" }) + " " + (sfIs.time || "10:00") + " น." : "เลือกวันนัดก่อน";
+    const line = "<span>" + how + (sfIs.how && sfIs.remind ? " · เตือนทบทวนทุกปี" : "") + "</span>";
     const btn = '<button class="btn primary sf-go" type="button" data-sf="issave"' + (sfIs.how && (!appt || sfIs.date) ? "" : " disabled") + ">บันทึก</button>";
-    return sfPathAt(p, 5, false) + '<section class="panel sf-panel sf-is">' + body + sfNav("isback", btn) + "</section>";
+    return sfPathAt(p, 5, false) + '<section class="panel sf-panel sf-is">' + body + sfBar(line, "isback", btn) + "</section>";
   }
   const sfIsPage = (p) => sfHd(p, "is", sfIsForm(p));
   const sfIsDraw = (p) => { const b = $("#sfBox"); if (b) b.innerHTML = sfIsForm(p); };
@@ -154,6 +172,8 @@
     if (box.dataset.sfk === "ap" && sfAp) {
       if (k === "apback") { sfAp = null; recMode = "tc"; return leaveGreet(); }
       if (k === "apsave") return sfApSave(p);
+      if (k === "apopen") { sfAp.sheet = v; sfApDraw(p); const x = document.querySelector("#sfSheet .sf-x"); if (x) x.focus(); return; } // V367 · the status sheet
+      if (k === "apclose") { const opener = sfAp.sheet; sfAp.sheet = ""; sfApDraw(p); const o = document.querySelector('[data-sf="apopen"][data-v="' + opener + '"]'); if (o) o.focus({ preventScroll: true }); return; }
       if (k === "apst") { const r = b.closest("[data-apk]"); if (r) sfAp.st[r.dataset.apk] = v; if (v !== "declined") sfAp.why = ""; }
       else if (k === "apwhy") sfAp.why = v;
       else if (k === "apfu") sfAp.fu = iso(addDays(TODAY, +v));
@@ -170,6 +190,7 @@
       sfIsDraw(p);
     }
   });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && current === "greet" && sfAp && sfAp.sheet) { sfAp.sheet = ""; sfApDraw(findP(greetId)); } });
   document.addEventListener("change", (e) => {
     if (current !== "greet") return;
     const p = findP(greetId); if (!p) return;

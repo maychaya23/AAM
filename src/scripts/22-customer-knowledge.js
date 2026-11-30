@@ -39,13 +39,14 @@
   const PROVINCES = "กรุงเทพมหานคร กระบี่ กาญจนบุรี กาฬสินธุ์ กำแพงเพชร ขอนแก่น จันทบุรี ฉะเชิงเทรา ชลบุรี ชัยนาท ชัยภูมิ ชุมพร เชียงราย เชียงใหม่ ตรัง ตราด ตาก นครนายก นครปฐม นครพนม นครราชสีมา นครศรีธรรมราช นครสวรรค์ นนทบุรี นราธิวาส น่าน บึงกาฬ บุรีรัมย์ ปทุมธานี ประจวบคีรีขันธ์ ปราจีนบุรี ปัตตานี พระนครศรีอยุธยา พะเยา พังงา พัทลุง พิจิตร พิษณุโลก เพชรบุรี เพชรบูรณ์ แพร่ ภูเก็ต มหาสารคาม มุกดาหาร แม่ฮ่องสอน ยโสธร ยะลา ร้อยเอ็ด ระนอง ระยอง ราชบุรี ลพบุรี ลำปาง ลำพูน เลย ศรีสะเกษ สกลนคร สงขลา สตูล สมุทรปราการ สมุทรสงคราม สมุทรสาคร สระแก้ว สระบุรี สิงห์บุรี สุโขทัย สุพรรณบุรี สุราษฎร์ธานี สุรินทร์ หนองคาย หนองบัวลำภู อ่างทอง อำนาจเจริญ อุดรธานี อุตรดิตถ์ อุทัยธานี อุบลราชธานี".split(" "); // V342 · 77 จังหวัด
   const KNOW_GROUPS = [
     // V202 · 1 ข้อมูลทั่วไป (the basics typed when the name was added live here) · 2 ความต้องการ · 3 ข้อมูลประกอบการวางแผน
-    ["g1", "ข้อมูลทั่วไป", ["pname", "dob", "page", "phone", "email", "prov", "occGroup", "occ", "sex", "ptemp", "edu", "income", "fam"]], // V356 · วันเกิด · ครอบครัว (สถานภาพ + สมาชิก) in place of สถานภาพ / จำนวนบุตร
-    ["g2", "เข้าใจความต้องการ", ["hasLife", "have", "want", "deps", "head", "famInc", "special"]],
+    ["g1", "ข้อมูลทั่วไป", ["pname", "dob", "page", "phone", "email", "prov", "occGroup", "occ", "sex", "ptemp", "income", "fam"]], // V367 · การศึกษา left the form (answers already saved stay) // V356 · วันเกิด · ครอบครัว (สถานภาพ + สมาชิก) in place of สถานภาพ / จำนวนบุตร
+    ["g2", "เข้าใจความต้องการ", ["hasLife", "have", "want", "head", "special"]], // V367 · ผู้อยู่ในอุปการะ and รายได้ครอบครัวต่อปี left the form (saved answers stay; ผู้อยู่ในอุปการะ already saved still counts in the analysis)
     ["g3", "ข้อมูลประกอบการวางแผน", ["pols", "finExp", "saving", "welfare"]] // V360 · รายได้ / หลักทรัพย์ต่อเดือน left the form (รายได้ต่อปี is in part 1); answers already saved stay and still count below
     // V201 · "ข้อมูลเตรียมเสนอขาย" removed from the page (data already saved stays in the record)
   ];
   const KNOW_ALL = KNOW_GROUPS.reduce((a, g) => a.concat(g[2]), []);
   const KNOW_MULTI = ["have", "want", "saving", "welfare"];
+  const KN_2COL = ["income", "want", "finExp", "saving", "welfare"]; // V367 · these options sit in 2 equal columns
   // V202 · keys that live on the name itself (p.name, p.age, p.met, p.temp), shown inside "ข้อมูลทั่วไป"
   const P_KEYS = { pname: "name", page: "age", pmet: "met", ptemp: "temp" };
   Object.assign(KNOW_OPT, {
@@ -204,7 +205,7 @@
     const v = knowVal(p, k), lbl = '<span class="lbl">' + KNOW_LBL[k] + "</span>";
     const chip = (x, on) => '<button type="button" class="pf-chip" data-kn="' + k + '" data-v="' + esc(x) + '" aria-pressed="' + on + '">' + x + "</button>";
     if (KNOW_OPT[k]) { const old = (KNOW_MULTI.includes(k) ? v : [v]).filter((x) => x && !KNOW_OPT[k].includes(x)); // V356 · a value saved before the options changed stays visible
-      return '<div class="kn-f">' + lbl + (KNOW_MULTI.includes(k) ? ' <small class="muted">เลือกได้หลายข้อ</small>' : "") + '<div class="pf-chips">' + KNOW_OPT[k].map((x) => chip(x, KNOW_MULTI.includes(k) ? v.includes(x) : v === x)).join("") + old.map((x) => chip(x, true).replace("</button>", ' <small class="kn-oldv">ค่าเดิม</small></button>')).join("") + "</div>" + (old.length && k === "income" ? '<small class="muted">ช่วงรายได้เปลี่ยนแล้ว · แตะช่วงใหม่ที่ตรงที่สุด</small>' : "") + (KNOW_OPT[k].some(isOth) && knOthOn(v) ? knOthField(p, k, KNOW_LBL[k] || "", "พิมพ์รายละเอียด") : "") + "</div>"; }
+      return '<div class="kn-f' + (KN_2COL.includes(k) ? " kn-2c" + (k === "income" || k === "finExp" ? " kn-num" : "") : "") + '">' + lbl + (KNOW_MULTI.includes(k) ? ' <small class="muted">เลือกได้หลายข้อ</small>' : "") + '<div class="pf-chips">' + KNOW_OPT[k].map((x) => chip(x, KNOW_MULTI.includes(k) ? v.includes(x) : v === x)).join("") + old.map((x) => chip(x, true).replace("</button>", ' <small class="kn-oldv">ค่าเดิม</small></button>')).join("") + "</div>" + (old.length && k === "income" ? '<small class="muted">ช่วงรายได้เปลี่ยนแล้ว · แตะช่วงใหม่ที่ตรงที่สุด</small>' : "") + (KNOW_OPT[k].some(isOth) && knOthOn(v) ? knOthField(p, k, KNOW_LBL[k] || "", "พิมพ์รายละเอียด") : "") + "</div>"; }
     if (k === "special") return '<div class="kn-f field"><label for="kn_special">บันทึกเพิ่มเติม</label><textarea id="kn_special" data-knt="special" rows="2" placeholder="เช่น อยากมีเงินก้อนให้ลูกเรียนต่อ">' + esc(v) + '</textarea><small class="muted kn-warn">ไม่ต้องบันทึกข้อมูลสุขภาพหรือโรคประจำตัว</small></div>';
     if (k === "prov") return '<div class="kn-f field"><label for="kn_prov">' + KNOW_LBL[k] + '</label><select id="kn_prov" data-kns="prov"><option value="">เลือกจังหวัด</option>' + PROVINCES.map((o) => "<option" + (o === v ? " selected" : "") + ">" + o + "</option>").join("") + "</select></div>";
     if (k === "occGroup") return '<div class="kn-f field"><label for="kn_occGroup">' + KNOW_LBL[k] + '</label><select id="kn_occGroup" data-kns="occGroup"><option value="">เลือกกลุ่มอาชีพ</option>' + Object.keys(OCC).map((g) => "<option" + (g === v ? " selected" : "") + ">" + g + "</option>").join("") + "</select></div>";
@@ -217,6 +218,9 @@
     if (k === "phone") { const kn = knowOf(p);
       return '<div class="kn-f field"><label for="kn_phone">' + KNOW_LBL[k] + '</label><input id="kn_phone" data-knt="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="เช่น 081 234 5678" value="' + esc(v) + '">' +
         '<small class="kn-pn' + (kn.pnAt && kn.pnTo === phoneDigits(v) ? " ok" : "") + '" id="kn_pn">' + pnText(kn, v) + "</small></div>"; }
+    if (k === "email") { const kn = knowOf(p);
+      return '<div class="kn-f field"><label for="kn_email">' + KNOW_LBL[k] + '</label><input id="kn_email" data-knt="email" type="email" inputmode="email" autocapitalize="off" autocomplete="off" placeholder="เช่น name@email.com" value="' + esc(v) + '">' +
+        '<small class="kn-pn' + (kn.pmAt && kn.pmTo === emailKey(v) ? " ok" : "") + '" id="kn_pm">' + pnMailText(kn, v) + "</small></div>"; } // V367
     const type = k === "phone" ? 'type="tel" inputmode="tel" placeholder="เช่น 081 234 5678"' : k === "email" ? 'type="email" inputmode="email" autocapitalize="off" placeholder="เช่น name@email.com"' : 'type="text"';
     return '<div class="kn-f field"><label for="kn_' + k + '">' + KNOW_LBL[k] + '</label><input id="kn_' + k + '" data-knt="' + k + '" ' + type + ' autocomplete="off" value="' + esc(v) + '"></div>';
   }
@@ -351,6 +355,18 @@
   const phoneDigits = (v) => String(v || "").replace(/\D/g, "");
   const phoneOk = (v) => /^0[689]\d{8}$/.test(phoneDigits(v));
   const pnText = (kn, v) => kn.pnAt && kn.pnTo === phoneDigits(v) ? "ระบบส่ง Privacy Notice ทาง SMS ไปที่เบอร์นี้แล้ว เมื่อ " + thDate(kn.pnAt, { day: "numeric", month: "short", year: "numeric" }) : v && !phoneOk(v) ? "ใส่เบอร์มือถือ 10 หลัก เช่น 081 234 5678" : "เมื่อบันทึกเบอร์ ระบบจะส่ง Privacy Notice ทาง SMS ให้ผู้มุ่งหวังอัตโนมัติ";
+  // V367 · a saved e-mail address gets the same notice by e-mail (simulated)
+  const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || "").trim());
+  const emailKey = (v) => String(v || "").trim().toLowerCase();
+  const pnMailText = (kn, v) => kn.pmAt && kn.pmTo === emailKey(v) ? "ระบบส่ง Privacy Notice ทางอีเมลนี้แล้ว เมื่อ " + thDate(kn.pmAt, { day: "numeric", month: "short", year: "numeric" }) : v && !emailOk(v) ? "ใส่อีเมลให้ครบ เช่น name@email.com" : "เมื่อบันทึกอีเมล ระบบจะส่ง Privacy Notice ทางอีเมลให้ผู้มุ่งหวังอัตโนมัติ";
+  function sendMailNotice(p) {
+    const kn = knowOf(p), m = emailKey(kn.email);
+    if (!emailOk(m) || (kn.pmAt && kn.pmTo === m)) return;
+    kn.pmAt = todayISO; kn.pmTo = m;
+    S.acts.push({ id: nid("a"), agentId: p.agentId, prospectId: p.id, kind: "notice", result: "ส่ง Privacy Notice ทางอีเมล " + m, date: todayISO });
+    save(); toast("ส่ง Privacy Notice ทางอีเมลให้ " + pName(p) + " แล้ว");
+    const el = $("#kn_pm"); if (el) { el.textContent = pnMailText(kn, kn.email); el.className = "kn-pn ok"; }
+  }
   function sendNotice(p) {
     const kn = knowOf(p), d = phoneDigits(kn.phone);
     if (!phoneOk(d) || (kn.pnAt && kn.pnTo === d)) return;
@@ -414,10 +430,12 @@
     if (P_KEYS[k]) { knowSet(p, k, e.target.value); knowRefresh(p); knowFlash(k); return; }
     if (k === "pnote") { p.note = e.target.value; clearTimeout(knowTimer); knowTimer = setTimeout(save, 400); return; }
     knowOf(p)[k] = e.target.value.trim(); knowRefresh(p); knowFlash(k);
+    if (k === "email") { const el = $("#kn_pm"); if (el) { el.textContent = pnMailText(knowOf(p), e.target.value); el.className = "kn-pn" + (knowOf(p).pmAt && knowOf(p).pmTo === emailKey(e.target.value) ? " ok" : ""); } }
     if (k === "phone") { const el = $("#kn_pn"); if (el) { el.textContent = pnText(knowOf(p), e.target.value); el.className = "kn-pn" + (knowOf(p).pnAt && knowOf(p).pnTo === phoneDigits(e.target.value) ? " ok" : ""); } }
     clearTimeout(knowTimer); knowTimer = setTimeout(() => { knowOf(p).updated = todayISO; save(); }, 400);
   });
   document.addEventListener("change", (e) => {
+    if (e.target.id === "kn_email") { const p = findP(personId); if (p && !masked(p)) { knowOf(p).email = e.target.value.trim(); save(); sendMailNotice(p); } return; } // V367
     if (e.target.id === "kn_phone") { const p = findP(personId); if (p && !masked(p)) { knowOf(p).phone = e.target.value.trim(); save(); sendNotice(p); } return; }
     const k = e.target.dataset && e.target.dataset.kns; if (!k) return;
     const p = findP(personId); if (!p || masked(p)) return;
