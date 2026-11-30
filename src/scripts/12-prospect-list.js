@@ -152,19 +152,18 @@
     document.querySelectorAll('[data-pf="agep"]').forEach((x) => x.setAttribute("aria-pressed", String(pfDraft.ageMin) === x.dataset.a && String(pfDraft.ageMax) === x.dataset.b));
     pfGo(S.prospects.filter(inScope));
   });
-  // แบบตาราง: one row per name · the same button as the card · tap a heading with ↕ to sort · tap a row to open, as a card does
+  // แบบตาราง (V365): ลำดับ · ชื่อ · สถานะปัจจุบัน · ติดต่อล่าสุด · ถัดไปที่ต้องทำ (the same button as the card, all the same width) ·
+  // tap a heading with ↕ to sort · tap a row to open, as a card does
   function pTable(rows) {
     const lastOf = (p) => p.last || p.created || "";
-    const cols = [["name", "ชื่อ", (p) => pName(p)], ["stage", "ขั้น", (p) => (p.listed ? -1 : p.stage) + (statusOf(p) === "no" ? 10 : 0)], ["age", "อายุ", (p) => ageOf(p) == null ? -1 : ageOf(p)], ["last", "ติดต่อล่าสุด", lastOf]];
-    if (pTSort.k) { const c = cols.find((x) => x[0] === pTSort.k); rows = rows.slice().sort((a, b) => { const x = c[2](a.p), y = c[2](b.p); return (x > y ? 1 : x < y ? -1 : 0) * pTSort.dir; }); }
-    const th = (k, t) => { const c = cols.find((x) => x[0] === k); return c ? '<th scope="col"><button type="button" class="pt-sort" data-act="pTSort" data-v="' + k + '" aria-label="เรียงตาม' + t + '">' + t + ' <span aria-hidden="true">' + (pTSort.k === k ? (pTSort.dir > 0 ? "↑" : "↓") : "↕") + "</span></button></th>" : '<th scope="col">' + t + "</th>"; };
-    const inc = (v) => v ? v.replace(/,000,000/g, " ล้าน").replace(/,000/g, "K").replace(/^ไม่เกิน /, "≤ ").replace(/^มากกว่า /, "> ") : "—";
-    return '<div class="pt-wrap tbl-wrap"><table class="pt"><thead><tr>' + th("name", "ชื่อ") + th("stage", "ขั้น") + th("age", "อายุ") + '<th scope="col">เพศ</th><th scope="col">รายได้/ปี</th><th scope="col">ครอบครัว</th><th scope="col">สนใจ</th>' + th("last", "ติดต่อล่าสุด") + '<th scope="col"><span class="sr-only">ทำต่อ</span></th></tr></thead><tbody>' +
-      rows.map(({ p, inf }) => { const so = statusOf(p), [bc, bt] = cardBadge(p), hid = masked(p), a = hid ? null : ageOf(p), kids = hid ? null : kidsOf(p), mar = hid ? "" : knowVal(p, "marital"), want = hid ? [] : catNow(knowVal(p, "want")); // V358 · a team member's name: personal data stays hidden
-        return "<tr" + (so === "no" ? ' class="is-no"' : ' data-open="' + p.id + '" tabindex="0"') + '><th scope="row" class="pt-name"><b>' + esc(pName(p)) + '</b><small>' + esc(srcLabel(p)) + "</small></th>" +
-          '<td><span class="chip ' + bc + '">' + bt + "</span></td><td class=\"n\">" + (a == null ? "—" : a) + "</td><td>" + ((!hid && knowVal(p, "sex")) || "—") + "</td><td>" + inc(hid ? "" : knowVal(p, "income")) + "</td>" +
-          "<td>" + ([mar, kids == null ? "" : kids ? "บุตร " + kids : "ไม่มีบุตร"].filter(Boolean).join(" · ") || "—") + "</td><td>" + (want.length ? want.map((w) => w.replace(/^คุ้มครอง/, "").replace(" (บำนาญ)", "")).join(" · ") : "—") + "</td>" +
-          "<td>" + (p.last ? daysTxt(daysAgo(p.last)) : "—") + '</td><td class="pt-act">' + cardBtn(p, inf, so) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+    const cols = [["name", "ชื่อ", (p) => pName(p)], ["stage", "สถานะปัจจุบัน", (p) => (p.listed ? -1 : p.stage) + (statusOf(p) === "no" ? 10 : 0)], ["last", "ติดต่อล่าสุด", lastOf]];
+    if (pTSort.k) { const c = cols.find((x) => x[0] === pTSort.k); if (c) rows = rows.slice().sort((a, b) => { const x = c[2](a.p), y = c[2](b.p); return (x > y ? 1 : x < y ? -1 : 0) * pTSort.dir; }); }
+    const th = (k, t, cls) => { const c = cols.find((x) => x[0] === k); return '<th scope="col"' + (cls ? ' class="' + cls + '"' : "") + ">" + (c ? '<button type="button" class="pt-sort" data-act="pTSort" data-v="' + k + '" aria-label="เรียงตาม' + t + '">' + t + ' <span aria-hidden="true">' + (pTSort.k === k ? (pTSort.dir > 0 ? "↑" : "↓") : "↕") + "</span></button>" : t) + "</th>"; };
+    return '<div class="pt-wrap tbl-wrap"><table class="pt pt5"><thead><tr>' + th("", "ลำดับ", "pt-no") + th("name", "ชื่อ") + th("stage", "สถานะปัจจุบัน") + th("last", "ติดต่อล่าสุด") + th("", "ถัดไปที่ต้องทำ", "pt-act") + "</tr></thead><tbody>" +
+      rows.map(({ p, inf }, i) => { const so = statusOf(p), [bc, bt] = cardBadge(p), btn = cardBtn(p, inf, so);
+        return "<tr" + (so === "no" ? ' class="is-no"' : ' data-open="' + p.id + '" tabindex="0"') + '><td class="pt-no n">' + (i + 1) + '</td><th scope="row" class="pt-name"><b>' + esc(pName(p)) + "</b><small>" + esc(srcLabel(p)) + "</small></th>" +
+          '<td class="pt-st"><span class="chip ' + bc + '">' + bt + "</span>" + (inf && inf.text ? '<small class="pt-inf ' + (inf.tone || "") + '">' + esc(inf.text) + "</small>" : "") + "</td>" +
+          '<td class="pt-last">' + (p.last ? daysTxt(daysAgo(p.last)) + '<small class="muted">' + thDate(p.last, { day: "numeric", month: "short" }) + "</small>" : "—") + '</td><td class="pt-act">' + (btn || '<span class="muted">—</span>') + "</td></tr>"; }).join("") + "</tbody></table></div>";
   }
   /* ---------- list card: who · what to know now · one button ---------- */
   const daysTxt = (n) => (n <= 0 ? "วันนี้" : n === 1 ? "เมื่อวาน" : n + " วันก่อน");

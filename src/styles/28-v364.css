@@ -95,3 +95,17 @@
 .sf-agree .pf-chip .sf-pl { width: 22px; height: 22px; font-size: 12px; margin-right: 6px; }
 .sf-draft { width: 100%; margin-top: 10px; }
 .sf-out .sf-opt { min-height: 52px; }
+/* V365 · รายชื่อแบบตาราง: ลำดับ · ชื่อ · สถานะปัจจุบัน · ติดต่อล่าสุด · ถัดไปที่ต้องทำ (buttons all one width) */
+.pt.pt5 { min-width: 680px; table-layout: fixed; }
+.pt5 .pt-no { width: 64px; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pt5 thead th.pt-no { text-align: center; }
+.pt5 .pt-name { position: static; box-shadow: none; min-width: 0; max-width: none; width: 26%; }
+.pt5 thead th:first-child { position: static; }
+.pt5 .pt-st .chip { white-space: nowrap; }
+.pt5 .pt-inf { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); line-height: 1.35; overflow-wrap: anywhere; }
+.pt5 .pt-inf.hot { color: var(--hot); } .pt5 .pt-inf.warm { color: var(--warm); }
+.pt5 .pt-last { width: 130px; white-space: nowrap; }
+.pt5 .pt-last small { display: block; font-size: 12.5px; }
+.pt5 .pt-act { width: 236px; }
+.pt5 .pt-act .lc-btn { width: 100%; min-height: 46px; padding: 0 10px; white-space: normal; line-height: 1.25; justify-content: center; text-align: center; }
+@media (min-width: 1280px) { .pt5 .pt-act { width: 252px; } }

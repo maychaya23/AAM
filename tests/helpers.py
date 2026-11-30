@@ -77,9 +77,15 @@ async def get_state(pg):
 
 
 async def load_state(pg, state):
-    await pg.evaluate("([k,s])=>{localStorage.setItem(k,s);localStorage.removeItem('aam-page')}", [STORE_KEY, state])
-    await pg.reload()
-    await pg.wait_for_timeout(700)
+    # V365 · a first visit loads the sample data a moment after the page opens; on a busy machine that can land after the state
+    # given here and replace it (a flaky "name not on the list") · so check the names are the ones given, and load again if not
+    want = [x["id"] for x in json.loads(state).get("prospects", [])]
+    for _ in range(3):
+        await pg.evaluate("([k,s])=>{localStorage.setItem(k,s);localStorage.removeItem('aam-page')}", [STORE_KEY, state])
+        await pg.reload()
+        await pg.wait_for_timeout(700)
+        have = await pg.evaluate("(k)=>{try{return JSON.parse(localStorage.getItem(k)).prospects.map(x=>x.id)}catch(e){return []}}", STORE_KEY)
+        if have[:len(want)] == want: break
 
 
 async def close_dialog(pg):

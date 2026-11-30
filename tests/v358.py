@@ -67,7 +67,10 @@ async def main(b):
     await pg.click("#pfGo"); await pg.wait_for_timeout(300); await pg.click('[data-act="pView"][data-v="table"]'); await pg.wait_for_timeout(300)
     await pg.fill("#pSearch", "คุณนุ่น"); await pg.wait_for_timeout(300)
     row = await text_of(pg, "table.pt tbody tr")
-    C.ok("บุตร 1" in (row or "") and str(nun["age"]) in (row or ""), "table: the new age and บุตร 1 show")
+    heads = await pg.evaluate("[...document.querySelectorAll('table.pt thead th')].map(t=>t.innerText.replace(/[↕↑↓]/g,'').trim())")
+    C.ok("คุณนุ่น" in (row or "") and heads == ["ลำดับ", "ชื่อ", "สถานะปัจจุบัน", "ติดต่อล่าสุด", "ถัดไปที่ต้องทำ"], "table (V365): ลำดับ · ชื่อ · สถานะปัจจุบัน · ติดต่อล่าสุด · ถัดไปที่ต้องทำ", heads)
+    ws = await pg.evaluate("[...new Set([...document.querySelectorAll('table.pt .pt-act .lc-btn')].map(b=>Math.round(b.getBoundingClientRect().width)))]")
+    C.ok(len(ws) == 1, "table: every button the same width", ws)
     await pg.click('[data-act="pfClear"]'); await pg.click('[data-act="pView"][data-v="card"]'); await pg.wait_for_timeout(200)
     # ---- search finds a family member's name
     await pg.fill("#pSearch", "น้องมิว"); await pg.wait_for_timeout(300)
