@@ -66,7 +66,7 @@
   function poRows() {
     return (sfAn && sfAn.pick || []).map((id) => { const [k, i] = id.split(":"), o = poOpts(k)[+i]; if (!o) return null;
       const items = (sfPc(o.pcat) || {}).items || [];
-      return { pcat: o.pcat, cat: "", plan: o.plan, own: !items.includes(o.plan), premium: o.prem ? String(o.prem) : "", sum: o.sum ? String(o.sum) : "", reply: "", from: "Option " + (+i + 1) + " · " + poSegName(PO_SEGS[+i][0]) }; }).filter(Boolean);
+      return { pcat: o.pcat, cat: "", plan: o.plan, own: !items.includes(o.plan), premium: o.prem ? String(o.prem) : "", sum: o.sum ? String(o.sum) : "", reply: "", from: "Option " + (+i + 1) + " · " + poSegName(PO_SEGS[+i][0]), cover: o.cover || "" }; }).filter(Boolean);
   }
   /* Admin · ทางเลือกผลิตภัณฑ์: the 3 options of each need (plan · cover · sum · premium) */
   let poEd = null;

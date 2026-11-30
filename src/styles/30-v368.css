@@ -1,0 +1,27 @@
+/* V368 · plan card: bin top right · rows ทางเลือก / ความคุ้มครอง / ทุนประกัน / ค่าเบี้ยประกัน · 2 equal buttons · sheet with 2 dropdowns */
+.sf-pr .sf-plan-b, .sf-pr .sf-plan-b:not(:has(.sf-del)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (min-width: 768px) { .sf-pr .sf-plan-b .sf-pick, .sf-pr .sf-plan-b:not(:has(.sf-del)) [data-sf="predit"] { grid-column: auto; } }
+.sf-pr .sf-plan-b .btn { min-height: 50px; font-size: 17px; }
+.sf-bin { flex: none; margin-left: auto; margin-right: -4px; width: 44px; height: 44px; display: grid; place-items: center; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--hot, #D93025); cursor: pointer; }
+.sf-bin svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.sf-bin:hover { border-color: var(--hot, #D93025); }
+.sf-bin:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.sf-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.sf-rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 15.5px; }
+.sf-rows li:last-child { border-bottom: 0; }
+.sf-rows span { flex: none; color: var(--muted); white-space: nowrap; }
+.sf-rows b { min-width: 0; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sf-rows li.sf-prem b { color: var(--head); font-size: 17.5px; }
+@media (min-width: 768px) { .sf-pr .sf-plans .sf-rows li { flex-direction: column; align-items: flex-start; gap: 0; } .sf-pr .sf-plans .sf-rows b { text-align: left; } }
+.sf-delq { border-top: 1px solid var(--line); padding-top: 8px; margin-top: auto; }
+.sf-delq p { margin: 0 0 8px; font-weight: 600; color: var(--hot, #D93025); }
+.sf-delq .sf-plan-b { margin-top: 0; }
+.sf-pe-f { margin: 4px 0 12px; }
+.sf-pe-f label { display: block; font-weight: 600; font-size: 15.5px; margin: 0 0 6px; }
+.sf-sel { position: relative; }
+.sf-sel select { width: 100%; min-height: 52px; font-size: 17px; padding: 0 44px 0 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); appearance: none; -webkit-appearance: none; text-overflow: ellipsis; }
+.sf-sel::after { content: ""; position: absolute; right: 18px; top: 50%; width: 10px; height: 10px; border-right: 2.5px solid var(--muted); border-bottom: 2.5px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.sf-sel select:disabled { background: var(--surface-2, #F3F6FA); color: var(--muted); }
+.sf-sel select:focus-visible { outline: 3px solid var(--cyan); outline-offset: 1px; }
+.sf-pe-rec { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--cyan-soft); font-size: 14.5px; line-height: 1.5; }
+.sf-pe-rec b { color: var(--head); }
