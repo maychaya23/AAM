@@ -198,6 +198,7 @@
   });
   main.addEventListener("change", (e) => {
     const id = e.target.id;
+    if (id === "pSort") { pSort = e.target.value; $("#plist").innerHTML = prospectCards(); const ns = $("#pSort"); if (ns) ns.focus(); return; } // V366 · เรียง is a dropdown
     if (id === "pSrc" || id === "pStage") { if (id === "pSrc") pSrc = e.target.value; if (id === "pStage") pStage = e.target.value; pLimit = 24; $("#plist").innerHTML = prospectCards(); }
     if (e.target.dataset && e.target.dataset.range) { setRange(e.target.dataset.range, e.target.value); render(); } // V296 · one date range everywhere
   });

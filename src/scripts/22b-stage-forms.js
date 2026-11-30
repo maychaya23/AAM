@@ -178,17 +178,19 @@
   function sfAnOpen(p, keepBack) {
     if (current !== "greet") { greetBack = current; greetY = window.scrollY; }
     greetId = p.id; personId = p.id; greetHist = false; tc = null; tcPage = null; cfPage = null; cfDlg = null; sfL = null; sfKn = null; if (dlg.open) dlg.close();
-    recMode = "an"; sfAn = { id: p.id, show: true }; poNeed = null; // V364 · the options start at the first need // V334 · the results show straight away (no "ดูผลการแนะนำ" button)
+    recMode = "an"; sfAn = { id: p.id, show: true }; // V334 · the results show straight away (no "ดูผลการแนะนำ" button)
     go("greet"); window.scrollTo(0, 0);
   }
   function sfAnPage(p) {
     const rs = recList(p);
     const card = '<div class="rc-card"><div class="rc-h"><span class="rc-ic">' + REC_BULB + '</span><div><b>1. ผลการแนะนำจากระบบ</b><span class="muted">ระบบช่วยวิเคราะห์จากความต้องการและข้อมูลประกอบการวางแผนล่าสุด' + (p.lws && p.lws.sc ? ' <b class="rc-lwnote">และบัญชีชีวิตดี 4 ด้าน</b>' : "") + "</span>" + (rs.length ? '<span class="rc-cnt">พบ ' + rs.length + " เรื่องที่ควรคุย</span>" : "") + "</div></div>" +
       "</div>";
-    const list = !sfAn.show ? "" : rs.length ? '<div class="kn-recs" id="sfRecs">' + rs.map(([i, t, d, lw]) => '<div class="kn-r"><span class="kn-ri" aria-hidden="true"><svg viewBox="0 0 24 24">' + REC_ICO[i] + '</svg></span><div><b>' + t + (lw ? '<em class="rc-lw">4 บัญชีชีวิต</em>' : "") + '</b><span class="muted">' + esc(d) + "</span></div></div>").join("") + "</div>"
+    // V365 · each need carries its own Option 1–3 right under it (ทางเลือกผลิตภัณฑ์ is no longer a section of its own)
+    const hasPo = rs.some((r) => PO_DEF[r[0]]);
+    const list = !sfAn.show ? "" : rs.length ? (hasPo ? poHead(p) : "") + '<div class="kn-recs rc-needs" id="sfRecs">' + rs.map(([i, t, d, lw]) => '<div class="rc-need' + (PO_DEF[i] ? " has-po" : "") + '"><div class="kn-r"><span class="kn-ri" aria-hidden="true"><svg viewBox="0 0 24 24">' + REC_ICO[i] + '</svg></span><div><b>' + t + (lw ? '<em class="rc-lw">4 บัญชีชีวิต</em>' : "") + '</b><span class="muted">' + esc(d) + "</span></div></div>" + poGroup(p, i, t) + "</div>").join("") + "</div>" + (hasPo ? poFoot() : "")
       : '<p class="muted sf-note" id="sfRecs">ข้อมูลยังไม่พอให้ระบบแนะนำ · กลับไปเพิ่มข้อมูลผู้มุ่งหวังได้</p>';
     return '<div class="sf-hd"><div id="ppHd">' + hdHtml(p, false, "") + "</div>" + coInfo(p) + svLink(p) + "</div>" + '<div class="home pp"><div id="sfBox" data-sfk="an">' + sfPath(2, false) +
-      '<section class="panel sf-panel sf-an">' + card + list + (sfAn.show ? poSection(p, rs) : "") + '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-sf="anback">ย้อนกลับ</button><button class="btn primary sf-go" type="button" data-sf="ango">' + ((sfAn.pick || []).length ? "นำเสนอ " + sfAn.pick.length + " แผน" : "ถัดไป") + "</button></div></section></div></div>"; // V364 · ทางเลือกผลิตภัณฑ์
+      '<section class="panel sf-panel sf-an">' + card + list + '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-sf="anback">ย้อนกลับ</button><button class="btn primary sf-go" type="button" data-sf="ango">' + ((sfAn.pick || []).length ? "นำเสนอ " + sfAn.pick.length + " แผน" : "ถัดไป") + "</button></div></section></div></div>"; // V364 · ทางเลือกผลิตภัณฑ์
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-sf]"); if (!b || current !== "greet") return;
@@ -209,9 +211,11 @@
       if (k === "anback") { sfAn = null; recMode = "tc"; return leaveGreet(); }
       // ถัดไป → ขั้นเสนอขาย: its form "บันทึกผลการเสนอขาย" (the stage-4 form, kept until that stage is redesigned)
       if (k === "ango") { const rows = poRows(); sfAn = null; return sfPrOpen(p, false, rows); } // V332 · the new presentation form · V364 · with the options ticked
-      if (k === "poneed") { poNeed = v; const y = window.scrollY; box.innerHTML = sfAnPage(p).split('<div id="sfBox" data-sfk="an">')[1].replace(/<\/div><\/div>$/, ""); return window.scrollTo(0, y); }
-      if (k === "popick") { const pk = sfAn.pick || (sfAn.pick = []), i = pk.indexOf(v); if (i >= 0) pk.splice(i, 1); else { if (pk.length >= PO_MAX) return toast("เลือกได้สูงสุด " + PO_MAX + " แผน · เอาแผนที่เลือกไว้ออกก่อน"); pk.push(v); }
-        const y = window.scrollY; box.innerHTML = sfAnPage(p).split('<div id="sfBox" data-sfk="an">')[1].replace(/<\/div><\/div>$/, ""); return window.scrollTo(0, y); }
+      if (k === "popick") { const pk = sfAn.pick || (sfAn.pick = []), at = pk.indexOf(v); if (at >= 0) pk.splice(at, 1); else { if (pk.length >= PO_MAX) return toast("เลือกได้สูงสุด " + PO_MAX + " แผน · เอาแผนที่เลือกไว้ออกก่อน"); pk.push(v); }
+        // V365 · updated in place (no redraw): the row keeps where it was swiped to
+        const on = pk.includes(v); b.setAttribute("aria-pressed", on); b.querySelector(".po-box").textContent = on ? "✓" : "";
+        const go = box.querySelector('[data-sf="ango"]'); if (go) go.textContent = pk.length ? "นำเสนอ " + pk.length + " แผน" : "ถัดไป";
+        const nt = box.querySelector(".po-note"); if (nt) nt.outerHTML = poFoot(); return; }
       return;
     }
     if (!sfKn) return;

@@ -60,8 +60,11 @@ async def main(b):
         C.ok(p and p["listed"] and any("แบบสำรวจ 4 บัญชีชีวิต" in t[2] for t in p["tasks"]), "%s: the name is in the list with a call-back task today" % label, p)
         kp = await pg.evaluate("([k,n])=>{const p=JSON.parse(localStorage.getItem(k)).prospects.find(x=>x.name===n);return p&&[p.know.prov,p.lws.prov]}", [STORE_KEY, "คุณทดสอบ ลิงก์%s" % label])
         C.ok(kp and kp[0] and kp[0] == kp[1], "%s: จังหวัด goes to the data form (know.prov)" % label, kp)
-        await nav(pg, "prospects"); await pg.fill("#pSearch", "ลิงก์%s" % label); await pg.wait_for_timeout(300)
-        card = await text_of(pg, ".lcard")
+        await nav(pg, "prospects"); await pg.evaluate("document.querySelectorAll('.celebrate').forEach(e=>e.remove())"); await pg.fill("#pSearch", "ลิงก์%s" % label)
+        card = None
+        for _ in range(15):  # V366 · wait for the searched card (a fixed 0.3s was flaky on a busy machine, since V361)
+            await pg.wait_for_timeout(200); card = await text_of(pg, ".lcard")
+            if card: break
         C.ok("แบบสำรวจ 4 บัญชีชีวิต" in card and "ผลสำรวจ:" in card and "ไม่ยินยอมให้นำเสนอ" in card, "%s: the card: source tag + result line (+ no consent)" % label, card)
         await pg.fill("#pSearch", ""); await pg.wait_for_timeout(300)
         n, t = await pg.locator(".lcard").count(), await pg.locator(".lcard .lc-srct").count()

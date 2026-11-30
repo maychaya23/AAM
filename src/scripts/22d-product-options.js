@@ -38,25 +38,29 @@
   }
   const poSegName = (k) => (PO_SEGS.find((x) => x[0] === k) || [])[1] || "";
   const poMoney = (v) => (+v ? (+v).toLocaleString("th-TH") : "—");
-  let poNeed = null; // the need shown (per page visit)
-  // the section under the recommendations on ขั้น 3 · picks live in sfAn.pick ("need:0".."need:2")
-  function poSection(p, rs) {
-    const needs = rs.map((r) => r[0]).filter((k) => PO_DEF[k]);
-    if (!needs.length) return "";
+  /* V365 · the options sit right under each need of "1. ผลการแนะนำจากระบบ" (no section 2): one group per need,
+     Option 1–3 compact (phone: one row each · tablet and up: 3 side by side) · picks live in sfAn.pick ("need:0".."need:2") */
+  // the customer group, once, above the needs
+  function poHead(p) {
+    const seg = poSeg(p), inc = knowVal(p, "famInc") || knowVal(p, "income");
+    return '<p class="po-segl">กลุ่มลูกค้า: ' + (seg ? '<span class="po-seg ' + seg + '">' + poSegName(seg) + '</span> <small class="muted">จากรายได้' + (knowVal(p, "famInc") ? "ครอบครัว " : " ") + esc(inc) + " บาท/ปี</small>"
+      : '<small class="muted">ยังไม่มีรายได้ครอบครัว · กรอกในส่วนที่ 2 ระบบจะบอกทางเลือกที่ตรงกลุ่มลูกค้า</small>') + "</p>";
+  }
+  // the 3 options of one need
+  function poGroup(p, need, title) {
+    if (!PO_DEF[need]) return "";
     if (!sfAn.pick) sfAn.pick = [];
-    if (!needs.includes(poNeed)) poNeed = needs[0];
-    const seg = poSeg(p), title = (k) => (rs.find((r) => r[0] === k) || [])[1] || (PO_NEEDS.find((x) => x[0] === k) || [])[1];
-    const card = (o, i) => { const sg = PO_SEGS[i], id = poNeed + ":" + i, on = sfAn.pick.includes(id), best = sg[0] === seg;
-      return '<div class="po-opt' + (best ? " best" : "") + (on ? " on" : "") + '">' + (best ? '<span class="po-best">ตรงกับกลุ่มลูกค้า</span>' : "") +
-        '<div class="po-h"><b>' + sg[2] + " · " + sg[3] + '</b><span class="po-seg ' + sg[0] + '">' + sg[1] + "</span></div>" +
-        '<p class="po-plan">' + esc(o.plan) + "</p><dl><dt>ความคุ้มครอง</dt><dd>" + esc(o.cover || "—") + "</dd><dt>ทุนประกัน</dt><dd>" + poMoney(o.sum) + "</dd><dt>เบี้ยโดยประมาณ</dt><dd><b>" + poMoney(o.prem) + "</b> บาท/ปี</dd></dl>" +
-        '<button type="button" class="po-pick" data-sf="popick" data-v="' + id + '" aria-pressed="' + on + '"><span class="po-box" aria-hidden="true">' + (on ? "✓" : "") + "</span>เลือกไปนำเสนอ</button></div>"; };
-    const n = sfAn.pick.length;
-    return '<div class="po-sec" id="poSec"><p class="sf-qt">2. ทางเลือกผลิตภัณฑ์</p>' +
-      '<p class="po-segl">กลุ่มลูกค้า: ' + (seg ? '<span class="po-seg ' + seg + '">' + poSegName(seg) + "</span> <small class=\"muted\">จากรายได้" + (knowVal(p, "famInc") ? "ครอบครัว " + esc(knowVal(p, "famInc")) : " " + esc(knowVal(p, "income"))) + " บาท/ปี</small>" : '<small class="muted">ยังไม่มีรายได้ครอบครัว · กรอกในส่วนที่ 2 ระบบจะบอกทางเลือกที่ตรงกลุ่มลูกค้า</small>') + "</p>" +
-      (needs.length > 1 ? '<div class="pf-chips po-needs">' + needs.map((k) => '<button type="button" class="pf-chip" data-sf="poneed" data-v="' + k + '" aria-pressed="' + (k === poNeed) + '">' + esc(title(k)) + (sfAn.pick.some((x) => x.startsWith(k + ":")) ? " ✓" : "") + "</button>").join("") + "</div>" : "") +
-      '<div class="po-grid">' + poOpts(poNeed).map(card).join("") + "</div>" +
-      '<p class="po-note">ตัวเลขเป็นตัวอย่างประกอบการเปรียบเทียบ · เบี้ยจริงขึ้นกับอายุ เพศ และการพิจารณารับประกัน' + (n ? " · เลือกแล้ว " + n + " จาก " + PO_MAX + " แผน" : " · เลือกได้สูงสุด " + PO_MAX + " แผน") + "</p></div>";
+    const seg = poSeg(p);
+    return '<div class="po-grp" role="group" aria-label="ทางเลือกผลิตภัณฑ์ · ' + esc(title) + '"><p class="po-gt">ทางเลือกผลิตภัณฑ์<span class="po-sw" aria-hidden="true">ปัดดูทางเลือกถัดไป →</span></p><div class="po-grid">' + poOpts(need).map((o, i) => {
+      const sg = PO_SEGS[i], id = need + ":" + i, on = sfAn.pick.includes(id), best = sg[0] === seg;
+      return '<button type="button" class="po-opt' + (best ? " best" : "") + '" data-sf="popick" data-v="' + id + '" aria-pressed="' + on + '">' +
+        '<span class="po-box" aria-hidden="true">' + (on ? "✓" : "") + '</span><span class="po-b"><span class="po-h"><b>' + sg[2] + '</b><span class="po-seg ' + sg[0] + '">' + sg[1] + "</span>" + (best ? '<span class="po-best">ตรงกลุ่ม</span>' : "") + "</span>" +
+        '<span class="po-plan">' + esc(o.plan) + '</span><span class="po-cov">' + esc(o.cover || "") + (+o.sum ? " · ทุน " + poMoney(o.sum) : "") + '</span><span class="po-prem">เบี้ยโดยประมาณ <b>' + poMoney(o.prem) + "</b> บาท/ปี</span></span></button>"; }).join("") + "</div></div>";
+  }
+  // under the needs: sample figures, how many are picked
+  function poFoot() {
+    const n = (sfAn.pick || []).length;
+    return '<p class="po-note">ตัวเลขเป็นตัวอย่างประกอบการเปรียบเทียบ · เบี้ยจริงขึ้นกับอายุ เพศ และการพิจารณารับประกัน · ' + (n ? "เลือกแล้ว " + n + " จาก " + PO_MAX + " แผน" : "แตะทางเลือกเพื่อนำเสนอ ได้สูงสุด " + PO_MAX + " แผน") + "</p>";
   }
   // the picks as ขั้น 4 rows
   function poRows() {

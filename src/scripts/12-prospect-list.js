@@ -19,9 +19,10 @@
     // V247 · "เพิ่มรายชื่อ" moved into the Pipeline box of "เส้นทางการขาย"; Call Program stays alone at the top right
     return head("", cpBtn()) +
       listPipe(all) + srcBox(all) +
-      '<div class="toolbar list-tools"><input class="search" id="pSearch" type="search" placeholder="ค้นหาชื่อ อาชีพ จังหวัด หรือชื่อคนในครอบครัว" value="' + esc(pq) + '" aria-label="ค้นหารายชื่อ">' +
-      '<select class="sel" id="pSrc" aria-label="แหล่งที่มา"><option value="all">ทุกแหล่งที่มา</option>' + SOURCES.map((s) => "<option" + (pSrc === s ? " selected" : "") + ">" + s + "</option>").join("") + "</select></div>" +
-      pfBar() + flagRow(all) +
+      // V366 · 3 rows: ค้นหา + แหล่งที่มา + ตัวกรอง · quick filters · (in #plist) how many on the left, เรียง + การ์ด/ตาราง on the right
+      '<div class="toolbar list-tools lt-row1"><input class="search" id="pSearch" type="search" placeholder="ค้นหาชื่อ อาชีพ จังหวัด หรือชื่อคนในครอบครัว" value="' + esc(pq) + '" aria-label="ค้นหารายชื่อ">' +
+      '<select class="sel" id="pSrc" aria-label="แหล่งที่มา"><option value="all">ทุกแหล่งที่มา</option>' + SOURCES.map((s) => "<option" + (pSrc === s ? " selected" : "") + ">" + s + "</option>").join("") + "</select>" + pfBtn() + "</div>" +
+      pfOnRow() + flagRow(all) +
       '<div id="plist">' + prospectCards(all) + "</div>";
   }
   // V307 · one row of quick filters: วันเกิดเดือนนี้ · ห่างหาย · จะถูกลบ (each only when someone is in it)
@@ -80,8 +81,8 @@
     const base = list.length, fl = list.filter((p) => pfOk(p, pF)), miss = pfOn(pF) ? list.filter((p) => pfMiss(p, pF)).length : 0;
     list.length = 0; fl.forEach((p) => list.push(p));
     // newest first by default (the name just added is the one looked for); "ควรติดต่อก่อน" puts what needs a call today on top
-    const head = '<div class="pl-head"><p class="muted" style="margin:0">' + (pfOn(pF) ? '<span class="pf-count">ตรงเงื่อนไข <b>' + list.length + "</b> จาก " + base + " ราย</span>" + (miss ? ' · <span class="pf-miss">ไม่มีข้อมูลที่ใช้กรอง ' + miss + " ราย (ไม่นับรวม)</span>" : "") + "<br>" : "") + "แสดง " + Math.min(pLimit, list.length) + " จาก " + list.length + " ราย" + (list.length !== all.length ? " (ทั้งหมด " + all.length + " ราย)" : "") + '</p><div class="pf-chips pl-sort" role="group" aria-label="เรียงรายชื่อ">' +
-      [["new", "ใหม่ล่าสุด"], ["todo", "ควรติดต่อก่อน"]].map(([k, t]) => '<button type="button" class="pf-chip" data-act="psort" data-v="' + k + '" aria-pressed="' + (pSort === k) + '">' + t + "</button>").join("") + "</div></div>";
+    const head = '<div class="pl-head lt-row3"><p class="muted pl-cnt">' + (pfOn(pF) ? '<span class="pf-count">ตรงเงื่อนไข <b>' + list.length + "</b> จาก " + base + " ราย</span>" + (miss ? ' · <span class="pf-miss">ไม่มีข้อมูลที่ใช้กรอง ' + miss + " ราย (ไม่นับรวม)</span>" : "") + "<br>" : "") + "แสดง " + Math.min(pLimit, list.length) + " จาก " + list.length + " ราย" + (list.length !== all.length ? " (ทั้งหมด " + all.length + " ราย)" : "") + '</p><div class="pl-tools"><label class="sr-only" for="pSort">เรียงรายชื่อ</label><select class="sel pl-sortsel" id="pSort">' +
+      [["new", "ใหม่ล่าสุด"], ["todo", "ควรติดต่อก่อน"]].map(([k, t]) => '<option value="' + k + '"' + (pSort === k ? " selected" : "") + ">" + t + "</option>").join("") + "</select>" + pViewSw() + "</div></div>"; // V366 · row 3
     if (!list.length) return head + '<div class="empty">' + (!all.length ? "ยังไม่มีรายชื่อ แตะ \"เพิ่มรายชื่อ\" เพื่อบันทึกคนที่นึกถึง" : "ไม่พบรายชื่อตามเงื่อนไขนี้") + "</div>";
     const ranked = pBday ? list.map((p) => { const bn = bdayNext(p), dd = TODAY.getFullYear() + "-" + p.care.bday; return { p, k: p.care.bday, inf: { rank: 0, icon: "user", text: (bn.days === 0 ? "วันนี้วันเกิด" : dd < todayISO ? "วันเกิด " + thDate(dd, { day: "numeric", month: "short" }) + " · ผ่านไปแล้ว" : "วันเกิด " + thDate(dd, { day: "numeric", month: "short" }) + " · อีก " + bn.days + " วัน"), tone: bn.days === 0 ? "now" : dd < todayISO ? "mute" : "" } }; }).sort((x, y) => x.k.localeCompare(y.k))
       : pFlag === "stall" ? list.map((p) => ({ p, inf: { rank: 0, icon: "clock", text: "ไม่ได้ติดต่อ " + stallDays(p) + " วัน · " + STAGES[p.stage].label, tone: "warn" } })).sort((x, y) => y.p.stage - x.p.stage || stallDays(y.p) - stallDays(x.p))
@@ -111,15 +112,20 @@
   const cardsIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>';
   const rowsIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
   // the row under the search box: ตัวกรอง (with how many are on) · การ์ด / ตาราง · the filters that are on, each with ✕
-  function pfBar() {
-    const n = (pF.ageMin !== "" || pF.ageMax !== "" ? 1 : 0) + pfGroups().reduce((a, [k]) => a + pF[k].length, 0);
+  // V366 · the ตัวกรอง button sits on row 1; the conditions in use show under it; การ์ด/ตาราง moved to row 3 (pViewSw)
+  const pfCount = () => (pF.ageMin !== "" || pF.ageMax !== "" ? 1 : 0) + pfGroups().reduce((a, [k]) => a + pF[k].length, 0);
+  function pfBtn() {
+    const n = pfCount();
+    return '<button type="button" class="btn pf-open" data-act="pfOpen" aria-label="ตัวกรอง' + (n ? " เปิดอยู่ " + n + " เงื่อนไข" : "") + '">' + filterIco + "<span>ตัวกรอง</span>" + (n ? '<span class="pf-n">' + n + "</span>" : "") + "</button>";
+  }
+  function pfOnRow() {
     const chips = [];
     if (pF.ageMin !== "" || pF.ageMax !== "") chips.push(['data-pfx="age"', pfAgeLbl(pF)]);
     pfGroups().forEach(([k, , opts]) => pF[k].forEach((v) => chips.push(['data-pfx="' + k + '" data-v="' + esc(v) + '"', (k === "want" ? "สนใจ: " : k === "inc" ? "รายได้ " : "") + v])));
-    return '<div class="pf-bar"><button type="button" class="btn pf-open" data-act="pfOpen" aria-label="ตัวกรอง' + (n ? " เปิดอยู่ " + n + " เงื่อนไข" : "") + '">' + filterIco + "ตัวกรอง" + (n ? '<span class="pf-n">' + n + "</span>" : "") + "</button>" +
-      '<div class="pf-view" role="group" aria-label="มุมมองรายชื่อ"><button type="button" data-act="pView" data-v="card" aria-pressed="' + (pView === "card") + '" aria-label="แบบการ์ด">' + cardsIco + '<span>การ์ด</span></button><button type="button" data-act="pView" data-v="table" aria-pressed="' + (pView === "table") + '" aria-label="แบบตาราง">' + rowsIco + "<span>ตาราง</span></button></div></div>" +
-      (chips.length ? '<div class="pf-on">' + chips.map(([a, t]) => '<button type="button" class="pf-x" ' + a + ' aria-label="เอาเงื่อนไข ' + esc(t) + ' ออก">' + esc(t) + ' <span aria-hidden="true">✕</span></button>').join("") + '<button type="button" class="linkbtn pf-clr" data-act="pfClear">ล้างทั้งหมด</button></div>' : "");
+    return chips.length ? '<div class="pf-on">' + chips.map(([a, t]) => '<button type="button" class="pf-x" ' + a + ' aria-label="เอาเงื่อนไข ' + esc(t) + ' ออก">' + esc(t) + ' <span aria-hidden="true">✕</span></button>').join("") + '<button type="button" class="linkbtn pf-clr" data-act="pfClear">ล้างทั้งหมด</button></div>' : "";
   }
+  const pViewSw = () => '<div class="pf-view" role="group" aria-label="มุมมองรายชื่อ"><button type="button" data-act="pView" data-v="card" aria-pressed="' + (pView === "card") + '" aria-label="แบบการ์ด">' + cardsIco + '<span>การ์ด</span></button><button type="button" data-act="pView" data-v="table" aria-pressed="' + (pView === "table") + '" aria-label="แบบตาราง">' + rowsIco + "<span>ตาราง</span></button></div>";
+
   // ตัวกรอง: a full page; the button at the bottom says how many names match before going back
   function pfPage(all) {
     const f = pfDraft || (pfDraft = JSON.parse(JSON.stringify(pF)));
