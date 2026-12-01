@@ -104,14 +104,14 @@ async def flow(b, size, label):
     C.ok(await pg.locator('#sfBox[data-sfk="pr"] .sf-plan').count() >= 1, "%s: ถัดไป opens บันทึกผลการเสนอขาย (ขั้นเสนอขาย)" % label)
     C.ok((await text_of(pg, ".sf-pr .sf-qt") or "") == "แผนที่นำเสนอ" and "A" in (await text_of(pg, ".sf-plan .sf-pl") or ""), "%s: แผนที่นำเสนอ · แผน A (V367 · no number)" % label)
     C.ok(await pg.evaluate("()=>{const b=document.querySelector('[data-sf=pradd]'),c=document.querySelector('.sf-plans');return !b||(c.contains(b)&&b===c.lastElementChild)}"), "%s: + เพิ่มแผน is the last tile of the list of plans" % label)
-    C.ok(await pg.locator(".sf-wait .sf-opt").count() == 3 and not await pg.locator('[data-sf="prrep"], .sf-out').count(), "%s: V367 · no result buttons: เลือกแผนนี้ on the cards + 3 buttons when not picked" % label)
-    while await pg.locator(".sf-plan").count() < 2:
-        await pg.click('[data-sf="pradd"]'); await pg.wait_for_timeout(150)
+    C.ok(not await pg.locator('[data-sf="prrep"], .sf-out, .sf-wait, [data-sf="prout"]').count(), "%s: V369 · no result or reason buttons" % label)
+    async def fill_open():
         await pg.select_option("#pe_cat", "health"); await pg.wait_for_timeout(100)
-        await pg.select_option("#pe_sel", index=1); await pg.click('[data-sf="pesave"]'); await pg.wait_for_timeout(150)
-    C.ok(await pg.locator(".sf-plan").count() >= 2 and await pg.locator('[data-sf="prdel"]').count() >= 2 and await pg.locator('[data-sf="pragree"]').count() >= 2, "%s: + เพิ่มแผน adds a plan without answering the first, each with เลือกแผนนี้ and deletable" % label)
-    await pg.click('[data-sf="prout"][data-v="no"]'); await pg.wait_for_timeout(150)
-    C.ok(await text_of(pg, ".sf-go") == "ยืนยันปฏิเสธ" and await pg.locator(".sf-go[disabled]").count() == 1, "%s: all ไม่เอา: ยืนยันปฏิเสธ waits for a reason" % label)
+        await pg.select_option("#pe_sel", index=1); await pg.wait_for_timeout(100); await pg.click('[data-sf="pedone"]'); await pg.wait_for_timeout(150)
+    if await pg.locator(".sf-pcard.is-ed").count(): await fill_open()
+    while await pg.locator(".sf-plan").count() < 2:
+        await pg.click('[data-sf="pradd"]'); await pg.wait_for_timeout(150); await fill_open()
+    C.ok(await pg.locator(".sf-plan").count() >= 2 and await pg.locator('[data-sf="prdel"]').count() >= 2 and await pg.locator('[data-sf="pragree"]').count() >= 2 and await pg.locator('[data-sf="predit"]').count() >= 2, "%s: + เพิ่มแผน adds a plan without answering the first, each with แก้ไข · เลือกแผนนี้ and deletable" % label)
     w = await pg.evaluate("()=>document.documentElement.scrollWidth<=innerWidth+1")
     C.ok(w, "%s: presentation form fits the width" % label)
     await pg.click('[data-sf="prback"]'); await pg.wait_for_timeout(300)
