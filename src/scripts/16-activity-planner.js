@@ -138,8 +138,8 @@
     const sent = today.filter(bdSent).length, n = today.length, all = sent === n;
     const avs = today.slice(0, 5).map((p, i) => bdAv(p, i, "sm")).join("") + (n > 5 ? '<span class="bd-av sm more">+' + (n - 5) + "</span>" : "");
     if (all) return '<div class="bd-bar ok"><span class="bd-gi ok" aria-hidden="true">' + ico("check") + '</span><div class="bd-tx"><b>อวยพรวันเกิดครบแล้ว</b><small>ส่งครบ ' + n + " จาก " + n + ' คน · บันทึกลงประวัติแล้ว</small></div><button type="button" class="linkbtn bd-see" data-act="bdayPage">ดู</button></div>';
-    return '<div class="bd-wrap"><div class="bd-bar"><span class="bd-gi" aria-hidden="true">' + BD_GIFT + '</span><div class="bd-tx"><b>วันเกิดวันนี้ ' + n + ' คน</b><div class="bd-avs" aria-hidden="true">' + avs + "</div><small>ส่งแล้ว " + sent + " จาก " + n + "</small></div></div>" +
-      '<button type="button" class="btn primary bd-go" data-act="bdayPage">อวยพรวันเกิด</button></div>';
+    // V370 · the orange box itself opens อวยพรวันเกิดวันนี้ (no separate "อวยพรวันเกิด" button)
+    return '<div class="bd-wrap"><button type="button" class="bd-bar bd-tap" data-act="bdayPage" aria-label="วันเกิดวันนี้ ' + n + " คน ส่งแล้ว " + sent + " จาก " + n + ' · แตะเพื่ออวยพรวันเกิด"><span class="bd-gi" aria-hidden="true">' + BD_GIFT + '</span><span class="bd-tx"><b>วันเกิดวันนี้ ' + n + ' คน</b><span class="bd-avs" aria-hidden="true">' + avs + "</span><small>ส่งแล้ว " + sent + " จาก " + n + ' · แตะเพื่ออวยพร</small></span><svg class="bd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>';
   }
   function seasonCard(ids) {
     if (ids.length !== 1 || ids[0] !== (S.role === "agent" ? "a1" : me().id)) return "";

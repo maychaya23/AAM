@@ -25,8 +25,9 @@ async def main(b):
         # 4 accounts: in and back
         await pg.click('[data-sc="lw"]'); await pg.wait_for_timeout(200)
         C.ok(await pg.locator(".lw-card").count() == 1, "%s: สำรวจ 4 บัญชีชีวิต opens its card" % tag)
-        await pg.click('[data-sc="hub"]'); await pg.wait_for_timeout(200)
-        C.ok(await pg.locator(".sc-hub").count() == 1, "%s: ย้อนกลับ from 4 accounts → the hub" % tag)
+        C.ok(await pg.locator('#main [data-sc="hub"]').count() == 0, "%s: V370 · 4 accounts has no ย้อนกลับ" % tag)
+        await nav(pg, "script")
+        C.ok(await pg.locator(".sc-hub").count() == 1, "%s: the menu goes back from 4 accounts → the hub" % tag)
         if size != PHONE: await ctx.close(); continue
         # ---- opinion survey home
         await pg.click('[data-sc="opin"]'); await pg.wait_for_timeout(200)
@@ -41,10 +42,11 @@ async def main(b):
         st = await S(pg); r = [x for x in st["surveyRes"] if x["status"] == "draft"][0]
         C.ok(r["ans"]["q4"] == "ยังไม่พร้อม" and r["cur"] == 4, "บันทึกไว้ทำต่อ keeps the answers and the place")
         # ---- a new survey: pick → who → run (one / multi / text) → result
-        await sv(pg, "start"); C.ok(await pg.locator('[data-sv="pickGo"][disabled]').count() == 1, "ถัดไป waits for a questionnaire")
-        await sv(pg, "svpick", "svmine1"); await sv(pg, "pickGo")
+        # V370 · the start panel: questionnaire + name (optional) + one button
+        await pg.select_option("#svSel", "svmine1"); await pg.wait_for_timeout(200)
         await pg.fill("#svQ", "พี่ต้อม"); await pg.wait_for_timeout(200)
         await pg.click('#svWho [data-sv="who"]'); await pg.wait_for_timeout(200)
+        await sv(pg, "go")
         C.ok("ข้อ 1 จาก 6" == await text_of(pg, ".sv-prog"), "the agent's own questionnaire runs (6 questions)")
         await sv(pg, "ans", "ไม่ค่อยเชื่อมั่น"); await sv(pg, "next")
         await sv(pg, "ans", "ยังไม่มี"); await sv(pg, "next")
@@ -60,8 +62,8 @@ async def main(b):
         st = await S(pg); r = [x for x in st["surveyRes"] if x["title"] == "ครอบครัวมือใหม่" and x["status"] == "done"][-1]
         C.ok("0812345678" not in json.dumps(r, ensure_ascii=False) and "ไม่บันทึก" in r["ans"]["mq5"], "a phone number typed in a text answer is not saved")
         # ---- not enough answers → no recommendation
-        await sv(pg, "resBack"); await sv(pg, "start"); await sv(pg, "svpick", "svstd"); await sv(pg, "pickGo")
-        await pg.fill("#svQ", "คุณตาล"); await pg.wait_for_timeout(200); await pg.click('#svWho [data-sv="who"]'); await pg.wait_for_timeout(200)
+        await sv(pg, "resBack"); await pg.select_option("#svSel", "svstd"); await pg.wait_for_timeout(150)
+        await pg.fill("#svQ", "คุณตาล"); await pg.wait_for_timeout(200); await pg.click('#svWho [data-sv="who"]'); await pg.wait_for_timeout(200); await sv(pg, "go")
         await sv(pg, "ans", "จำเป็น ควรมีติดตัว")
         for i in range(10): await sv(pg, "next")
         C.ok("ข้อมูลยังไม่พอแนะนำประเภทประกัน" in await text_of(pg, "#main"), "too few answers → no product type is suggested")
@@ -122,7 +124,7 @@ async def main(b):
         await role(pg, "agent"); await nav(pg, "script"); await pg.click('[data-sc="opin"]'); await pg.wait_for_timeout(200)
         C.ok("6 ข้อ" in await pg.locator('.sv-srow', has_text='สำรวจสั้น').inner_text(), "agents see Admin's change")
         # ---- navigation: menu → hub, logo → home
-        await sv(pg, "start"); await nav(pg, "script"); C.ok(await pg.locator(".sc-hub").count() == 1, "the menu always opens the hub")
+        await sv(pg, "go"); await nav(pg, "script"); C.ok(await pg.locator(".sc-hub").count() == 1, "the menu always opens the hub")
         await pg.click('[data-sc="opin"]'); await pg.wait_for_timeout(150); await sv(pg, "hub"); C.ok(await pg.locator(".sc-hub").count() == 1, "ย้อนกลับ from the tool → the hub")
         await pg.click('[data-sc="opin"]'); await pg.click("button.brand"); await pg.wait_for_timeout(300)
         C.ok(await pg.evaluate("localStorage.getItem('aam-view2')") == "home", "the AAM logo goes home from the tool")

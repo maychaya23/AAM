@@ -235,6 +235,14 @@ dialog.as-page.in-frame::backdrop { background: transparent; }
 .bd-av.more { background: var(--muted); }
 .bd-go { width: 100%; min-height: 50px; font-size: 16.5px; }
 .bd-see { flex: none; }
+/* V370 · the orange box is the button */
+.bd-tap { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; min-height: 64px; transition: background-color .15s, border-color .15s; }
+.bd-tap .bd-tx, .bd-tap .bd-avs, .bd-tap .bd-tx small { display: block; }
+.bd-tap .bd-avs { display: flex; }
+.bd-tap:hover { border-color: color-mix(in srgb, var(--warm) 60%, transparent); }
+.bd-tap:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.bd-tap:active { background: color-mix(in srgb, var(--warm) 22%, var(--surface)); }
+.bd-chev { width: 24px; height: 24px; flex: none; fill: none; stroke: #C2410C; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .bd-page .bd-grid { display: grid; gap: 14px; }
 @media (min-width: 1280px) { .bd-page .bd-grid { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); align-items: start; } }
 .bd-prog { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }

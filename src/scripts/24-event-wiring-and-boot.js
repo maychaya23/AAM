@@ -32,9 +32,10 @@
     const ls = e.target.closest("[data-lstage]");
     if (ls) { pBday = false; pFlag = ""; const k = ls.dataset.lstage; pStage = pStage === k ? "all" : k; pLimit = 24; return render(); }
     const t = e.target.closest("[data-act],[data-day],[data-cal]"); if (!t) return;
-    if (t.dataset.day) { if (e.target.closest("[data-evid],[data-wish]")) return; calSel = t.dataset.day; const d = parse(calSel); calCursor = new Date(d.getFullYear(), d.getMonth(), 1); render(); if (dayHas(calSel)) dlgDay(calSel); return; } // V255 · tapping a day shows its birthdays and meetings
+    if (t.dataset.day) { if (e.target.closest("[data-evid],[data-wish]")) return; calSel = t.dataset.day; const d = parse(calSel); calCursor = new Date(d.getFullYear(), d.getMonth(), 1); render(); if (calMode === "month" && dayHas(calSel)) dlgDay(calSel); return; } // V255 · tapping a day shows its birthdays and meetings · V370 the week already shows everything, the team calendar has nothing to open
     if (t.dataset.cal) { const n = +t.dataset.cal;
       if (n === 0) { calCursor = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1); calSel = todayISO; }
+      else if (calMode === "week") { calSel = iso(addDays(parse(calSel), 7 * n)); const d = parse(calSel); calCursor = new Date(d.getFullYear(), d.getMonth(), 1); } // V370 · ‹ › move a week
       else { calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + n, 1); calSel = iso(calCursor); }
       return render(); }
     const id = t.dataset.id;
@@ -150,6 +151,8 @@
       // V356 · ตัวกรอง (full page) · การ์ด / ตาราง (remembered) · table sort
       case "pfOpen": pfOpen = true; pfDraft = null; render(); window.scrollTo(0, 0); return;
       case "pfClear": pF = PF0(); pLimit = 24; render(); return;
+      case "calMode": calMode = t.dataset.v === "week" ? "week" : "month"; try { localStorage.setItem("aam-calview", calMode); } catch (er) { /* private mode */ } if (calMode === "month") { const d = parse(calSel); calCursor = new Date(d.getFullYear(), d.getMonth(), 1); } render(); return; // V370
+      case "sugView": sugView = t.dataset.v === "table" ? "table" : "card"; try { localStorage.setItem("aam-sugview", sugView); } catch (er) { /* private mode */ } sugAll = false; render(); return; // V370
       case "pView": pView = t.dataset.v === "table" ? "table" : "card"; try { localStorage.setItem("aam-pview", pView); } catch (er) { /* private mode */ } render(); return;
       case "pTSort": pTSort = pTSort.k === t.dataset.v ? { k: t.dataset.v, dir: -pTSort.dir } : { k: t.dataset.v, dir: 1 }; $("#plist").innerHTML = prospectCards(); return;
       case "addEvent": return dlgEvent();

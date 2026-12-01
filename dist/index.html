@@ -2105,6 +2105,14 @@ dialog.as-page.in-frame::backdrop { background: transparent; }
 .bd-av.more { background: var(--muted); }
 .bd-go { width: 100%; min-height: 50px; font-size: 16.5px; }
 .bd-see { flex: none; }
+/* V370 · the orange box is the button */
+.bd-tap { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; min-height: 64px; transition: background-color .15s, border-color .15s; }
+.bd-tap .bd-tx, .bd-tap .bd-avs, .bd-tap .bd-tx small { display: block; }
+.bd-tap .bd-avs { display: flex; }
+.bd-tap:hover { border-color: color-mix(in srgb, var(--warm) 60%, transparent); }
+.bd-tap:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.bd-tap:active { background: color-mix(in srgb, var(--warm) 22%, var(--surface)); }
+.bd-chev { width: 24px; height: 24px; flex: none; fill: none; stroke: #C2410C; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .bd-page .bd-grid { display: grid; gap: 14px; }
 @media (min-width: 1280px) { .bd-page .bd-grid { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); align-items: start; } }
 .bd-prog { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
@@ -2930,6 +2938,20 @@ button.brand:active .mark { transform: scale(.96); }
 .sv-link span { flex: 1; min-width: 0; }
 .sv-orow input, .sv-orow select { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface, #fff); font-size: 16.5px; }
 .sv-later { color: #0058A9; text-decoration: underline; font-weight: 600; min-height: 44px; }
+
+/* V370 · start at once: questionnaire + optional name + one button */
+.sv-quick .field { margin-bottom: 12px; }
+.sv-quick select, .sv-quick input[type="search"], .sv-attach input[type="search"] { width: 100%; min-height: 48px; font-size: 16px; }
+.sv-quick .sv-start { margin: 6px 0 0; }
+.sv-lbl { display: block; font-weight: 600; margin-bottom: 6px; }
+.sv-picked { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 60px; padding: 8px 8px 8px 14px; border: 1.5px solid #00AEEF; border-radius: 12px; background: var(--cyan-soft, #E5F6FD); color: var(--fg); }
+.sv-picked > span { display: grid; gap: 2px; min-width: 0; }
+.sv-picked b { font-size: 16px; }
+.sv-picked small { color: var(--muted, #5B6B7C); font-size: 14px; }
+.sv-picked .btn { min-height: 44px; flex: none; }
+.sv-who:empty { display: none; }
+.sv-quick .sv-who { margin: -4px 0 10px; }
+@media (min-width: 900px) { .sv-quick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; align-items: start; } .sv-quick .sv-who, .sv-quick .sv-start, .sv-quick .sv-hint { grid-column: 1 / -1; } }
 /* ---------- V362 · Responsive layout by screen width (last file: it only adds the wide-screen layout; phones keep theirs) ----------
    Mobile < 768px · Tablet 768–1023px (bottom tab bar) · Desktop 1024–1439px (side menu) · Large desktop ≥ 1440px.
    The bottom tab bar now stops at 1023px (the old rules also used it on touch screens up to 1366px). */
@@ -3361,6 +3383,58 @@ body.sf-sheet-on { overflow: hidden; }
 @media (min-width: 768px) { .sf-pcard.is-ed .sf-rlist { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; } .sf-pcard.is-ed .sf-rg { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .sf-cf { grid-template-columns: minmax(0, 1fr) 156px; gap: 8px; } .sf-cf label { font-size: 15px; } .sf-num input { padding-right: 50px; font-size: 16.5px; } .sf-num u { right: 8px; font-size: 12.5px; } }
 @media (min-width: 768px) { .sf-pr .sf-plans .sf-pcard:not(.is-ed) .sf-it { flex-direction: column; gap: 2px; } .sf-pr .sf-plans .sf-pcard:not(.is-ed) .sf-it-v { align-items: flex-start; text-align: left; } .sf-pr .sf-plans .sf-pcard:not(.is-ed) .sf-sum2 { flex-direction: column; gap: 0; } .sf-pr .sf-plans .sf-pcard:not(.is-ed) .sf-sum2 b { white-space: nowrap; } }
+/* V370 · ปฏิทิน: เดือน / สัปดาห์ · แนะนำนัดหมายใต้ปฏิทิน (การ์ด / ตาราง) · ปฏิทินทีมเห็นแค่แถบสี */
+.cal-mode button { min-height: 44px; padding: 0 16px; }
+.cal-ctl .cal-mode { margin-left: 0; }
+.cal-main { min-width: 0; }
+
+/* the week: one row per day (the day on the left, everything on it on the right) · readable on a phone, an iPad and beside "วันนี้" on a computer */
+.cal.cal-week { grid-template-columns: 1fr; gap: 8px; }
+.cal.cal-week .wday { min-height: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: start; gap: 6px 14px; padding: 10px 12px; cursor: pointer; }
+.cal.cal-week .wday > :not(.wd-h) { grid-column: 2; }
+.cal.cal-week .wday .wd-h { grid-row: 1 / span 3; }
+.wd-h { display: flex; flex-direction: column; gap: 0; line-height: 1.3; }
+.wd-h b { font-size: 15px; color: var(--muted); font-weight: 600; }
+.wd-h > span { font-size: 17px; font-weight: 700; color: var(--fg); }
+.wday.today .wd-h > span { color: var(--blue); }
+.wd-n { font-style: normal; font-size: 13px; color: var(--muted); }
+.wd-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; }
+.cal .wday .ev { display: block; white-space: normal; max-height: none; font-size: 14.5px; padding: 6px 8px; line-height: 1.35; border-radius: 8px; }
+.cal .wday .ev b { display: inline; margin-right: 6px; }
+.cal .wday .ev small { display: block; font-size: 13.5px; opacity: .85; }
+.wd-none { font-size: 14.5px; color: var(--muted); align-self: center; }
+@media (max-width: 599px) { .cal.cal-week .ev, .cal.cal-week .ev-more { display: block; } .cal.cal-week .wday { grid-template-columns: 76px minmax(0, 1fr); padding: 10px; } .wd-items { grid-template-columns: 1fr; } }
+
+/* แนะนำนัดหมาย under the calendar */
+.sug-head { flex-wrap: wrap; gap: 10px; align-items: center; }
+.sug-head h2 .chip { vertical-align: middle; margin-left: 6px; }
+.sug-head .pf-view { margin-left: auto; }
+.sug-box .sug-list { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.sug-t .sug-why { min-width: 220px; }
+.sug-t .pt-act .lc-btn { width: 100%; min-width: 190px; }
+.sug-t tbody tr { cursor: pointer; }
+
+/* the team's calendar: coloured bars only, nothing to read or open */
+.lg.t-bmeet, .bz.t-bmeet { background: var(--blue); }
+.lg.t-btask, .bz.t-btask { background: var(--cyan); }
+.bz-bars { display: flex; flex-direction: column; gap: 3px; width: 100%; margin-top: 2px; }
+.bz { display: block; height: 7px; border-radius: 4px; width: 100%; }
+.bz-more { font-style: normal; font-size: 13px; color: var(--muted); font-weight: 600; }
+.bz-cal .day { cursor: pointer; }
+.bz-cal .wday .bz-bars { gap: 4px; }
+.bz-cal .wday .bz { height: 9px; }
+.bz-side .bz-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.bz-side .bz-row:first-of-type { border-top: 0; }
+.bz-side .bz-row:only-child { grid-template-columns: 1fr; }
+.bz-who { display: grid; gap: 2px; min-width: 0; }
+.bz-who b { font-size: 16px; }
+.bz-who small { color: var(--muted); font-size: 14px; }
+.bz-side .bz-row .bz-bars { flex-direction: row; flex-wrap: wrap; }
+.bz-side .bz-row .bz { width: 14px; height: 14px; border-radius: 4px; }
+@media (max-width: 599px) { .bz-cal .day .bz { height: 6px; } .bz-cal .day { align-items: stretch; } .bz-cal .day .d { align-self: center; } }
+/* เดือน / สัปดาห์ has words only: keep them on a phone */
+.pf-view.cal-mode span { display: inline !important; }
+@media (max-width: 599px) { .cal-head .cal-ctl { width: 100%; justify-content: space-between; } .pf-view.cal-mode button { padding: 0 14px; } }
 </style>
 
 <div class="shell">
@@ -5666,36 +5740,84 @@ window.addEventListener("error", function (e) {
     const pl = S.plans && S.plans[ids[0]], mo = pl && pl.months && pl.months[ds.slice(0, 8) + "01"];
     return !!(mo && mo.status === "active" && !isWorkDay(mo, ds));
   }
+  // V370 · เดือน / สัปดาห์ (remembered on this device) · a week runs Sunday to Saturday, the same as the month grid
+  let calMode = (() => { try { return localStorage.getItem("aam-calview") === "week" ? "week" : "month"; } catch (e) { return "month"; } })();
+  const weekOf = (ds) => { const d = parse(ds); return addDays(d, -d.getDay()); };
+  function calSwitch() {
+    return '<div class="pf-view cal-mode" role="group" aria-label="มุมมองปฏิทิน"><button type="button" data-act="calMode" data-v="month" aria-pressed="' + (calMode === "month") + '"><span>เดือน</span></button><button type="button" data-act="calMode" data-v="week" aria-pressed="' + (calMode === "week") + '"><span>สัปดาห์</span></button></div>';
+  }
+  const DOWS = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"], DOWL = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"];
+  function calTitle() {
+    if (calMode === "month") return new Date(calCursor.getFullYear(), calCursor.getMonth(), 1).toLocaleDateString("th-TH", { month: "long", year: "numeric" });
+    const a = weekOf(calSel), z = addDays(a, 6), same = a.getMonth() === z.getMonth();
+    return a.getDate() + (same ? "" : " " + thDate(iso(a), { month: "short" })) + " – " + thDate(iso(z), { day: "numeric", month: "short", year: "numeric" });
+  }
+  // the grid for either mode: cell(d, out, limit) draws one day of the month · wcell(d) one day of the week (everything that day)
+  function calGrid(cell, wcell) {
+    if (calMode === "week") { const a = weekOf(calSel); let h = ""; for (let i = 0; i < 7; i++) h += wcell(addDays(a, i)); return '<div class="cal cal-week">' + h + "</div>"; }
+    const y = calCursor.getFullYear(), mo = calCursor.getMonth(), first = new Date(y, mo, 1), start = addDays(first, -first.getDay());
+    let cells = DOWS.map((d) => '<div class="dow">' + d + "</div>").join("");
+    for (let i = 0; i < 42; i++) { const d = addDays(start, i); if (i === 35 && d.getMonth() !== mo) break; cells += cell(d, d.getMonth() !== mo, 2); }
+    return '<div class="cal">' + cells + "</div>";
+  }
+  const calNav = () => '<div class="cal-ctl">' + calSwitch() + '<div class="cal-nav"><button class="btn sm" type="button" data-cal="-1" aria-label="' + (calMode === "week" ? "สัปดาห์ก่อน" : "เดือนก่อน") + '">‹</button><button class="btn sm" type="button" data-cal="0">วันนี้</button><button class="btn sm" type="button" data-cal="1" aria-label="' + (calMode === "week" ? "สัปดาห์ถัดไป" : "เดือนถัดไป") + '">›</button></div></div>';
+  const wHead = (d, n) => { const ds = iso(d); return '<span class="wd-h"><b>' + DOWL[d.getDay()] + "</b><span>" + d.getDate() + " " + thDate(ds, { month: "short" }) + "</span>" + (n ? '<em class="wd-n">' + n + " รายการ</em>" : "") + "</span>"; };
   function vCalendar() {
-    // V252 · calendar on the left (about 60%), "แนะนำนัดหมาย" on the right (about 40%); no separate "today" lists — meetings and birthdays are tapped in the calendar itself
+    if (!ownView()) return vTeamCalendar(); // V370 · UM/TM กิจกรรมของทีม: busy bars only
+    // V252 · calendar on the left, "วันนี้" on the right · V370 "แนะนำนัดหมาย" sits under the calendar
     const evs = S.events.filter(inScope), ex = calExtras(), own = scope().length === 1;
     const evsOn = (ds) => evs.filter((e) => e.date === ds).sort((a, b) => (a.time || "").localeCompare(b.time || ""));
     const bdOn = (ds) => ex.filter((x) => x.date === ds && x.kind === "bday"), rvOn = (ds) => ex.filter((x) => x.date === ds && x.kind === "rv");
     // what sits in a day: birthdays (tap = ส่งคำอวยพร) and meetings (tap = details, บันทึกผลนัดหมาย, เลื่อน, ยกเลิก)
-    const items = (ds) => bdOn(ds).map((x) => '<span class="ev t-bday" role="button" tabindex="0" data-wish="' + x.p.id + '">🎂 ' + esc(pName(x.p).split(" ")[0]) + "</span>")
-      .concat(rvOn(ds).map((x) => '<span class="ev t-remind" title="' + x.label + '">' + ico("bell") + esc(pName(x.p).split(" ")[0]) + "</span>"))
+    const items = (ds, full) => bdOn(ds).map((x) => '<span class="ev t-bday" role="button" tabindex="0" data-wish="' + x.p.id + '">🎂 ' + esc(full ? pName(x.p) : pName(x.p).split(" ")[0]) + (full ? "<small>วันเกิด · ส่งคำอวยพร</small>" : "") + "</span>")
+      .concat(rvOn(ds).map((x) => '<span class="ev t-remind" title="' + x.label + '">' + ico("bell") + esc(full ? pName(x.p) : pName(x.p).split(" ")[0]) + (full ? "<small>" + x.label + "</small>" : "") + "</span>"))
       .concat(evsOn(ds).map((e) => { const p = e.prospectId && findP(e.prospectId), late = evState(e)[1] === "ค้างบันทึกผล";
-        return '<span class="ev t-' + e.type + (late ? " late" : "") + '" role="button" tabindex="0" data-evid="' + e.id + '" title="' + esc(evLabel(e) + (late ? " · ค้างบันทึกผล" : "")) + '"><b>' + (e.time || "") + "</b>" + esc(p ? pName(p).split(" ")[0] : e.title) + "</span>"; }));
+        return '<span class="ev t-' + e.type + (late ? " late" : "") + '" role="button" tabindex="0" data-evid="' + e.id + '" title="' + esc(evLabel(e) + (late ? " · ค้างบันทึกผล" : "")) + '"><b>' + (e.time || "") + "</b>" + esc(p ? (full ? pName(p) : pName(p).split(" ")[0]) : e.title) + (full ? "<small>" + esc(evLabel(e)) + (late ? " · ค้างบันทึกผล" : "") + "</small>" : "") + "</span>"; }));
     const cell = (d, out, limit) => { const ds = iso(d), it = items(ds), rest = restDay(ds);
       return '<div class="day' + (out ? " out" : "") + (ds === todayISO ? " today" : "") + (rest ? " rest" : "") + '" data-day="' + ds + '" aria-pressed="' + (ds === calSel) + '" role="button" tabindex="0" aria-label="' + thDate(ds, { day: "numeric", month: "long" }) + " " + it.length + ' รายการ"><span class="d">' + d.getDate() + (rest ? ' <span class="rest-tag">พัก</span>' : "") + "</span>" +
         it.slice(0, limit).join("") + (it.length > limit ? '<span class="ev-more">+' + (it.length - limit) + " รายการ</span>" : "") +
         '<span class="ev-dots">' + bdOn(ds).map(() => '<i class="t-bday"></i>').join("") + rvOn(ds).map(() => '<i class="t-remind"></i>').join("") + evsOn(ds).slice(0, 5).map((e) => '<i class="t-' + e.type + '"></i>').join("") + (it.length ? "<b>" + it.length + "</b>" : "") + "</span></div>"; };
-    let grid = "", title = "";
-    const dows = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"].map((d) => '<div class="dow">' + d + "</div>").join("");
-    {
-      const y = calCursor.getFullYear(), mo = calCursor.getMonth(), first = new Date(y, mo, 1), start = addDays(first, -first.getDay());
-      title = first.toLocaleDateString("th-TH", { month: "long", year: "numeric" });
-      let cells = dows;
-      for (let i = 0; i < 42; i++) { const d = addDays(start, i); if (i === 35 && d.getMonth() !== mo) break; cells += cell(d, d.getMonth() !== mo, 2); }
-      grid = '<div class="cal">' + cells + "</div>";
-    }
+    // the week: every day in full (time, name, what kind) · tap an item as in the month · tap the day's empty space to add a meeting there
+    const wcell = (d) => { const ds = iso(d), it = items(ds, true), rest = restDay(ds);
+      return '<div class="day wday' + (ds === todayISO ? " today" : "") + (rest ? " rest" : "") + '" data-day="' + ds + '" aria-pressed="' + (ds === calSel) + '" role="button" tabindex="0" aria-label="' + DOWL[d.getDay()] + " " + thDate(ds, { day: "numeric", month: "long" }) + " " + it.length + ' รายการ">' + wHead(d, it.length) + (rest ? '<span class="rest-tag">วันพักในแผน</span>' : "") +
+        (it.length ? '<span class="wd-items">' + it.join("") + "</span>" : '<span class="wd-none">ไม่มีนัด</span>') + "</div>"; };
     const legend = '<div class="g-legend cal-legend">' + [["meet", "นัดพบ"], ["present", "เสนอขาย / สมัคร"], ["call", "ติดตาม"], ["deliver", "ส่งมอบ / บริการ"], ["team", "ประชุม / อบรม"]].map(([k, l]) => '<span><i class="lg t-' + k + '"></i>' + l + "</span>").join("") + (own ? '<span><i class="lg t-bday"></i>วันเกิด</span><span><i class="lg t-remind"></i>เตือนครบรอบ</span><span><i class="lg t-rest"></i>วันพักในแผน</span>' : "") + '<span><i class="lg t-late"></i>ค้างบันทึกผล</span></div>';
-    const cal = '<section class="panel cal-panel"><div class="cal-head"><h2>' + title + '</h2><div class="cal-ctl">' +
-      '<div class="cal-nav"><button class="btn sm" type="button" data-cal="-1" aria-label="ก่อนหน้า">‹</button><button class="btn sm" type="button" data-cal="0">วันนี้</button><button class="btn sm" type="button" data-cal="1" aria-label="ถัดไป">›</button></div></div></div>' +
-      grid + legend + '<p class="muted cal-tip">แตะนัดหมายเพื่อดูรายละเอียดและบันทึกผล · แตะ 🎂 เพื่อส่งคำอวยพร</p></section>';
+    const cal = '<section class="panel cal-panel cal-m-' + calMode + '"><div class="cal-head"><h2>' + calTitle() + "</h2>" + calNav() + "</div>" +
+      calGrid(cell, wcell) + legend + '<p class="muted cal-tip">แตะนัดหมายเพื่อดูรายละเอียดและบันทึกผล · แตะ 🎂 เพื่อส่งคำอวยพร</p></section>';
     // V323 · the date line beside "เพิ่มนัดหมาย" is gone (the "วันนี้" card below already shows today's date)
     return head("", '<button class="btn primary cal-add" type="button" data-act="addEvent">' + ico("plus") + "เพิ่มนัดหมาย</button>") +
-      '<div class="grid-wide cal-layout">' + cal + '<div class="stack">' + todayCard(evs, ex) + (own ? suggestBox() : "") + "</div></div>";
+      '<div class="grid-wide cal-layout"><div class="stack cal-main">' + cal + (own ? suggestBox() : "") + '</div><div class="stack">' + todayCard(evs, ex) + "</div></div>";
+  }
+  /* V370 · UM / TM (and anyone looking at someone else's calendar): the team's calendar shows ONLY that there is something on a day —
+     a coloured bar per item, นัดหมาย or งาน. No name of a prospect or customer, no time, no kind of activity, nothing to tap open.
+     teamBusy() is the only thing the page reads: counts per day per agent, built here, so nothing else about an event can reach the page. */
+  function teamBusy(from, to) {
+    const vis = new Set(visibleAgents().map((a) => a.id)), ids = scope().filter((id) => vis.has(id) || id === me().id), out = {};
+    const add = (d, id, k) => { if (!d || d < from || d > to) return; const day = out[d] || (out[d] = {}), a = day[id] || (day[id] = { meet: 0, task: 0 }); a[k]++; };
+    S.events.forEach((e) => { if (ids.includes(e.agentId)) add(e.date, e.agentId, "meet"); });
+    S.tasks.forEach((t) => { if (ids.includes(t.agentId) && t.status !== "done") add(t.date, t.agentId, "task"); });
+    return out;
+  }
+  const busySum = (day) => Object.values(day || {}).reduce((s, a) => ({ meet: s.meet + a.meet, task: s.task + a.task }), { meet: 0, task: 0 });
+  const busyBars = (n, max) => { const k = (t, c) => Array.from({ length: Math.min(c, max) }, () => '<i class="bz t-' + t + '"></i>').join(""), m = Math.min(n.meet, max), t = Math.min(n.task, Math.max(0, max - m));
+    return '<span class="bz-bars" aria-hidden="true">' + k("bmeet", m) + k("btask", t) + (n.meet + n.task > m + t ? '<em class="bz-more">+' + (n.meet + n.task - m - t) + "</em>" : "") + "</span>"; };
+  const busyTxt = (n) => [n.meet ? "นัดหมาย " + n.meet : "", n.task ? "งาน " + n.task : ""].filter(Boolean).join(" · ") || "ว่าง";
+  function vTeamCalendar() {
+    const a = calMode === "week" ? weekOf(calSel) : addDays(new Date(calCursor.getFullYear(), calCursor.getMonth(), 1), -7), z = addDays(a, calMode === "week" ? 6 : 49);
+    const B = teamBusy(iso(a), iso(z)), one = scope().length === 1;
+    const cell = (d, out) => { const ds = iso(d), n = busySum(B[ds]);
+      return '<div class="day bz-day' + (out ? " out" : "") + (ds === todayISO ? " today" : "") + '" data-day="' + ds + '" aria-pressed="' + (ds === calSel) + '" role="button" tabindex="0" aria-label="' + thDate(ds, { day: "numeric", month: "long" }) + " · " + busyTxt(n) + '"><span class="d">' + d.getDate() + "</span>" + busyBars(n, 4) + "</div>"; };
+    const wcell = (d) => { const ds = iso(d), n = busySum(B[ds]);
+      return '<div class="day wday bz-day' + (ds === todayISO ? " today" : "") + '" data-day="' + ds + '" aria-pressed="' + (ds === calSel) + '" role="button" tabindex="0" aria-label="' + DOWL[d.getDay()] + " " + thDate(ds, { day: "numeric", month: "long" }) + " · " + busyTxt(n) + '">' + wHead(d, 0) + busyBars(n, 8) + '<span class="wd-none">' + busyTxt(n) + "</span></div>"; };
+    const legend = '<div class="g-legend cal-legend"><span><i class="lg t-bmeet"></i>มีนัดหมาย</span><span><i class="lg t-btask"></i>มีงาน</span></div>';
+    const cal = '<section class="panel cal-panel bz-cal cal-m-' + calMode + '"><div class="cal-head"><h2>' + calTitle() + "</h2>" + calNav() + "</div>" + calGrid(cell, wcell) + legend +
+      '<p class="muted cal-tip">ปฏิทินของทีมแสดงเฉพาะแถบสีว่ามีนัดหมายหรืองาน · ไม่แสดงชื่อผู้มุ่งหวัง ลูกค้า หรือรายละเอียดกิจกรรม</p></section>';
+    // the chosen day: who is busy, as counts only (the agents are the manager's own team; nothing to open)
+    const day = B[calSel] || {}, rows = Object.keys(day).sort((x, y) => agentName(x).localeCompare(agentName(y), "th"));
+    const side = '<section class="panel bz-side"><div class="panel-head"><div><h2>' + thDate(calSel, { weekday: "long", day: "numeric", month: "long" }) + '</h2><div class="sub">' + (one ? busyTxt(busySum(day)) : rows.length ? "มีนัดหมายหรืองาน " + rows.length + " คน" : "ไม่มีนัดหมายหรืองาน") + "</div></div></div>" +
+      (one ? (rows.length ? '<div class="bz-row">' + busyBars(busySum(day), 12) + "</div>" : '<p class="muted td-none">ไม่มีนัดหมายหรืองานในวันนี้</p>') :
+        rows.length ? rows.map((id) => '<div class="bz-row"><span class="bz-who"><b>' + esc(agentName(id)) + "</b><small>" + busyTxt(day[id]) + "</small></span>" + busyBars(day[id], 6) + "</div>").join("") : '<p class="muted td-none">แตะวันที่ในปฏิทินเพื่อดูว่าใครมีนัดหมายหรืองาน</p>') + "</section>";
+    return head("", "") + '<div class="grid-wide cal-layout"><div class="stack cal-main">' + cal + '</div><div class="stack">' + side + "</div></div>";
   }
   // V254 · "วันนี้": whose birthday it is and which meetings are on today, with the action for each
   // V256 · "วันนี้" uses the same card as "ภารกิจวันนี้" (tkCard + the .src-tasks style): icon left, name and details, one button on the right
@@ -5747,18 +5869,22 @@ window.addEventListener("error", function (e) {
     });
     return out.sort((a, b) => a.score - b.score);
   }
+  // V370 · under the calendar · การ์ด (default) or ตาราง, remembered on this device
+  let sugView = (() => { try { return localStorage.getItem("aam-sugview") === "table" ? "table" : "card"; } catch (e) { return "card"; } })();
   function suggestBox() {
-    const all = apptSuggest(), list = sugAll ? all : all.slice(0, 4);
-    return '<section class="panel sug-box"><div class="panel-head"><div><h2>แนะนำนัดหมาย</h2><div class="sub">จากขั้นตอนการขายของแต่ละคน · เรียงตามความพร้อม</div></div>' + (all.length ? '<span class="chip info">' + all.length + " คน</span>" : "") + "</div>" +
-      (all.length ? '<div class="sug-list">' + list.map((x) => { const [bc, bt0] = cardBadge(x.p), bt = bt0.replace(" ✓", ""); // V259 · calendar: "ลูกค้า" without the tick
-        return '<article class="lcard lc-tap" data-act="detail" data-id="' + x.p.id + '"><div class="lc-top"><button type="button" class="linkbtn lc-name" data-act="detail" data-id="' + x.p.id + '">'  + esc(pName(x.p)) + '</button><span class="chip ' + bc + '">' + bt + "</span></div>" +
-          '<div class="lc-info">' + ico("cal") + "<span>" + x.why + "</span></div>" +
-          '<button class="btn lc-btn" type="button" data-sugbook="' + x.p.id + '" data-pu="' + x.pu + '">' + x.t + "</button></article>"; }).join("") + "</div>" +
-        (all.length > 4 ? '<button type="button" class="linkbtn sug-all" data-sugall="1">' + (sugAll ? "ย่อรายการ" : "ดูคำแนะนำทั้งหมด (" + all.length + ")") + "</button>" : "")
+    const all = apptSuggest(), list = sugAll ? all : all.slice(0, sugView === "table" ? 8 : 4), more = sugView === "table" ? 8 : 4;
+    const sw = all.length ? '<div class="pf-view sug-view" role="group" aria-label="มุมมองแนะนำนัดหมาย"><button type="button" data-act="sugView" data-v="card" aria-pressed="' + (sugView === "card") + '" aria-label="แบบการ์ด">' + cardsIco + '<span>การ์ด</span></button><button type="button" data-act="sugView" data-v="table" aria-pressed="' + (sugView === "table") + '" aria-label="แบบตาราง">' + rowsIco + "<span>ตาราง</span></button></div>" : "";
+    const badge = (p) => { const [bc, bt0] = cardBadge(p); return '<span class="chip ' + bc + '">' + bt0.replace(" ✓", "") + "</span>"; }; // V259 · calendar: "ลูกค้า" without the tick
+    const cards = '<div class="sug-list">' + list.map((x) => '<article class="lcard lc-tap" data-act="detail" data-id="' + x.p.id + '"><div class="lc-top"><button type="button" class="linkbtn lc-name" data-act="detail" data-id="' + x.p.id + '">' + esc(pName(x.p)) + "</button>" + badge(x.p) + "</div>" +
+      '<div class="lc-info">' + ico("cal") + "<span>" + x.why + "</span></div>" +
+      '<button class="btn lc-btn" type="button" data-sugbook="' + x.p.id + '" data-pu="' + x.pu + '">' + x.t + "</button></article>").join("") + "</div>";
+    const table = '<div class="pt-wrap tbl-wrap"><table class="pt sug-t"><thead><tr><th scope="col" class="pt-no">ลำดับ</th><th scope="col">ชื่อ</th><th scope="col">สถานะ</th><th scope="col">เหตุผลที่ควรนัด</th><th scope="col" class="pt-act">นัดหมาย</th></tr></thead><tbody>' +
+      list.map((x, i) => '<tr data-open="' + x.p.id + '" tabindex="0"><td class="pt-no n">' + (i + 1) + '</td><th scope="row" class="pt-name"><b>' + esc(pName(x.p)) + "</b></th><td>" + badge(x.p) + '</td><td class="sug-why">' + x.why + '</td><td class="pt-act"><button class="btn lc-btn" type="button" data-sugbook="' + x.p.id + '" data-pu="' + x.pu + '">' + x.t + "</button></td></tr>").join("") + "</tbody></table></div>";
+    return '<section class="panel sug-box"><div class="panel-head sug-head"><div><h2>แนะนำนัดหมาย' + (all.length ? ' <span class="chip info">' + all.length + " คน</span>" : "") + '</h2><div class="sub">จากขั้นตอนการขายของแต่ละคน · เรียงตามความพร้อม</div></div>' + sw + "</div>" +
+      (all.length ? (sugView === "table" ? table : cards) +
+        (all.length > more ? '<button type="button" class="linkbtn sug-all" data-sugall="1">' + (sugAll ? "ย่อรายการ" : "ดูคำแนะนำทั้งหมด (" + all.length + ")") + "</button>" : "")
         : '<p class="muted td-none">ตอนนี้ทุกคนที่พร้อมมีนัดแล้ว หรือยังไม่ถึงขั้นที่ควรนัด</p>') + "</section>";
   }
-
-
   /* ---------- เครื่องมือชวนคุย (agents only) ----------
      V361 · the menu opens a hub of 3 tools: สำรวจความคิดเห็นด้านประกันชีวิต (new) · สำรวจ 4 บัญชีชีวิต (the existing card, unchanged) ·
      เทคนิคการขาย (coming soon, disabled). Only the way in changed for สำรวจ 4 บัญชีชีวิต: its card, survey pages, link and scores are the same code as before. */
@@ -5773,12 +5899,11 @@ window.addEventListener("error", function (e) {
     { id: "lw", t: "สำรวจ 4 บัญชีชีวิต", d: "ชวนเช็กสมดุลชีวิต 4 ด้าน และส่งลิงก์ให้เพื่อนทำเองได้" },
     { id: "tech", t: "เทคนิคการขาย", d: "แนวทางและเทคนิคการพูดคุยกับผู้มุ่งหวัง", soon: true }
   ];
-  const scBack = (attr) => '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" ' + attr + ">ย้อนกลับ</button></div>";
   function vScript() {
     if (S.role !== "agent") return head() + '<div class="home sc-page"><p class="empty">หน้านี้สำหรับตัวแทน</p></div>';
     if (scTool === "opin") return vOpinion();
-    // the existing สำรวจ 4 บัญชีชีวิต page, exactly as before, plus the way back to the hub
-    if (scTool === "lw") return head() + '<div class="home sc-page">' + lcCard() + scBack('data-sc="hub"') + "</div>";
+    // the existing สำรวจ 4 บัญชีชีวิต page · V370 no "ย้อนกลับ" button (the menu เครื่องมือชวนคุย goes back to the hub)
+    if (scTool === "lw") return head() + '<div class="home sc-page">' + lcCard() + "</div>";
     return '<div class="page-head"><div><h1>เครื่องมือชวนคุย</h1><p>เลือกเครื่องมือที่ต้องการใช้</p></div></div>' +
       '<div class="home sc-page"><div class="sc-hub">' + SC_TOOLS.map((x) => {
         const inner = '<span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + SC_ICO[x.id] + '</svg></span><span class="sc-tx"><b>' + x.t + "</b><small>" + x.d + "</small></span>";
@@ -5873,13 +5998,17 @@ window.addEventListener("error", function (e) {
 
   /* ----- pages ----- */
   let svPage = null, svFrom = null, svEd = null, svQ = null, svDel = "";
+  // V370 · start at once from the tool: the questionnaire (remembered) and, if wanted, a name · no name = an anonymous result that can be given to a name later
+  const svQuick = { sid: "", pid: "", q: "" };
+  const svQSid = () => { const ok = svCompany().concat(svMine()); return (ok.find((x) => x.id === svQuick.sid) || ok.find((x) => x.id === "svstd") || ok[0] || {}).id || ""; };
+  const svQP = () => { const p = svQuick.pid && findP(svQuick.pid); return p && svPeople().includes(p) ? p : null; };
+  const svFind = (q, n) => { q = (q || "").trim().toLowerCase(); if (!q) return []; return svPeople().filter((p) => pName(p).toLowerCase().includes(q)).sort((a, b) => (isCustomer(b) - isCustomer(a)) || pName(a).localeCompare(pName(b), "th")).slice(0, n || 6); };
   const svHead = (t, d) => '<div class="page-head"><div><h1>' + t + "</h1>" + (d ? "<p>" + d + "</p>" : "") + "</div></div>";
   const svNav = (back, btn) => '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" data-sv="' + back + '">ย้อนกลับ</button>' + (btn || "") + "</div>";
   const svDate = (d) => d ? thDate(d, { day: "numeric", month: "short", year: "2-digit" }) : "";
   function vOpinion() {
     const pg = (svPage || {}).pg || "home";
     if (pg === "pick") return svPickPage();
-    if (pg === "who") return svWhoPage();
     if (pg === "run") return svRunPage();
     if (pg === "result") return svResultPage();
     if (pg === "view") return svViewPage();
@@ -5890,23 +6019,36 @@ window.addEventListener("error", function (e) {
   }
   function svResRow(r) {
     const p = findP(r.prospectId), n = svCount(r);
-    return '<button type="button" class="sv-row" data-sv="' + (r.status === "draft" ? "resume" : "result") + '" data-id="' + r.id + '"><span><b>' + esc(p ? pName(p) : "รายชื่อที่ไม่มีแล้ว") + "</b><small>" + esc(r.title) + " · " + svDate(r.updated) + "</small></span>" +
+    return '<button type="button" class="sv-row" data-sv="' + (r.status === "draft" ? "resume" : "result") + '" data-id="' + r.id + '"><span><b>' + esc(!r.prospectId ? "ไม่ระบุชื่อ" : p ? pName(p) : "รายชื่อที่ไม่มีแล้ว") + "</b><small>" + esc(r.title) + " · " + svDate(r.updated) + "</small></span>" +
       (r.status === "draft" ? '<span class="chip warm">ทำต่อ · ' + n + "/" + r.qs.length + "</span>" : '<span class="chip ok">เสร็จแล้ว</span>') + "</button>";
   }
   function svHomePage() {
-    const mineRes = (S.surveyRes || []).filter((r) => r.agentId === me().id && findP(r.prospectId));
-    const drafts = mineRes.filter((r) => r.status === "draft").sort((a, b) => b.updated.localeCompare(a.updated));
+    const mineRes = (S.surveyRes || []).filter((r) => r.agentId === me().id && (!r.prospectId || findP(r.prospectId)));
+    const drafts = mineRes.filter((r) => r.status === "draft" && (r.prospectId || svCount(r))).sort((a, b) => b.updated.localeCompare(a.updated));
     const done = mineRes.filter((r) => r.status === "done").sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 5);
     const svRow = (s, own) => '<div class="sv-srow"><div><b>' + esc(s.title) + '</b><small class="muted">' + s.qs.length + " ข้อ" + (s.desc ? " · " + esc(s.desc) : "") + "</small></div>" +
       '<div class="sv-sbtn">' + (own ? '<button class="btn ghost-btn" type="button" data-sv="edit" data-id="' + s.id + '">แก้ไข</button>' : '<button class="btn ghost-btn" type="button" data-sv="view" data-id="' + s.id + '">ดูคำถาม</button><button class="btn ghost-btn" type="button" data-sv="copy" data-id="' + s.id + '">คัดลอกไปปรับใช้</button>') + "</div></div>";
-    return svHead("สำรวจความคิดเห็นด้านประกันชีวิต", "เลือกแบบสำรวจ แล้วเลือกผู้มุ่งหวังหรือลูกค้าที่จะคุยด้วย") + '<div class="home sv-page">' +
-      '<button class="btn primary sv-start" type="button" data-sv="start">เริ่มสำรวจ</button>' +
+    return svHead("สำรวจความคิดเห็นด้านประกันชีวิต", "เริ่มได้ทันที · เลือกชื่อจากรายชื่อของคุณหรือไม่เลือกก็ได้") + '<div class="home sv-page">' + svQuickPanel() +
       (drafts.length ? '<section class="panel"><div class="panel-head"><div><h2>ทำค้างไว้ ' + drafts.length + " รายการ</h2></div></div>" + drafts.map(svResRow).join("") + "</section>" : "") +
       (done.length ? '<section class="panel"><div class="panel-head"><div><h2>ผลสำรวจล่าสุด</h2></div></div>' + done.map(svResRow).join("") + '<p class="muted sv-hint">ดูประวัติทั้งหมดได้ที่หน้ารายละเอียดของแต่ละคน</p></section>' : "") +
       '<section class="panel"><div class="panel-head"><div><h2>แบบสำรวจของบริษัท</h2><span class="sub">แก้ไขไม่ได้ · คัดลอกไปปรับใช้เป็นของตัวเองได้</span></div></div>' + svCompany().map((s) => svRow(s, false)).join("") + "</section>" +
       '<section class="panel"><div class="panel-head"><div><h2>แบบสำรวจของฉัน</h2></div></div>' + (svMine().length ? svMine().map((s) => svRow(s, true)).join("") : '<p class="muted sv-hint">ยังไม่มี · สร้างใหม่หรือคัดลอกจากแบบของบริษัท</p>') +
       '<button class="btn sv-add" type="button" data-sv="new">+ สร้างแบบสำรวจของฉัน</button></section>' + svNav("hub") + "</div>";
   }
+  // V370 · the start panel at the top of the tool: questionnaire + optional name + one button
+  function svQuickPanel() {
+    const sid = svQSid(), p = svQP(), d = p && svResOf(p.id).find((r) => r.status === "draft" && r.surveyId === sid);
+    const opt = (x) => '<option value="' + x.id + '"' + (x.id === sid ? " selected" : "") + ">" + esc(x.title) + " · " + x.qs.length + " ข้อ</option>";
+    const sel = '<div class="field"><label for="svSel">แบบสำรวจ</label><select id="svSel">' + '<optgroup label="ของบริษัท">' + svCompany().map(opt).join("") + "</optgroup>" + (svMine().length ? '<optgroup label="ของฉัน">' + svMine().map(opt).join("") + "</optgroup>" : "") + "</select></div>";
+    const who = p
+      ? '<div class="field"><span class="sv-lbl">สำรวจกับ</span><div class="sv-picked"><span><b>' + esc(pName(p)) + "</b><small>" + svWhoTag(p) + '</small></span><button class="btn ghost-btn" type="button" data-sv="unpick">ไม่ระบุชื่อ</button></div></div>'
+      : '<div class="field"><label for="svQ">สำรวจกับ <span class="muted">(ไม่บังคับ)</span></label><input id="svQ" type="search" autocomplete="off" value="' + esc(svQuick.q) + '" placeholder="พิมพ์ชื่อเพื่อเลือกจากรายชื่อของคุณ"></div>' +
+        '<div class="sv-who" id="svWho">' + svWhoList(svFind(svQuick.q), svQuick.q, sid) + "</div>";
+    return '<section class="panel sv-form sv-quick">' + sel + who +
+      '<button class="btn primary sv-start" type="button" data-sv="go">' + (d ? "ทำต่อ · " + svCount(d) + "/" + d.qs.length + " ข้อ" : "เริ่มทำแบบสำรวจ") + "</button>" +
+      (p ? "" : '<p class="muted sv-hint">ไม่เลือกชื่อก็เริ่มได้ · บันทึกผลให้รายชื่อภายหลังได้ที่หน้าผลสรุป</p>') + "</section>";
+  }
+  const svWhoTag = (p) => (isCustomer(p) ? "ลูกค้า" : p.listed ? "รายชื่อ" : "ผู้มุ่งหวัง · " + STAGES[p.stage].label) + ((n) => n ? " · สำรวจแล้ว " + n + " ครั้ง" : "")(svResOf(p.id).filter((r) => r.status === "done").length);
   // step 1 of a new survey: which questionnaire
   function svPickPage() {
     const p = svPage.pid && findP(svPage.pid), opt = (s) => sfOpt("svpick", s.id, esc(s.title), s.qs.length + " ข้อ · " + (s.owner === "company" ? "ของบริษัท" : "ของฉัน"), svPage.sid === s.id).replace('data-sf="svpick"', 'data-sv="svpick"');
@@ -5915,24 +6057,19 @@ window.addEventListener("error", function (e) {
       (svMine().length ? '<p class="sf-qt">2. แบบสำรวจของฉัน</p><div class="sv-opts">' + svMine().map(opt).join("") + "</div>" : "") +
       svNav("pickBack", '<button class="btn primary sf-go" type="button" data-sv="pickGo"' + (svPage.sid ? "" : " disabled") + ">" + (p ? "เริ่มสำรวจ" : "ถัดไป") + "</button>") + "</section></div>";
   }
-  // step 2: who (search the agent's own names; one with this survey left halfway carries on from there)
-  function svWhoPage() {
-    const q = (svPage.q || "").trim().toLowerCase(), all = svPeople();
-    const list = all.filter((p) => !q || pName(p).toLowerCase().includes(q)).sort((a, b) => (isCustomer(b) - isCustomer(a)) || pName(a).localeCompare(pName(b), "th")).slice(0, 40);
-    return svHead("เลือกผู้มุ่งหวังหรือลูกค้า", esc((S.surveys.find((s) => s.id === svPage.sid) || {}).title || "")) + '<div class="home sv-page"><section class="panel sv-form">' +
-      '<div class="field"><label for="svQ">ค้นหาชื่อ</label><input id="svQ" type="search" autocomplete="off" value="' + esc(svPage.q || "") + '" placeholder="พิมพ์ชื่อ"></div>' +
-      '<div class="sv-who" id="svWho">' + svWhoList(list, all.length) + "</div>" + svNav("whoBack") + "</section></div>";
-  }
-  function svWhoList(list, n) {
-    if (!list.length) return '<p class="muted sv-hint">ไม่พบชื่อนี้ในรายชื่อของคุณ</p>';
-    return list.map((p) => { const d = svResOf(p.id).find((r) => r.status === "draft" && r.surveyId === svPage.sid);
-      return '<button type="button" class="sv-row" data-sv="who" data-id="' + p.id + '"><span><b>' + esc(pName(p)) + "</b><small>" + (isCustomer(p) ? "ลูกค้า" : p.listed ? "รายชื่อ" : STAGES[p.stage].label) + (svResOf(p.id).length ? " · สำรวจแล้ว " + svResOf(p.id).filter((r) => r.status === "done").length + " ครั้ง" : "") + "</small></span>" +
-        (d ? '<span class="chip warm">ทำต่อ ' + svCount(d) + "/" + d.qs.length + "</span>" : "") + "</button>"; }).join("") + (n > list.length ? '<p class="muted sv-hint">แสดง ' + list.length + " จาก " + n + " รายชื่อ · พิมพ์ชื่อเพื่อค้นหา</p>" : "");
+  // the names found for the search box (start panel, or giving an anonymous result to a name) · nothing listed until something is typed
+  function svWhoList(list, q, sid, act) {
+    if (!(q || "").trim()) return "";
+    if (!list.length) return '<p class="muted sv-hint">ไม่พบชื่อนี้ในรายชื่อของคุณ · เริ่มแบบไม่ระบุชื่อได้</p>';
+    return list.map((p) => { const d = sid && svResOf(p.id).find((r) => r.status === "draft" && r.surveyId === sid);
+      return '<button type="button" class="sv-row" data-sv="' + (act || "who") + '" data-id="' + p.id + '"><span><b>' + esc(pName(p)) + "</b><small>" + svWhoTag(p) + "</small></span>" +
+        (d ? '<span class="chip warm">ทำต่อ ' + svCount(d) + "/" + d.qs.length + "</span>" : "") + "</button>"; }).join("");
   }
   function svStart(pid, sid) {
-    const p = findP(pid), s = S.surveys.find((x) => x.id === sid); if (!p || !s || masked(p)) return;
-    let r = svResOf(pid).find((x) => x.status === "draft" && x.surveyId === sid);
-    if (!r) { r = { id: nid("sr"), surveyId: s.id, agentId: me().id, prospectId: p.id, title: s.title, qs: JSON.parse(JSON.stringify(s.qs)), ans: {}, cur: 0, status: "draft", started: todayISO, updated: todayISO }; S.surveyRes.push(r); save(); }
+    const p = pid ? findP(pid) : null, s = svCompany().concat(svMine()).find((x) => x.id === sid);
+    if (!s || S.role !== "agent" || (pid && !(p && svPeople().includes(p)))) return; // V370 · only the agent's own names (or none) · only questionnaires this agent may use
+    let r = p ? svResOf(pid).find((x) => x.status === "draft" && x.surveyId === sid) : (S.surveyRes || []).find((x) => !x.prospectId && x.agentId === me().id && x.status === "draft" && x.surveyId === sid && !svCount(x)); // an untouched anonymous start is used again, never piled up
+    if (!r) { r = { id: nid("sr"), surveyId: s.id, agentId: me().id, prospectId: p ? p.id : null, title: s.title, qs: JSON.parse(JSON.stringify(s.qs)), ans: {}, cur: 0, status: "draft", started: todayISO, updated: todayISO }; S.surveyRes.push(r); save(); }
     svPage = { pg: "run", rid: r.id }; render(); window.scrollTo(0, 0);
   }
   function svRunPage() {
@@ -5941,7 +6078,7 @@ window.addEventListener("error", function (e) {
     const on = (t) => Array.isArray(a) ? a.includes(t) : a === t;
     const body = q.type === "text" ? '<div class="field"><label for="svText">คำตอบ</label><textarea id="svText" rows="4" maxlength="400">' + esc(a || "") + '</textarea><small class="muted">ไม่บันทึกเลขบัตรประชาชน เบอร์โทร หรือข้อมูลสุขภาพ</small></div>'
       : '<div class="sv-opts' + (q.opts.length > 4 ? " sv-2" : "") + '">' + q.opts.map((o) => '<button type="button" class="sf-opt" data-sv="ans" data-v="' + esc(o.t) + '" aria-pressed="' + on(o.t) + '"><span><b>' + esc(o.t) + "</b></span></button>").join("") + "</div>";
-    return svHead(esc(r.title), p ? "กับ " + esc(pName(p)) : "") + '<div class="home sv-page"><section class="panel sv-form sv-run">' +
+    return svHead(esc(r.title), p ? "กับ " + esc(pName(p)) : !r.prospectId ? "ไม่ระบุชื่อ" : "") + '<div class="home sv-page"><section class="panel sv-form sv-run">' +
       '<p class="sv-prog">ข้อ ' + (i + 1) + " จาก " + r.qs.length + '</p><div class="sv-bar" aria-hidden="true"><i style="width:' + Math.round((i + 1) / r.qs.length * 100) + '%"></i></div>' +
       '<p class="sf-qt">' + (i + 1) + ". " + esc(q.text) + "</p>" + (q.type === "multi" ? '<p class="muted sf-hint">เลือกได้หลายข้อ</p>' : "") + body +
       '<button class="linkbtn sv-later" type="button" data-sv="later">บันทึกไว้ทำต่อ</button>' +
@@ -5955,12 +6092,13 @@ window.addEventListener("error", function (e) {
     const recs = an.recs.length ? an.recs.map((x) => '<div class="kn-r"><div><b>' + esc(x.c) + '</b><span class="muted">จากคำตอบ ' + x.why.map((w) => "“" + esc(w) + "”").join(", ") + "</span></div></div>").join("")
       : '<p class="muted sv-hint">' + (an.enough ? "คำตอบยังไม่พอจะแนะนำประเภทประกันได้ชัด · ชวนคุยต่อในประเด็นด้านบนก่อน" : "ข้อมูลยังไม่พอแนะนำประเภทประกัน · ตอบแล้ว " + an.answered + " จาก " + an.total + " ข้อ") + "</p>";
     const all = r.qs.map((q, i) => "<li><b>" + (i + 1) + ". " + esc(q.text) + "</b><span>" + (svAnswered(r, q) ? esc([].concat(r.ans[q.id]).join(", ")) : '<span class="muted">ไม่ได้ตอบ</span>') + "</span></li>").join("");
-    return svHead("ผลสรุปการสำรวจ", esc(r.title) + (p ? " · " + esc(pName(p)) : "") + " · " + svDate(r.done || r.updated)) + '<div class="home sv-page">' +
+    return svHead("ผลสรุปการสำรวจ", esc(r.title) + (p ? " · " + esc(pName(p)) : !r.prospectId ? " · ไม่ระบุชื่อ" : "") + " · " + svDate(r.done || r.updated)) + '<div class="home sv-page">' +
       '<section class="panel"><p class="sf-qt">1. สรุปความต้องการ</p>' + needs + "</section>" +
       '<section class="panel"><p class="sf-qt">2. ประเด็นที่ควรชวนคุยต่อ</p>' + (talk.length ? '<ul class="sv-list">' + talk.map((t) => li(esc(t))).join("") + "</ul>" : '<p class="muted sv-hint">ไม่มี</p>') + "</section>" +
       '<section class="panel"><p class="sf-qt">3. ประเภทประกันที่เหมาะสมเบื้องต้น</p><div class="kn-recs">' + recs + '</div><p class="muted sv-hint">ผลนี้คิดจากคำตอบในแบบสำรวจเท่านั้น ใช้เป็นจุดเริ่มคุย ไม่ใช่ข้อสรุปการขาย</p></section>' +
       '<section class="panel"><details class="sv-all"><summary>คำตอบทั้งหมด (' + svCount(r) + "/" + r.qs.length + ')</summary><ol class="sv-ans">' + all + "</ol></details></section>" +
-      (p ? '<button class="btn sv-add" type="button" data-sv="toPerson" data-id="' + p.id + '">ดูหน้ารายละเอียด ' + esc(pName(p)) + "</button>" : "") + svNav("resBack") + "</div>";
+      (p ? '<button class="btn sv-add" type="button" data-sv="toPerson" data-id="' + p.id + '">ดูหน้ารายละเอียด ' + esc(pName(p)) + "</button>" : "") +
+      (!r.prospectId && r.agentId === me().id ? '<section class="panel sv-form sv-attach"><p class="sf-qt">บันทึกผลนี้ให้รายชื่อ <span class="muted">(ไม่บังคับ)</span></p><div class="field"><label for="svAt">ค้นหาชื่อ</label><input id="svAt" type="search" autocomplete="off" value="' + esc(svQuick.at || "") + '" placeholder="พิมพ์ชื่อจากรายชื่อของคุณ"></div><div class="sv-who" id="svAtList">' + svWhoList(svFind(svQuick.at), svQuick.at, "", "attach") + '</div><p class="muted sv-hint">ผลจะไปอยู่ในประวัติแบบสำรวจของคนนั้น</p></section>' : "") + svNav("resBack") + "</div>";
   }
   function svViewPage() {
     const s = S.surveys.find((x) => x.id === svPage.sid); if (!s) { svPage = { pg: "home" }; return svHomePage(); }
@@ -6047,16 +6185,17 @@ window.addEventListener("error", function (e) {
     const pb = e.target.closest("[data-svp]"); if (pb && (current === "person" || current === "greet" || current === "script")) return svOpenFor(pb.dataset.pid, pb.dataset.svp, pb.dataset.id);
     const b = e.target.closest("[data-sv]"); if (!b || !(current === "script" || current === "surveys")) return;
     const k = b.dataset.sv, v = b.dataset.v, id = b.dataset.id, re = () => { render(); };
-    if (k === "hub") { scTool = null; svPage = null; return re(); }
+    if (k === "hub") { scTool = null; svPage = null; svQuick.pid = ""; svQuick.q = ""; return re(); }
     if (k === "home") { svPage = { pg: "home" }; return re(); }
-    if (k === "start") { svPage = { pg: "pick", sid: "" }; svFrom = null; return re(); }
+    if (k === "go") { const sel = $("#svSel"); if (sel) svQuick.sid = sel.value; svFrom = null; const pid = svQP() ? svQuick.pid : ""; svQuick.pid = ""; svQuick.q = ""; return svStart(pid, svQSid()); } // V370 · the name is for this survey only
+    if (k === "unpick") { svQuick.pid = ""; svQuick.q = ""; re(); const i = $("#svQ"); return i && i.focus(); }
+    if (k === "attach") { const rr = svRes(), p = findP(id); if (!rr || rr.prospectId || rr.agentId !== me().id || !(p && svPeople().includes(p))) return; rr.prospectId = p.id; rr.updated = todayISO; svQuick.at = ""; save(); re(); return toast("บันทึกผลให้ " + pName(p) + " แล้ว", true); }
     if (k === "svpick") { svPage.sid = v; return re(); }
     if (k === "pickBack") return svBackTo();
-    if (k === "pickGo") { if (!svPage.sid) return; if (svPage.pid) return svStart(svPage.pid, svPage.sid); svPage.pg = "who"; svPage.q = ""; re(); return window.scrollTo(0, 0); }
-    if (k === "whoBack") { svPage.pg = "pick"; return re(); }
-    if (k === "who") return svStart(id, svPage.sid);
-    if (k === "resume") { svPage = { pg: "run", rid: id }; svFrom = null; return re(); }
-    if (k === "result") { svPage = { pg: "result", rid: id }; svFrom = null; return re(); }
+    if (k === "pickGo") { if (!svPage.sid) return; if (svPage.pid) return svStart(svPage.pid, svPage.sid); svQuick.sid = svPage.sid; svPage = { pg: "home" }; re(); return window.scrollTo(0, 0); }
+    if (k === "who") { const p = findP(id); if (!(p && svPeople().includes(p))) return; svQuick.pid = id; svQuick.q = ""; return re(); } // V370 · picked for the start panel
+    if (k === "resume") { svQuick.at = ""; svPage = { pg: "run", rid: id }; svFrom = null; return re(); }
+    if (k === "result") { svQuick.at = ""; svPage = { pg: "result", rid: id }; svFrom = null; return re(); }
     if (k === "view") { svPage = { pg: "view", sid: id }; return re(); }
     if (k === "toPerson") { svFrom = null; svPage = null; scTool = null; return openPerson(id); }
     if (k === "resBack") return svBackTo();
@@ -6104,11 +6243,12 @@ window.addEventListener("error", function (e) {
     document.querySelectorAll(".sv-orow").forEach((row) => { const o = svQ.q.opts[+row.dataset.oi]; if (!o) return; o.t = row.querySelector('[data-svo="t"]').value; const n = row.querySelector('[data-svo="need"]').value; o.need = n ? [n] : []; });
   }
   document.addEventListener("input", (e) => {
-    if (e.target.id === "svQ" && svPage) { svPage.q = e.target.value; const all = svPeople(), q = svPage.q.trim().toLowerCase(), list = all.filter((p) => !q || pName(p).toLowerCase().includes(q)).sort((a, b) => (isCustomer(b) - isCustomer(a)) || pName(a).localeCompare(pName(b), "th")).slice(0, 40); const box = $("#svWho"); if (box) box.innerHTML = svWhoList(list, all.length); return; }
+    if (e.target.id === "svQ") { svQuick.q = e.target.value; const box = $("#svWho"); if (box) box.innerHTML = svWhoList(svFind(svQuick.q), svQuick.q, svQSid()); return; }
+    if (e.target.id === "svAt") { svQuick.at = e.target.value; const box = $("#svAtList"); if (box) box.innerHTML = svWhoList(svFind(svQuick.at), svQuick.at, "", "attach"); return; }
     if (e.target.id === "svTitle" || e.target.id === "svDesc") { if (svEd) { svEd.title = $("#svTitle").value; svEd.desc = ($("#svDesc") || {}).value || ""; const b = document.querySelector('[data-sv="esave"]'); if (b) b.disabled = !(svEd.title.trim() && svEd.qs.length); } return; }
     if (svQ && (e.target.id === "svQText" || e.target.closest(".sv-orow"))) { svReadQ(); const q = svQ.q, ok = q.text.trim() && (q.type === "text" || q.opts.filter((o) => o.t.trim()).length >= 2); const b = document.querySelector('[data-sv="qok"]'); if (b) b.disabled = !ok; }
   });
-  document.addEventListener("change", (e) => { if (svQ && e.target.closest(".sv-orow")) svReadQ(); });
+  document.addEventListener("change", (e) => { if (e.target.id === "svSel") { svQuick.sid = e.target.value; return render(); } if (svQ && e.target.closest(".sv-orow")) svReadQ(); });
 
   /* ----- Admin: แบบสำรวจมาตรฐาน (the company's questionnaires) ----- */
   function vSurveyAdmin() {
@@ -6657,8 +6797,8 @@ window.addEventListener("error", function (e) {
     const sent = today.filter(bdSent).length, n = today.length, all = sent === n;
     const avs = today.slice(0, 5).map((p, i) => bdAv(p, i, "sm")).join("") + (n > 5 ? '<span class="bd-av sm more">+' + (n - 5) + "</span>" : "");
     if (all) return '<div class="bd-bar ok"><span class="bd-gi ok" aria-hidden="true">' + ico("check") + '</span><div class="bd-tx"><b>อวยพรวันเกิดครบแล้ว</b><small>ส่งครบ ' + n + " จาก " + n + ' คน · บันทึกลงประวัติแล้ว</small></div><button type="button" class="linkbtn bd-see" data-act="bdayPage">ดู</button></div>';
-    return '<div class="bd-wrap"><div class="bd-bar"><span class="bd-gi" aria-hidden="true">' + BD_GIFT + '</span><div class="bd-tx"><b>วันเกิดวันนี้ ' + n + ' คน</b><div class="bd-avs" aria-hidden="true">' + avs + "</div><small>ส่งแล้ว " + sent + " จาก " + n + "</small></div></div>" +
-      '<button type="button" class="btn primary bd-go" data-act="bdayPage">อวยพรวันเกิด</button></div>';
+    // V370 · the orange box itself opens อวยพรวันเกิดวันนี้ (no separate "อวยพรวันเกิด" button)
+    return '<div class="bd-wrap"><button type="button" class="bd-bar bd-tap" data-act="bdayPage" aria-label="วันเกิดวันนี้ ' + n + " คน ส่งแล้ว " + sent + " จาก " + n + ' · แตะเพื่ออวยพรวันเกิด"><span class="bd-gi" aria-hidden="true">' + BD_GIFT + '</span><span class="bd-tx"><b>วันเกิดวันนี้ ' + n + ' คน</b><span class="bd-avs" aria-hidden="true">' + avs + "</span><small>ส่งแล้ว " + sent + " จาก " + n + ' · แตะเพื่ออวยพร</small></span><svg class="bd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>';
   }
   function seasonCard(ids) {
     if (ids.length !== 1 || ids[0] !== (S.role === "agent" ? "a1" : me().id)) return "";
@@ -10466,8 +10606,9 @@ window.addEventListener("error", function (e) {
   function evLog(e, txt) { if (e.prospectId) S.acts.push({ id: nid("a"), agentId: e.agentId, prospectId: e.prospectId, kind: "appt", result: txt, date: todayISO }); }
   // after a date or time changes: today's task follows the appointment (appears for today, goes away for another day)
   // V252 · phone: the day's birthdays and meetings in one list (the grid only has dots there)
-  const dayHas = (ds) => S.events.filter(inScope).some((e) => e.date === ds) || calExtras().some((x) => x.date === ds && x.kind === "bday");
+  const dayHas = (ds) => ownView() && (S.events.filter(inScope).some((e) => e.date === ds) || calExtras().some((x) => x.date === ds && x.kind === "bday")); // V370 · never for someone else's calendar
   function dlgDay(ds) {
+    if (!ownView()) return; // V370 · the team calendar has nothing to open
     const evs = S.events.filter(inScope).filter((e) => e.date === ds).sort((a, b) => (a.time || "").localeCompare(b.time || "")), bds = calExtras().filter((x) => x.date === ds && x.kind === "bday");
     openDialog((ds === todayISO ? "วันนี้ · " : "") + thDate(ds, { weekday: "long", day: "numeric", month: "long" }),
       bds.map((x) => '<button type="button" class="day-item t-bday" data-wish="' + x.p.id + '"><span class="di-tm">🎂</span><span class="di-main"><b>' + esc(pName(x.p)) + "</b><small>วันเกิด · แตะเพื่อส่งคำอวยพร</small></span></button>").join("") +
@@ -10478,7 +10619,7 @@ window.addEventListener("error", function (e) {
     const p = e.prospectId && findP(e.prospectId);
     if (p && e.date === todayISO && !evTasks(e).length && !evDone(e)) S.tasks.push({ id: nid("t"), agentId: e.agentId, date: todayISO, time: e.time, kind: "appt", eventId: e.id, prospectId: p.id, title: "ไปพบตามนัด " + p.name, sub: e.title, status: "todo", result: "" });
   }
-  function dlgEv(e) {
+  function dlgEv(e) { if (!e || e.agentId !== me().id) return; // V370 · own meetings only
     const p = e.prospectId && findP(e.prospectId), st = evState(e), done = evDone(e), ro = p && masked(p);
     openDialog("นัดหมาย " + (e.time ? e.time + " น." : ""), (p ? whoCard(p) : '<p class="dlg-sub">' + esc(e.title) + "</p>") +
       '<div class="info-grid"><div><span>วันที่</span> ' + thDate(e.date, { weekday: "long", day: "numeric", month: "long" }) + "</div><div><span>เวลา</span> " + (e.time || "-") + (e.end ? "–" + e.end : "") + " น.</div><div><span>จุดประสงค์</span> " + evLabel(e) + '</div><div><span>สถานะ</span> <span class="chip ' + st[0] + '">' + st[1] + "</span></div>" +
@@ -10498,14 +10639,14 @@ window.addEventListener("error", function (e) {
     save(); if (dlg.open) dlg.close(); render(); toast("บันทึกว่าไม่ได้พบ · เตือนให้ทักนัดใหม่ " + thDate(workDayFrom(p.agentId, 1), { weekday: "short", day: "numeric", month: "short" }));
   }
   // V284 · from the calendar too: straight to the one meeting-result page
-  function dlgEvResult(e) {
+  function dlgEvResult(e) { if (!e || e.agentId !== me().id) return; // V370 · own meetings only
     const p = findP(e.prospectId); if (!p || masked(p)) return;
     let tk = S.tasks.find((t) => t.eventId === e.id && t.status !== "done");
     if (!tk) { tk = { id: nid("t"), agentId: e.agentId, date: e.date, time: e.time, kind: "appt", eventId: e.id, prospectId: p.id, title: "ไปพบตามนัด " + p.name, sub: e.title, status: "doing", result: "" }; S.tasks.push(tk); }
     save(); if (e.type === "review") return dlgReview(p, e, tk); // V292
     return openRec(p, tk, "cf", { meet: true, title: EV_REC[e.type] || "บันทึกผลการพบ" });
   }
-  function dlgEvEdit(e) {
+  function dlgEvEdit(e) { if (!e || e.agentId !== me().id) return; // V370 · own meetings only
     const p = e.prospectId && findP(e.prospectId);
     openDialog("เลื่อน / แก้ไขนัด", (p ? whoCard(p) : '<p class="dlg-sub">' + esc(e.title) + "</p>") + '<div class="form-grid">' +
       (p ? '<fieldset class="full met-chips"><legend>จุดประสงค์ในการนัดหมาย</legend><div class="mc-row">' + CUST_PURPOSES.map(([k, l]) => '<label class="mchip"><input type="radio" name="purpose" value="' + k + '"' + (k === e.purpose ? " checked" : "") + "><span>" + l + "</span></label>").join("") + "</div></fieldset>" : "") +
@@ -10523,7 +10664,7 @@ window.addEventListener("error", function (e) {
       toast(was !== now ? "เลื่อนนัดแล้ว · " + now + " น." : "แก้ไขนัดแล้ว");
     }, "บันทึก");
   }
-  function evCancel(e) {
+  function evCancel(e) { if (!e || e.agentId !== me().id) return; // V370 · own meetings only
     const p = e.prospectId && findP(e.prospectId);
     openDialog("ยกเลิกนัดนี้?", '<p style="margin:4px 0 8px">' + (p ? esc(pName(p)) + " · " : "") + "นัด" + evLabel(e) + " " + thDate(e.date, { weekday: "short", day: "numeric", month: "short" }) + " " + e.time + " น.<br><span class=\"muted\">ระบบเก็บไว้ในประวัติว่ายกเลิกนัด</span></p>", () => {
       evTasks(e).forEach((t) => { t.status = "done"; t.doneDate = todayISO; t.result = "ยกเลิกนัด"; t.chained = true; });
@@ -10679,10 +10820,12 @@ window.addEventListener("error", function (e) {
   document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".cal [role=button]")) { e.preventDefault(); e.target.click(); } });
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-evid],[data-evres],[data-evedit],[data-evcancel],[data-evics],[data-wish],[data-sugbook],[data-sugall]"); if (!b) return;
-    const ev = (id) => S.events.find((x) => x.id === id);
+    // V370 · access check: only one's own meetings and names open from here (a manager never opens an agent's meeting, even from a crafted link or button)
+    const ev = (id) => { const x = S.events.find((y) => y.id === id); if (x && x.agentId !== me().id) { toast("ดูรายละเอียดนัดหมายของตัวแทนไม่ได้"); return null; } return x; };
+    const mine = (p) => { if (p && p.agentId !== me().id) { toast("ดูรายละเอียดของตัวแทนไม่ได้"); return null; } return p; };
     if (b.dataset.sugall) { sugAll = !sugAll; return render(); }
-    if (b.dataset.sugbook) { const p = findP(b.dataset.sugbook); if (p) dlgEvent(p, b.dataset.pu); return; }
-    if (b.dataset.wish) { const p = findP(b.dataset.wish); if (p) { if (p.agentId === me().id && bdayNext(p) && bdayNext(p).days === 0) dlgBday(); else dlgWish(p); } return; } // V297 · today → the birthday page
+    if (b.dataset.sugbook) { const p = mine(findP(b.dataset.sugbook)); if (p) dlgEvent(p, b.dataset.pu); return; }
+    if (b.dataset.wish) { const p = mine(findP(b.dataset.wish)); if (p) { if (p.agentId === me().id && bdayNext(p) && bdayNext(p).days === 0) dlgBday(); else dlgWish(p); } return; } // V297 · today → the birthday page
     if (b.dataset.evid) { const x = ev(b.dataset.evid); if (x) dlgEv(x); return; }
     if (b.dataset.evres) { const x = ev(b.dataset.evres); if (x) dlgEvResult(x); return; }
     if (b.dataset.evedit) { const x = ev(b.dataset.evedit); if (x) dlgEvEdit(x); return; }
@@ -11470,9 +11613,10 @@ window.addEventListener("error", function (e) {
     const ls = e.target.closest("[data-lstage]");
     if (ls) { pBday = false; pFlag = ""; const k = ls.dataset.lstage; pStage = pStage === k ? "all" : k; pLimit = 24; return render(); }
     const t = e.target.closest("[data-act],[data-day],[data-cal]"); if (!t) return;
-    if (t.dataset.day) { if (e.target.closest("[data-evid],[data-wish]")) return; calSel = t.dataset.day; const d = parse(calSel); calCursor = new Date(d.getFullYear(), d.getMonth(), 1); render(); if (dayHas(calSel)) dlgDay(calSel); return; } // V255 · tapping a day shows its birthdays and meetings
+    if (t.dataset.day) { if (e.target.closest("[data-evid],[data-wish]")) return; calSel = t.dataset.day; const d = parse(calSel); calCursor = new Date(d.getFullYear(), d.getMonth(), 1); render(); if (calMode === "month" && dayHas(calSel)) dlgDay(calSel); return; } // V255 · tapping a day shows its birthdays and meetings · V370 the week already shows everything, the team calendar has nothing to open
     if (t.dataset.cal) { const n = +t.dataset.cal;
       if (n === 0) { calCursor = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1); calSel = todayISO; }
+      else if (calMode === "week") { calSel = iso(addDays(parse(calSel), 7 * n)); const d = parse(calSel); calCursor = new Date(d.getFullYear(), d.getMonth(), 1); } // V370 · ‹ › move a week
       else { calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + n, 1); calSel = iso(calCursor); }
       return render(); }
     const id = t.dataset.id;
@@ -11588,6 +11732,8 @@ window.addEventListener("error", function (e) {
       // V356 · ตัวกรอง (full page) · การ์ด / ตาราง (remembered) · table sort
       case "pfOpen": pfOpen = true; pfDraft = null; render(); window.scrollTo(0, 0); return;
       case "pfClear": pF = PF0(); pLimit = 24; render(); return;
+      case "calMode": calMode = t.dataset.v === "week" ? "week" : "month"; try { localStorage.setItem("aam-calview", calMode); } catch (er) { /* private mode */ } if (calMode === "month") { const d = parse(calSel); calCursor = new Date(d.getFullYear(), d.getMonth(), 1); } render(); return; // V370
+      case "sugView": sugView = t.dataset.v === "table" ? "table" : "card"; try { localStorage.setItem("aam-sugview", sugView); } catch (er) { /* private mode */ } sugAll = false; render(); return; // V370
       case "pView": pView = t.dataset.v === "table" ? "table" : "card"; try { localStorage.setItem("aam-pview", pView); } catch (er) { /* private mode */ } render(); return;
       case "pTSort": pTSort = pTSort.k === t.dataset.v ? { k: t.dataset.v, dir: -pTSort.dir } : { k: t.dataset.v, dir: 1 }; $("#plist").innerHTML = prospectCards(); return;
       case "addEvent": return dlgEvent();

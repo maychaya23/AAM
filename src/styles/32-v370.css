@@ -1,0 +1,52 @@
+/* V370 · ปฏิทิน: เดือน / สัปดาห์ · แนะนำนัดหมายใต้ปฏิทิน (การ์ด / ตาราง) · ปฏิทินทีมเห็นแค่แถบสี */
+.cal-mode button { min-height: 44px; padding: 0 16px; }
+.cal-ctl .cal-mode { margin-left: 0; }
+.cal-main { min-width: 0; }
+
+/* the week: one row per day (the day on the left, everything on it on the right) · readable on a phone, an iPad and beside "วันนี้" on a computer */
+.cal.cal-week { grid-template-columns: 1fr; gap: 8px; }
+.cal.cal-week .wday { min-height: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: start; gap: 6px 14px; padding: 10px 12px; cursor: pointer; }
+.cal.cal-week .wday > :not(.wd-h) { grid-column: 2; }
+.cal.cal-week .wday .wd-h { grid-row: 1 / span 3; }
+.wd-h { display: flex; flex-direction: column; gap: 0; line-height: 1.3; }
+.wd-h b { font-size: 15px; color: var(--muted); font-weight: 600; }
+.wd-h > span { font-size: 17px; font-weight: 700; color: var(--fg); }
+.wday.today .wd-h > span { color: var(--blue); }
+.wd-n { font-style: normal; font-size: 13px; color: var(--muted); }
+.wd-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; }
+.cal .wday .ev { display: block; white-space: normal; max-height: none; font-size: 14.5px; padding: 6px 8px; line-height: 1.35; border-radius: 8px; }
+.cal .wday .ev b { display: inline; margin-right: 6px; }
+.cal .wday .ev small { display: block; font-size: 13.5px; opacity: .85; }
+.wd-none { font-size: 14.5px; color: var(--muted); align-self: center; }
+@media (max-width: 599px) { .cal.cal-week .ev, .cal.cal-week .ev-more { display: block; } .cal.cal-week .wday { grid-template-columns: 76px minmax(0, 1fr); padding: 10px; } .wd-items { grid-template-columns: 1fr; } }
+
+/* แนะนำนัดหมาย under the calendar */
+.sug-head { flex-wrap: wrap; gap: 10px; align-items: center; }
+.sug-head h2 .chip { vertical-align: middle; margin-left: 6px; }
+.sug-head .pf-view { margin-left: auto; }
+.sug-box .sug-list { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.sug-t .sug-why { min-width: 220px; }
+.sug-t .pt-act .lc-btn { width: 100%; min-width: 190px; }
+.sug-t tbody tr { cursor: pointer; }
+
+/* the team's calendar: coloured bars only, nothing to read or open */
+.lg.t-bmeet, .bz.t-bmeet { background: var(--blue); }
+.lg.t-btask, .bz.t-btask { background: var(--cyan); }
+.bz-bars { display: flex; flex-direction: column; gap: 3px; width: 100%; margin-top: 2px; }
+.bz { display: block; height: 7px; border-radius: 4px; width: 100%; }
+.bz-more { font-style: normal; font-size: 13px; color: var(--muted); font-weight: 600; }
+.bz-cal .day { cursor: pointer; }
+.bz-cal .wday .bz-bars { gap: 4px; }
+.bz-cal .wday .bz { height: 9px; }
+.bz-side .bz-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.bz-side .bz-row:first-of-type { border-top: 0; }
+.bz-side .bz-row:only-child { grid-template-columns: 1fr; }
+.bz-who { display: grid; gap: 2px; min-width: 0; }
+.bz-who b { font-size: 16px; }
+.bz-who small { color: var(--muted); font-size: 14px; }
+.bz-side .bz-row .bz-bars { flex-direction: row; flex-wrap: wrap; }
+.bz-side .bz-row .bz { width: 14px; height: 14px; border-radius: 4px; }
+@media (max-width: 599px) { .bz-cal .day .bz { height: 6px; } .bz-cal .day { align-items: stretch; } .bz-cal .day .d { align-self: center; } }
+/* เดือน / สัปดาห์ has words only: keep them on a phone */
+.pf-view.cal-mode span { display: inline !important; }
+@media (max-width: 599px) { .cal-head .cal-ctl { width: 100%; justify-content: space-between; } .pf-view.cal-mode button { padding: 0 14px; } }

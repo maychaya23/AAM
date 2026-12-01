@@ -33,6 +33,7 @@ STEPS = [
     ("Navigation ทุกหน้า + หน้าเต็มไม่ล็อกเมนู (V363)", [sys.executable, os.path.join(T, "v363.py")]),
     ("ทักทาย · HBD · อื่น ๆ · 4 บัญชีชีวิตในฟอร์ม · ทางเลือกผลิตภัณฑ์ · แผน A B C (V364)", [sys.executable, os.path.join(T, "v364.py")]),
     ("ข้อมูลผู้มุ่งหวังกระชับ · แผนที่นำเสนอหน้าเดียว · ขั้น 4–6 การ์ดเดียวกัน (V367)", [sys.executable, os.path.join(T, "v367.py")]),
+    ("วันเกิดแตะกล่อง · ปฏิทินสัปดาห์ · ปฏิทินทีมแถบสี · เครื่องมือชวนคุยเริ่มทันที (V370)", [sys.executable, os.path.join(T, "v370.py")]),
 ]
 if "--full" in sys.argv:
     STEPS.append(("smoke: every page × role × device", [sys.executable, os.path.join(T, "smoke.py")]))

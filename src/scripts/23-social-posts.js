@@ -152,8 +152,9 @@
   function evLog(e, txt) { if (e.prospectId) S.acts.push({ id: nid("a"), agentId: e.agentId, prospectId: e.prospectId, kind: "appt", result: txt, date: todayISO }); }
   // after a date or time changes: today's task follows the appointment (appears for today, goes away for another day)
   // V252 · phone: the day's birthdays and meetings in one list (the grid only has dots there)
-  const dayHas = (ds) => S.events.filter(inScope).some((e) => e.date === ds) || calExtras().some((x) => x.date === ds && x.kind === "bday");
+  const dayHas = (ds) => ownView() && (S.events.filter(inScope).some((e) => e.date === ds) || calExtras().some((x) => x.date === ds && x.kind === "bday")); // V370 · never for someone else's calendar
   function dlgDay(ds) {
+    if (!ownView()) return; // V370 · the team calendar has nothing to open
     const evs = S.events.filter(inScope).filter((e) => e.date === ds).sort((a, b) => (a.time || "").localeCompare(b.time || "")), bds = calExtras().filter((x) => x.date === ds && x.kind === "bday");
     openDialog((ds === todayISO ? "วันนี้ · " : "") + thDate(ds, { weekday: "long", day: "numeric", month: "long" }),
       bds.map((x) => '<button type="button" class="day-item t-bday" data-wish="' + x.p.id + '"><span class="di-tm">🎂</span><span class="di-main"><b>' + esc(pName(x.p)) + "</b><small>วันเกิด · แตะเพื่อส่งคำอวยพร</small></span></button>").join("") +
@@ -164,7 +165,7 @@
     const p = e.prospectId && findP(e.prospectId);
     if (p && e.date === todayISO && !evTasks(e).length && !evDone(e)) S.tasks.push({ id: nid("t"), agentId: e.agentId, date: todayISO, time: e.time, kind: "appt", eventId: e.id, prospectId: p.id, title: "ไปพบตามนัด " + p.name, sub: e.title, status: "todo", result: "" });
   }
-  function dlgEv(e) {
+  function dlgEv(e) { if (!e || e.agentId !== me().id) return; // V370 · own meetings only
     const p = e.prospectId && findP(e.prospectId), st = evState(e), done = evDone(e), ro = p && masked(p);
     openDialog("นัดหมาย " + (e.time ? e.time + " น." : ""), (p ? whoCard(p) : '<p class="dlg-sub">' + esc(e.title) + "</p>") +
       '<div class="info-grid"><div><span>วันที่</span> ' + thDate(e.date, { weekday: "long", day: "numeric", month: "long" }) + "</div><div><span>เวลา</span> " + (e.time || "-") + (e.end ? "–" + e.end : "") + " น.</div><div><span>จุดประสงค์</span> " + evLabel(e) + '</div><div><span>สถานะ</span> <span class="chip ' + st[0] + '">' + st[1] + "</span></div>" +
@@ -184,14 +185,14 @@
     save(); if (dlg.open) dlg.close(); render(); toast("บันทึกว่าไม่ได้พบ · เตือนให้ทักนัดใหม่ " + thDate(workDayFrom(p.agentId, 1), { weekday: "short", day: "numeric", month: "short" }));
   }
   // V284 · from the calendar too: straight to the one meeting-result page
-  function dlgEvResult(e) {
+  function dlgEvResult(e) { if (!e || e.agentId !== me().id) return; // V370 · own meetings only
     const p = findP(e.prospectId); if (!p || masked(p)) return;
     let tk = S.tasks.find((t) => t.eventId === e.id && t.status !== "done");
     if (!tk) { tk = { id: nid("t"), agentId: e.agentId, date: e.date, time: e.time, kind: "appt", eventId: e.id, prospectId: p.id, title: "ไปพบตามนัด " + p.name, sub: e.title, status: "doing", result: "" }; S.tasks.push(tk); }
     save(); if (e.type === "review") return dlgReview(p, e, tk); // V292
     return openRec(p, tk, "cf", { meet: true, title: EV_REC[e.type] || "บันทึกผลการพบ" });
   }
-  function dlgEvEdit(e) {
+  function dlgEvEdit(e) { if (!e || e.agentId !== me().id) return; // V370 · own meetings only
     const p = e.prospectId && findP(e.prospectId);
     openDialog("เลื่อน / แก้ไขนัด", (p ? whoCard(p) : '<p class="dlg-sub">' + esc(e.title) + "</p>") + '<div class="form-grid">' +
       (p ? '<fieldset class="full met-chips"><legend>จุดประสงค์ในการนัดหมาย</legend><div class="mc-row">' + CUST_PURPOSES.map(([k, l]) => '<label class="mchip"><input type="radio" name="purpose" value="' + k + '"' + (k === e.purpose ? " checked" : "") + "><span>" + l + "</span></label>").join("") + "</div></fieldset>" : "") +
@@ -209,7 +210,7 @@
       toast(was !== now ? "เลื่อนนัดแล้ว · " + now + " น." : "แก้ไขนัดแล้ว");
     }, "บันทึก");
   }
-  function evCancel(e) {
+  function evCancel(e) { if (!e || e.agentId !== me().id) return; // V370 · own meetings only
     const p = e.prospectId && findP(e.prospectId);
     openDialog("ยกเลิกนัดนี้?", '<p style="margin:4px 0 8px">' + (p ? esc(pName(p)) + " · " : "") + "นัด" + evLabel(e) + " " + thDate(e.date, { weekday: "short", day: "numeric", month: "short" }) + " " + e.time + " น.<br><span class=\"muted\">ระบบเก็บไว้ในประวัติว่ายกเลิกนัด</span></p>", () => {
       evTasks(e).forEach((t) => { t.status = "done"; t.doneDate = todayISO; t.result = "ยกเลิกนัด"; t.chained = true; });
@@ -365,10 +366,12 @@
   document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".cal [role=button]")) { e.preventDefault(); e.target.click(); } });
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-evid],[data-evres],[data-evedit],[data-evcancel],[data-evics],[data-wish],[data-sugbook],[data-sugall]"); if (!b) return;
-    const ev = (id) => S.events.find((x) => x.id === id);
+    // V370 · access check: only one's own meetings and names open from here (a manager never opens an agent's meeting, even from a crafted link or button)
+    const ev = (id) => { const x = S.events.find((y) => y.id === id); if (x && x.agentId !== me().id) { toast("ดูรายละเอียดนัดหมายของตัวแทนไม่ได้"); return null; } return x; };
+    const mine = (p) => { if (p && p.agentId !== me().id) { toast("ดูรายละเอียดของตัวแทนไม่ได้"); return null; } return p; };
     if (b.dataset.sugall) { sugAll = !sugAll; return render(); }
-    if (b.dataset.sugbook) { const p = findP(b.dataset.sugbook); if (p) dlgEvent(p, b.dataset.pu); return; }
-    if (b.dataset.wish) { const p = findP(b.dataset.wish); if (p) { if (p.agentId === me().id && bdayNext(p) && bdayNext(p).days === 0) dlgBday(); else dlgWish(p); } return; } // V297 · today → the birthday page
+    if (b.dataset.sugbook) { const p = mine(findP(b.dataset.sugbook)); if (p) dlgEvent(p, b.dataset.pu); return; }
+    if (b.dataset.wish) { const p = mine(findP(b.dataset.wish)); if (p) { if (p.agentId === me().id && bdayNext(p) && bdayNext(p).days === 0) dlgBday(); else dlgWish(p); } return; } // V297 · today → the birthday page
     if (b.dataset.evid) { const x = ev(b.dataset.evid); if (x) dlgEv(x); return; }
     if (b.dataset.evres) { const x = ev(b.dataset.evres); if (x) dlgEvResult(x); return; }
     if (b.dataset.evedit) { const x = ev(b.dataset.evedit); if (x) dlgEvEdit(x); return; }

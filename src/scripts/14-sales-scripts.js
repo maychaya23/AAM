@@ -12,12 +12,11 @@
     { id: "lw", t: "สำรวจ 4 บัญชีชีวิต", d: "ชวนเช็กสมดุลชีวิต 4 ด้าน และส่งลิงก์ให้เพื่อนทำเองได้" },
     { id: "tech", t: "เทคนิคการขาย", d: "แนวทางและเทคนิคการพูดคุยกับผู้มุ่งหวัง", soon: true }
   ];
-  const scBack = (attr) => '<div class="step-nav sj-nav"><button class="btn sj-back" type="button" ' + attr + ">ย้อนกลับ</button></div>";
   function vScript() {
     if (S.role !== "agent") return head() + '<div class="home sc-page"><p class="empty">หน้านี้สำหรับตัวแทน</p></div>';
     if (scTool === "opin") return vOpinion();
-    // the existing สำรวจ 4 บัญชีชีวิต page, exactly as before, plus the way back to the hub
-    if (scTool === "lw") return head() + '<div class="home sc-page">' + lcCard() + scBack('data-sc="hub"') + "</div>";
+    // the existing สำรวจ 4 บัญชีชีวิต page · V370 no "ย้อนกลับ" button (the menu เครื่องมือชวนคุย goes back to the hub)
+    if (scTool === "lw") return head() + '<div class="home sc-page">' + lcCard() + "</div>";
     return '<div class="page-head"><div><h1>เครื่องมือชวนคุย</h1><p>เลือกเครื่องมือที่ต้องการใช้</p></div></div>' +
       '<div class="home sc-page"><div class="sc-hub">' + SC_TOOLS.map((x) => {
         const inner = '<span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + SC_ICO[x.id] + '</svg></span><span class="sc-tx"><b>' + x.t + "</b><small>" + x.d + "</small></span>";

@@ -61,3 +61,17 @@
 .sv-link span { flex: 1; min-width: 0; }
 .sv-orow input, .sv-orow select { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface, #fff); font-size: 16.5px; }
 .sv-later { color: #0058A9; text-decoration: underline; font-weight: 600; min-height: 44px; }
+
+/* V370 · start at once: questionnaire + optional name + one button */
+.sv-quick .field { margin-bottom: 12px; }
+.sv-quick select, .sv-quick input[type="search"], .sv-attach input[type="search"] { width: 100%; min-height: 48px; font-size: 16px; }
+.sv-quick .sv-start { margin: 6px 0 0; }
+.sv-lbl { display: block; font-weight: 600; margin-bottom: 6px; }
+.sv-picked { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 60px; padding: 8px 8px 8px 14px; border: 1.5px solid #00AEEF; border-radius: 12px; background: var(--cyan-soft, #E5F6FD); color: var(--fg); }
+.sv-picked > span { display: grid; gap: 2px; min-width: 0; }
+.sv-picked b { font-size: 16px; }
+.sv-picked small { color: var(--muted, #5B6B7C); font-size: 14px; }
+.sv-picked .btn { min-height: 44px; flex: none; }
+.sv-who:empty { display: none; }
+.sv-quick .sv-who { margin: -4px 0 10px; }
+@media (min-width: 900px) { .sv-quick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; align-items: start; } .sv-quick .sv-who, .sv-quick .sv-start, .sv-quick .sv-hint { grid-column: 1 / -1; } }
