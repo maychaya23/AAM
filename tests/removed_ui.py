@@ -33,6 +33,9 @@ async def main():
       # V358 · สร้างสื่อประชาสัมพันธ์ is removed: no task, tab, dialog, Admin link setting or Excel column
       for bad in ["สร้างสื่อประชาสัมพันธ์", "ระบบสร้างสื่อ", "dlgSocial", "mediaUrl", 'kind: "social"', "SOC_CH"]:
         if bad in src: fails.append(f"{w}: '{bad}' is back (V358 · สร้างสื่อ removed)")
+      # V370 · the birthday bar is the button · สำรวจความคิดเห็น has no เริ่มสำรวจ / ผลสำรวจล่าสุด front · tools have no ย้อนกลับ under the card
+      for bad, why in [('class="btn primary bd-go"', "the อวยพรวันเกิด button under the birthday bar"), ("<h2>ผลสำรวจล่าสุด</h2>", "ผลสำรวจล่าสุด on the survey tool"), ('data-sv="start">เริ่มสำรวจ', "the เริ่มสำรวจ step"), ("scBack('data-sc=\"hub\"')", "ย้อนกลับ under the 4-accounts card")]:
+        if bad in src: fails.append(f"{w}: {why} is back (V370)")
       if 'class="btn sm primary" type="button" data-recopen' in src: fails.append(f"{w}: duplicate 'ดูผลการแนะนำ' in ส่วนที่ 3 is back")
       # 2 · plan page: the monthly-mission box is gone
       await pg.evaluate("document.querySelector('[data-view=\"planner\"]').click()"); await pg.wait_for_timeout(300)

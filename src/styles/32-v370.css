@@ -1,0 +1,46 @@
+/* V370 · วันเกิดวันนี้: the whole bar is the button (no separate อวยพรวันเกิด button) · a face opens that person's card */
+.bd-bar.bd-tap { position: relative; padding-right: 8px; cursor: pointer; transition: background .15s; }
+.bd-bar.bd-tap:hover { background: color-mix(in srgb, var(--warm) 14%, var(--warm-soft)); }
+.bd-bar.bd-tap:active { background: color-mix(in srgb, var(--warm) 20%, var(--warm-soft)); }
+.bd-hit { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 14px; background: transparent; cursor: pointer; }
+.bd-hit:focus-visible { outline: 3px solid var(--cyan, #00AEEF); outline-offset: 2px; }
+.bd-tap > :not(.bd-hit) { position: relative; z-index: 1; pointer-events: none; }
+.bd-tap .bd-avb { pointer-events: auto; }
+.bd-tap .bd-avs { margin: 2px 0 0; }
+.bd-avb { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: 0 0 0 -8px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.bd-avb:first-child { margin-left: -4px; }
+.bd-avb:focus-visible { outline: 3px solid var(--cyan, #00AEEF); outline-offset: -2px; }
+.bd-avb .bd-av.sm { width: 36px; height: 36px; margin: 0; font-size: 15px; }
+.bd-cta { color: var(--warm); font-weight: 700; }
+.bd-chev { flex: none; display: grid; place-items: center; width: 28px; color: var(--warm); }
+.bd-chev svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* V370 · tools: "‹ back" at the top-left instead of a button under the card (44px tall like every other button) */
+main .btn.page-back.sc-back, .main .btn.page-back.sc-back { min-height: 44px; margin-bottom: 4px; color: var(--head); font-weight: 600; }
+
+/* V370 · สำรวจความคิดเห็น opens on question 1 · คุยกับใคร (optional) on top · ทำค้างไว้ bar */
+.sv-who-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.sv-page > .sv-draftbar { margin-bottom: 12px; }
+.sv-wh { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sv-wh b { font-size: 16px; color: var(--head); }
+.sv-qf { margin: 0; }
+.sv-qf input { width: 100%; min-height: 48px; }
+.sv-who:empty { display: none; }
+.sv-who .sv-row:first-child { margin-top: 0; }
+.sv-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -2px; padding: 0 2px; }
+.sv-chips::-webkit-scrollbar { display: none; }
+.sv-chip { flex: none; white-space: nowrap; min-height: 44px; padding: 0 16px; border: 1px solid var(--line, #DCE6F0); border-radius: 999px; background: var(--surface, #fff); color: var(--fg); font: inherit; font-size: 15px; cursor: pointer; }
+.sv-chip:hover { border-color: var(--blue, #0058A9); }
+.sv-picked { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 4px 4px 4px 10px; border: 2px solid var(--blue, #0058A9); border-radius: 12px; background: var(--blue-soft); }
+.sv-pav { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--blue, #0058A9); color: #fff; font-family: var(--font-display); font-weight: 700; }
+.sv-pn { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.sv-pn b { font-size: 16px; }
+.sv-pn small { color: var(--muted); font-size: 14px; }
+.sv-x { flex: none; width: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border: 0; background: transparent; color: var(--muted); }
+.sv-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.sv-sbar { display: flex; align-items: center; gap: 12px; margin: -4px 0 14px; }
+.sv-sbar select { flex: 1 1 auto; min-width: 0; min-height: 48px; }
+.sv-lib { flex: none; min-height: 44px; }
+.sv-draftbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--warm) 30%, transparent); border-radius: 12px; background: var(--warm-soft); color: var(--warm); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.sv-draftbar b { flex: none; }
+.sv-newp { width: 100%; min-height: 52px; font-size: 17px; margin-bottom: 6px; }

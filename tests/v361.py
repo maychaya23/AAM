@@ -25,28 +25,38 @@ async def main(b):
         # 4 accounts: in and back
         await pg.click('[data-sc="lw"]'); await pg.wait_for_timeout(200)
         C.ok(await pg.locator(".lw-card").count() == 1, "%s: สำรวจ 4 บัญชีชีวิต opens its card" % tag)
+        C.ok(not await pg.locator(".sc-page .sj-back").count() and await pg.locator(".sc-page > .sc-back").count() == 1, "%s: V370 · no ย้อนกลับ button under the card · ‹ เครื่องมือชวนคุย on top" % tag)
         await pg.click('[data-sc="hub"]'); await pg.wait_for_timeout(200)
-        C.ok(await pg.locator(".sc-hub").count() == 1, "%s: ย้อนกลับ from 4 accounts → the hub" % tag)
+        C.ok(await pg.locator(".sc-hub").count() == 1, "%s: ‹ เครื่องมือชวนคุย from 4 accounts → the hub" % tag)
         if size != PHONE: await ctx.close(); continue
-        # ---- opinion survey home
+        # ---- V370 · the tool opens on question 1 · who is optional (chips + search) · drafts on a bar · the questionnaires one tap away
         await pg.click('[data-sc="opin"]'); await pg.wait_for_timeout(200)
         body = await text_of(pg, "#main")
-        C.ok("ทำค้างไว้ 1 รายการ" in body and "ผลสำรวจล่าสุด" in body and "แบบสำรวจของบริษัท" in body and "ครอบครัวมือใหม่" in body, "sample data: a draft, results, company and own questionnaires")
+        C.ok(await text_of(pg, ".sv-prog") == "ข้อ 1 จาก 10" and "คุยกับใคร" in body and "ไม่บังคับ" in body, "V370 · the tool opens on question 1 with คุยกับใคร (optional)", body[:200])
+        C.ok("ผลสำรวจล่าสุด" not in body and "ทำค้างไว้ 1 รายการ" in body and not await pg.locator('[data-sv="start"]').count() and not await pg.locator(".sj-back", has_text="ย้อนกลับ").filter(has=pg.locator('[data-sv="hub"]')).count(), "V370 · no เริ่มสำรวจ / ผลสำรวจล่าสุด · the draft is a bar")
+        C.ok(await pg.locator(".sv-chip").count() == 3 and await pg.locator("#svSid option").count() == 3 and await pg.locator('.sc-back[data-sc="hub"]').count() == 1, "V370 · 3 recent names · the questionnaire is a select · ‹ เครื่องมือชวนคุย on top")
+        n0 = len((await S(pg))["surveyRes"])
+        await sv(pg, "lib"); body = await text_of(pg, "#main")
+        C.ok("แบบสำรวจของบริษัท" in body and "ครอบครัวมือใหม่" in body, "จัดการแบบสำรวจ: company and own questionnaires")
         C.ok(await pg.locator('.sv-srow [data-sv="edit"]').count() == 1 and await pg.locator('.sv-srow [data-sv="copy"]').count() == 2, "rights: company questionnaires have no แก้ไข (only ดูคำถาม / คัดลอก); the agent's own has แก้ไข")
         await pg.evaluate("()=>{const b=document.createElement('button');b.dataset.sv='edit';b.dataset.id='svstd';document.querySelector('#main').appendChild(b);b.click()}"); await pg.wait_for_timeout(200)
         C.ok(await pg.locator("#svTitle").count() == 0, "rights: a company questionnaire cannot be opened for editing by an agent")
+        await sv(pg, "home"); C.ok(await text_of(pg, ".sv-prog") == "ข้อ 1 จาก 10", "‹ สำรวจความคิดเห็น → back to question 1")
         # ---- carry on the draft (คุณนุ่น stopped at 4)
-        await sv(pg, "resume"); C.ok((await text_of(pg, ".sv-prog")) == "ข้อ 4 จาก 10", "a draft carries on where it stopped")
+        await sv(pg, "resume"); C.ok((await text_of(pg, ".sv-prog")) == "ข้อ 4 จาก 10" and "คุณนุ่น" in await text_of(pg, ".sv-picked"), "the draft bar carries on where it stopped, with its person")
         await sv(pg, "ans", "ยังไม่พร้อม"); await sv(pg, "next"); await sv(pg, "later")
         st = await S(pg); r = [x for x in st["surveyRes"] if x["status"] == "draft"][0]
-        C.ok(r["ans"]["q4"] == "ยังไม่พร้อม" and r["cur"] == 4, "บันทึกไว้ทำต่อ keeps the answers and the place")
-        # ---- a new survey: pick → who → run (one / multi / text) → result
-        await sv(pg, "start"); C.ok(await pg.locator('[data-sv="pickGo"][disabled]').count() == 1, "ถัดไป waits for a questionnaire")
-        await sv(pg, "svpick", "svmine1"); await sv(pg, "pickGo")
-        await pg.fill("#svQ", "พี่ต้อม"); await pg.wait_for_timeout(200)
-        await pg.click('#svWho [data-sv="who"]'); await pg.wait_for_timeout(200)
+        C.ok(r["ans"]["q4"] == "ยังไม่พร้อม" and r["cur"] == 4 and len(st["surveyRes"]) == n0, "บันทึกไว้ทำต่อ keeps the answers and the place · opening the tool saved nothing")
+        # ---- a new survey: the agent's own questionnaire · a person found by search · one / multi / text → result
+        await pg.select_option("#svSid", "svmine1"); await pg.wait_for_timeout(200)
         C.ok("ข้อ 1 จาก 6" == await text_of(pg, ".sv-prog"), "the agent's own questionnaire runs (6 questions)")
-        await sv(pg, "ans", "ไม่ค่อยเชื่อมั่น"); await sv(pg, "next")
+        await pg.fill("#svQ", "พี่ต้อม"); await pg.wait_for_timeout(200)
+        await pg.click('#svWho [data-sv="pickWho"]'); await pg.wait_for_timeout(200)
+        C.ok("พี่ต้อม" in await text_of(pg, ".sv-picked") and len((await S(pg))["surveyRes"]) == n0, "V370 · the picked person shows on top · still nothing saved")
+        await sv(pg, "unwho"); C.ok(not await pg.locator(".sv-picked").count() and await pg.locator(".sv-chip").count() == 3, "V370 · × clears the person")
+        await pg.fill("#svQ", "พี่ต้อม"); await pg.wait_for_timeout(200); await pg.click('#svWho [data-sv="pickWho"]'); await pg.wait_for_timeout(200)
+        await sv(pg, "ans", "ไม่ค่อยเชื่อมั่น"); C.ok(len((await S(pg))["surveyRes"]) == n0 + 1, "V370 · the first answer saves it")
+        await sv(pg, "next")
         await sv(pg, "ans", "ยังไม่มี"); await sv(pg, "next")
         await sv(pg, "ans", "บุตร"); await sv(pg, "ans", "หนี้บ้าน / คอนโด")
         C.ok(await pg.locator('[data-sv="ans"][aria-pressed="true"]').count() == 2, "เลือกได้หลายข้อ keeps 2 answers")
@@ -59,12 +69,26 @@ async def main(b):
         C.ok("ยังไม่เชื่อมั่น" in res and "หนี้บ้าน" in res, "topics to talk about come from the answers")
         st = await S(pg); r = [x for x in st["surveyRes"] if x["title"] == "ครอบครัวมือใหม่" and x["status"] == "done"][-1]
         C.ok("0812345678" not in json.dumps(r, ensure_ascii=False) and "ไม่บันทึก" in r["ans"]["mq5"], "a phone number typed in a text answer is not saved")
-        # ---- not enough answers → no recommendation
-        await sv(pg, "resBack"); await sv(pg, "start"); await sv(pg, "svpick", "svstd"); await sv(pg, "pickGo")
-        await pg.fill("#svQ", "คุณตาล"); await pg.wait_for_timeout(200); await pg.click('#svWho [data-sv="who"]'); await pg.wait_for_timeout(200)
+        # ---- V370 · no one picked: the last question asks whose result it is → one of the agent's names (too few answers → no recommendation)
+        await sv(pg, "resBack"); await pg.select_option("#svSid", "svstd"); await pg.wait_for_timeout(200)
         await sv(pg, "ans", "จำเป็น ควรมีติดตัว")
+        for i in range(9): await sv(pg, "next")
+        C.ok(await text_of(pg, '[data-sv="next"]') == "บันทึกผล", "V370 · no person yet: the last button is บันทึกผล")
+        await sv(pg, "next"); C.ok(await text_of(pg, "#main h1") == "บันทึกผลนี้ให้ใคร", "V370 · → บันทึกผลนี้ให้ใคร")
+        st = await S(pg); C.ok([x for x in st["surveyRes"] if x["status"] == "draft" and not x["prospectId"]], "V370 · until then it is a draft without a person")
+        await sv(pg, "savePrev"); C.ok(await text_of(pg, ".sv-prog") == "ข้อ 10 จาก 10", "V370 · ย้อนกลับ → the last question")
+        await sv(pg, "next"); await pg.fill("#svQ", "คุณตาล"); await pg.wait_for_timeout(200); await pg.click('#svWho [data-sv="saveWho"]'); await pg.wait_for_timeout(300)
+        C.ok("ข้อมูลยังไม่พอแนะนำประเภทประกัน" in await text_of(pg, "#main") and "คุณตาล" in await text_of(pg, "#main"), "saved to คุณตาล · too few answers → no product type is suggested")
+        # ---- V370 · no one picked → เพิ่มรายชื่อใหม่ (the usual add-name form, the result attached) → the result, kept with the new name
+        await sv(pg, "resBack"); await sv(pg, "ans", "จำเป็น ควรมีติดตัว")
         for i in range(10): await sv(pg, "next")
-        C.ok("ข้อมูลยังไม่พอแนะนำประเภทประกัน" in await text_of(pg, "#main"), "too few answers → no product type is suggested")
+        await sv(pg, "saveNew"); await pg.wait_for_timeout(300)
+        C.ok("แนบผลสำรวจความคิดเห็น" in await text_of(pg, "dialog[open]"), "V370 · เพิ่มรายชื่อใหม่ opens the add-name form with the result attached")
+        await pg.fill("dialog[open] input[name=name]", "น้องสำรวจ"); await pg.evaluate("()=>document.querySelector('dialog[open] button[type=submit]').click()"); await pg.wait_for_timeout(700)
+        st = await S(pg); np = [x for x in st["prospects"] if "น้องสำรวจ" in x["name"]]
+        rr = [x for x in st["surveyRes"] if np and x["prospectId"] == np[0]["id"]]
+        C.ok(np and np[0]["listed"] and rr and rr[0]["status"] == "done" and await text_of(pg, "#main h1") == "ผลสรุปการสำรวจ", "V370 · the new name is a รายชื่อ and the result is kept with it")
+        C.ok(not [x for x in st["surveyRes"] if x["agentId"] == "a1" and not x["prospectId"]], "V370 · no survey left without a person")
         # different answers give different results (sample: คุณบอส vs คุณโต้ง)
         st = await S(pg)
         def recs(name):
@@ -90,7 +114,7 @@ async def main(b):
         await sv(pg, "prev"); await sv(pg, "pickBack") if await pg.locator('[data-sv="pickBack"]').count() else None
         C.ok(await pg.locator(".sv-pcard").count() == 1, "ย้อนกลับ from the first question → the person's page")
         # ---- own questionnaire: copy, add / edit / reorder / delete questions, save, delete
-        await nav(pg, "script"); await pg.click('[data-sc="opin"]'); await pg.wait_for_timeout(200)
+        await nav(pg, "script"); await pg.click('[data-sc="opin"]'); await pg.wait_for_timeout(200); await sv(pg, "lib")
         await sv(pg, "copy", None, 1); await pg.wait_for_timeout(200)
         C.ok((await pg.input_value("#svTitle")).startswith("สำเนา · ") and await pg.locator(".sv-qrow").count() == 5, "คัดลอกไปปรับใช้ opens a copy (5 questions)")
         first = await text_of(pg, ".sv-qrow .sv-qt b")
@@ -119,11 +143,11 @@ async def main(b):
         C.ok(short["qs"][0]["id"] == "sq3" and short["qs"][-1]["type"] == "text" and len(short["qs"]) == 6, "Admin: reorder + add a text question saved")
         old = [x for x in st["surveyRes"] if x["surveyId"] == "svshort" and x["status"] == "done"][0]
         C.ok(len(old["qs"]) == 5, "earlier results keep the questions they were answered with")
-        await role(pg, "agent"); await nav(pg, "script"); await pg.click('[data-sc="opin"]'); await pg.wait_for_timeout(200)
+        await role(pg, "agent"); await nav(pg, "script"); await pg.click('[data-sc="opin"]'); await pg.wait_for_timeout(200); await sv(pg, "lib")
         C.ok("6 ข้อ" in await pg.locator('.sv-srow', has_text='สำรวจสั้น').inner_text(), "agents see Admin's change")
         # ---- navigation: menu → hub, logo → home
-        await sv(pg, "start"); await nav(pg, "script"); C.ok(await pg.locator(".sc-hub").count() == 1, "the menu always opens the hub")
-        await pg.click('[data-sc="opin"]'); await pg.wait_for_timeout(150); await sv(pg, "hub"); C.ok(await pg.locator(".sc-hub").count() == 1, "ย้อนกลับ from the tool → the hub")
+        await sv(pg, "home"); await nav(pg, "script"); C.ok(await pg.locator(".sc-hub").count() == 1, "the menu always opens the hub")
+        await pg.click('[data-sc="opin"]'); await pg.wait_for_timeout(150); await pg.click('.sc-back[data-sc="hub"]'); await pg.wait_for_timeout(150); C.ok(await pg.locator(".sc-hub").count() == 1, "‹ เครื่องมือชวนคุย from the tool → the hub")
         await pg.click('[data-sc="opin"]'); await pg.click("button.brand"); await pg.wait_for_timeout(300)
         C.ok(await pg.evaluate("localStorage.getItem('aam-view2')") == "home", "the AAM logo goes home from the tool")
         await role(pg, "manager"); C.ok(not await pg.locator('[data-view="script"]').count(), "UM: no เครื่องมือชวนคุย menu (agents only)")

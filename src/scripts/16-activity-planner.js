@@ -136,10 +136,12 @@
     const today = bdToday(ids[0]);
     if (!today.length) return "";
     const sent = today.filter(bdSent).length, n = today.length, all = sent === n;
-    const avs = today.slice(0, 5).map((p, i) => bdAv(p, i, "sm")).join("") + (n > 5 ? '<span class="bd-av sm more">+' + (n - 5) + "</span>" : "");
+    // V370 · no separate button: the whole bar opens อวยพรวันเกิดวันนี้ · a face opens that person's card (one already sent opens the list)
+    const avs = today.slice(0, 5).map((p, i) => '<button type="button" class="bd-avb" data-act="bdayOne" data-id="' + p.id + '" aria-label="ส่งการ์ดให้' + esc(pName(p)) + (bdSent(p) ? " (ส่งแล้ว)" : "") + '">' + bdAv(p, i, "sm") + "</button>").join("") + (n > 5 ? '<span class="bd-av sm more">+' + (n - 5) + "</span>" : "");
     if (all) return '<div class="bd-bar ok"><span class="bd-gi ok" aria-hidden="true">' + ico("check") + '</span><div class="bd-tx"><b>อวยพรวันเกิดครบแล้ว</b><small>ส่งครบ ' + n + " จาก " + n + ' คน · บันทึกลงประวัติแล้ว</small></div><button type="button" class="linkbtn bd-see" data-act="bdayPage">ดู</button></div>';
-    return '<div class="bd-wrap"><div class="bd-bar"><span class="bd-gi" aria-hidden="true">' + BD_GIFT + '</span><div class="bd-tx"><b>วันเกิดวันนี้ ' + n + ' คน</b><div class="bd-avs" aria-hidden="true">' + avs + "</div><small>ส่งแล้ว " + sent + " จาก " + n + "</small></div></div>" +
-      '<button type="button" class="btn primary bd-go" data-act="bdayPage">อวยพรวันเกิด</button></div>';
+    return '<div class="bd-wrap"><div class="bd-bar bd-tap"><button type="button" class="bd-hit" data-act="bdayPage" aria-label="วันเกิดวันนี้ ' + n + " คน · ส่งแล้ว " + sent + " จาก " + n + ' · ส่งการ์ดอวยพร"></button>' +
+      '<span class="bd-gi" aria-hidden="true">' + BD_GIFT + '</span><div class="bd-tx"><b>วันเกิดวันนี้ ' + n + ' คน</b><div class="bd-avs">' + avs + '</div><small>ส่งแล้ว ' + sent + " จาก " + n + ' · <span class="bd-cta">ส่งการ์ดอวยพร</span></small></div>' +
+      '<span class="bd-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></div></div>';
   }
   function seasonCard(ids) {
     if (ids.length !== 1 || ids[0] !== (S.role === "agent" ? "a1" : me().id)) return "";

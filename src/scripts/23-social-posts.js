@@ -54,12 +54,12 @@
     } catch (err) { toast("เปิดรายชื่อในมือถือไม่ได้ · เปิดแอปรายชื่อเอง แล้วเพิ่ม “" + fn + "”"); }
   }
   function ctLink(href, file) { const a = document.createElement("a"); a.href = href; if (file) a.download = file; else if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } document.body.appendChild(a); a.click(); a.remove(); }
-  function dlgProspect(p, extra) { // extra (V351): { source, lws, note, done } when the name comes from สำรวจ 4 บัญชีชีวิต
+  function dlgProspect(p, extra) { // extra (V351): { source, lws, note, done } · V370 + { label, stay } when the name comes from สำรวจ 4 บัญชีชีวิต
     if (p && masked(p)) { toast("แก้ไขได้เฉพาะตัวแทนเจ้าของรายชื่อ"); return; }
     if (!p && !ownView()) { toast("เพิ่มรายชื่อได้เฉพาะรายชื่อของตัวเอง ในมุมมอง “ของฉัน”"); return; }
     const isNew = !p;
     p = p || { name: "", age: "", job: "", met: "", temp: "warm", stage: 0, note: "", agentId: defaultOwner() };
-    openDialog(isNew ? "เพิ่มรายชื่อ" : "แก้ไขข้อมูล", (extra ? '<p class="dlg-attach"><b>แนบผลสำรวจ 4 บัญชีชีวิต</b>' + esc(extra.note.replace(/^แนบผลสำรวจ 4 บัญชีชีวิต: /, "")) + "</p>" : "") + (isNew ? '<p class="dlg-sub">นึกถึงใครได้ บันทึกชื่อไว้ก่อน เพิ่มข้อมูลทีหลังได้</p>' : "") + '<div class="form-grid">' +
+    openDialog(isNew ? "เพิ่มรายชื่อ" : "แก้ไขข้อมูล", (extra ? '<p class="dlg-attach"><b>' + esc(extra.label || "แนบผลสำรวจ 4 บัญชีชีวิต") + "</b>" + esc(extra.note.replace(/^แนบผลสำรวจ 4 บัญชีชีวิต: /, "")) + "</p>" : "") + (isNew ? '<p class="dlg-sub">นึกถึงใครได้ บันทึกชื่อไว้ก่อน เพิ่มข้อมูลทีหลังได้</p>' : "") + '<div class="form-grid">' +
       fld("ชื่อ / ชื่อเล่น", "name", '<input value="' + esc(p.name) + '" autocomplete="off" placeholder="เช่น พี่ต้อม ร้านกาแฟ">', true, true) +
       // V266 · เพศ: the same answer as "เพศ" in รู้จักผู้มุ่งหวังมากขึ้น (p.know.sex), so either place fills the other
       '<fieldset class="full met-chips sex-chips"><legend>เพศ <small>(ไม่บังคับ · แตะซ้ำเพื่อยกเลิก)</small></legend><div class="mc-row">' + KNOW_OPT.sex.map((x) => '<label class="mchip"><input type="radio" name="sex" value="' + x + '"' + ((p.know || {}).sex === x ? " checked" : "") + "><span>" + x + "</span></label>").join("") + "</div></fieldset>" +
@@ -85,11 +85,11 @@
         // added by the agent, so the company channel is always "เพิ่มรายชื่อโดยผู้ใช้"
         const np = Object.assign({ id: nid("p"), agentId: defaultOwner(), source: SOURCES[0], temp: "warm", stage: 0, listed: true, created: todayISO, addedAt: Date.now() * 1000 + S.seq, last: null, lastResult: null, note: d.note }, rec);
         if (d.sex || jg || oth.occ || oth.pmet) np.know = Object.assign(d.sex ? { sex: d.sex } : {}, jg ? { occGroup: jg, occ: jo } : {}, oth.occ || oth.pmet ? { oth } : {});
-        if (extra) { np.source = extra.source; np.lws = extra.lws; if (extra.done) extra.done(); } // V351 · added from สำรวจ 4 บัญชีชีวิต
+        if (extra) { if (extra.source) np.source = extra.source; if (extra.lws) np.lws = extra.lws; if (extra.done) extra.done(np); } // V351 · added from สำรวจ 4 บัญชีชีวิต · V370 also from สำรวจความคิดเห็น (no source/lws: only the name)
         if (d.cSaved) np.cSaved = true; if (d.cLine) np.cLine = true; // V318 · ติ๊กได้ตั้งแต่ตอนเพิ่มรายชื่อ ไม่ต้องกลับมาเพิ่มทีหลัง
         S.prospects.push(np);
         if (d.cSaved || d.cLine) readyToday(np);
-        if (!masked(np)) setTimeout(() => openPerson(np.id, true), 0);
+        if (!masked(np) && !(extra && extra.stay)) setTimeout(() => openPerson(np.id, true), 0); // V370 · stay: the caller shows its own page next
         const at = S.tasks.find((t) => t.kind === "add" && t.date === todayISO && t.agentId === (rec.agentId || defaultOwner()));
         if (at) syncAddTask(at);
         toast("เพิ่มรายชื่อเรียบร้อยแล้ว");

@@ -154,6 +154,7 @@
       case "pTSort": pTSort = pTSort.k === t.dataset.v ? { k: t.dataset.v, dir: -pTSort.dir } : { k: t.dataset.v, dir: 1 }; $("#plist").innerHTML = prospectCards(); return;
       case "addEvent": return dlgEvent();
       case "bdayPage": return dlgBday(); // V297 · อวยพรวันเกิดวันนี้
+      case "bdayOne": { const bp = findP(id); if (!bp || bdSent(bp)) return dlgBday(); dlgBday(); return dlgBdCard(bp); } // V370 · a face on the home bar: that person's card (ย้อนกลับ = the day's list)
       case "doTask": {
         const tk = S.tasks.find((x) => x.id === id);
         if (tk.kind === "add") return dlgFive(Math.max(1, tk.target - (tk.progress || 0)));

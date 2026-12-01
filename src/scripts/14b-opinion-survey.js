@@ -89,26 +89,86 @@
     if (pg === "list") return svListPage();
     if (pg === "edit") return svEditPage();
     if (pg === "q") return svQPage();
-    return svHomePage();
+    if (pg === "save") return svSavePage();
+    if (pg === "drafts") return svDraftsPage();
+    if (pg === "lib") return svHomePage();
+    // V370 · "home" = the tool's front: question 1 of a fresh survey (who is optional, picked on the same page)
+    if (!svRes() || svPage.pg !== "run") svFresh(svLastSid);
+    return svPage.pg === "run" ? svRunPage() : svHomePage();
   }
   function svResRow(r) {
     const p = findP(r.prospectId), n = svCount(r);
-    return '<button type="button" class="sv-row" data-sv="' + (r.status === "draft" ? "resume" : "result") + '" data-id="' + r.id + '"><span><b>' + esc(p ? pName(p) : "รายชื่อที่ไม่มีแล้ว") + "</b><small>" + esc(r.title) + " · " + svDate(r.updated) + "</small></span>" +
+    return '<button type="button" class="sv-row" data-sv="' + (r.status === "draft" ? "resume" : "result") + '" data-id="' + r.id + '"><span><b>' + esc(p ? pName(p) : r.prospectId ? "รายชื่อที่ไม่มีแล้ว" : "ยังไม่ได้เลือกคน") + "</b><small>" + esc(r.title) + " · " + svDate(r.updated) + "</small></span>" +
       (r.status === "draft" ? '<span class="chip warm">ทำต่อ · ' + n + "/" + r.qs.length + "</span>" : '<span class="chip ok">เสร็จแล้ว</span>') + "</button>";
   }
+  // V370 · the questionnaires (the company's and the agent's own): was the tool's front page; drafts moved to the bar on the front, results to each person's page
   function svHomePage() {
-    const mineRes = (S.surveyRes || []).filter((r) => r.agentId === me().id && findP(r.prospectId));
-    const drafts = mineRes.filter((r) => r.status === "draft").sort((a, b) => b.updated.localeCompare(a.updated));
-    const done = mineRes.filter((r) => r.status === "done").sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 5);
     const svRow = (s, own) => '<div class="sv-srow"><div><b>' + esc(s.title) + '</b><small class="muted">' + s.qs.length + " ข้อ" + (s.desc ? " · " + esc(s.desc) : "") + "</small></div>" +
       '<div class="sv-sbtn">' + (own ? '<button class="btn ghost-btn" type="button" data-sv="edit" data-id="' + s.id + '">แก้ไข</button>' : '<button class="btn ghost-btn" type="button" data-sv="view" data-id="' + s.id + '">ดูคำถาม</button><button class="btn ghost-btn" type="button" data-sv="copy" data-id="' + s.id + '">คัดลอกไปปรับใช้</button>') + "</div></div>";
-    return svHead("สำรวจความคิดเห็นด้านประกันชีวิต", "เลือกแบบสำรวจ แล้วเลือกผู้มุ่งหวังหรือลูกค้าที่จะคุยด้วย") + '<div class="home sv-page">' +
-      '<button class="btn primary sv-start" type="button" data-sv="start">เริ่มสำรวจ</button>' +
-      (drafts.length ? '<section class="panel"><div class="panel-head"><div><h2>ทำค้างไว้ ' + drafts.length + " รายการ</h2></div></div>" + drafts.map(svResRow).join("") + "</section>" : "") +
-      (done.length ? '<section class="panel"><div class="panel-head"><div><h2>ผลสำรวจล่าสุด</h2></div></div>' + done.map(svResRow).join("") + '<p class="muted sv-hint">ดูประวัติทั้งหมดได้ที่หน้ารายละเอียดของแต่ละคน</p></section>' : "") +
+    return SV_TOP + svHead("แบบสำรวจทั้งหมด", "แบบของบริษัทใช้ได้ทันที · สร้างหรือคัดลอกไปปรับเป็นแบบของคุณเองได้") + '<div class="home sv-page">' +
       '<section class="panel"><div class="panel-head"><div><h2>แบบสำรวจของบริษัท</h2><span class="sub">แก้ไขไม่ได้ · คัดลอกไปปรับใช้เป็นของตัวเองได้</span></div></div>' + svCompany().map((s) => svRow(s, false)).join("") + "</section>" +
       '<section class="panel"><div class="panel-head"><div><h2>แบบสำรวจของฉัน</h2></div></div>' + (svMine().length ? svMine().map((s) => svRow(s, true)).join("") : '<p class="muted sv-hint">ยังไม่มี · สร้างใหม่หรือคัดลอกจากแบบของบริษัท</p>') +
-      '<button class="btn sv-add" type="button" data-sv="new">+ สร้างแบบสำรวจของฉัน</button></section>' + svNav("hub") + "</div>";
+      '<button class="btn sv-add" type="button" data-sv="new">+ สร้างแบบสำรวจของฉัน</button></section></div>';
+  }
+  const SV_TOP = '<button type="button" class="btn ghost sm page-back sc-back" data-sv="home">‹ สำรวจความคิดเห็น</button>';
+  const svMyDrafts = () => (S.surveyRes || []).filter((r) => r.agentId === me().id && r.status === "draft" && (!r.prospectId || findP(r.prospectId))).sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
+  function svDraftsPage() {
+    const d = svMyDrafts(); if (!d.length) { svFresh(svLastSid); return svRunPage(); }
+    return SV_TOP + svHead("ทำค้างไว้ " + d.length + " รายการ", "แตะเพื่อทำต่อจากข้อที่ค้างไว้") + '<div class="home sv-page"><section class="panel">' + d.map(svResRow).join("") + "</section></div>";
+  }
+  // V370 · a fresh survey: nothing is saved until the first answer (or ถัดไป) · the person is optional and can be picked on the page
+  let svNew = null, svLastSid = "svstd";
+  const svList = () => svCompany().concat(svMine());
+  function svFresh(sid, pid) {
+    const s = svList().find((x) => x.id === sid) || svList()[0]; if (!s) { svNew = null; svPage = { pg: "lib" }; return; }
+    svLastSid = s.id;
+    const d = pid && svResOf(pid).find((x) => x.status === "draft" && x.surveyId === s.id);
+    if (d) { svNew = null; svPage = { pg: "run", rid: d.id }; return; }
+    svNew = { id: "new", surveyId: s.id, agentId: me().id, prospectId: pid || null, title: s.title, qs: JSON.parse(JSON.stringify(s.qs)), ans: {}, cur: 0, status: "draft", started: todayISO, updated: todayISO };
+    svPage = { pg: "run", rid: "new" };
+  }
+  function svKeep(r) { // the first answer turns a fresh survey into a saved draft
+    if (r !== svNew) return r;
+    const x = Object.assign({}, svNew, { id: nid("sr"), started: todayISO }); S.surveyRes.push(x); svNew = null; svPage.rid = x.id; return x;
+  }
+  // recent names for the quick chips: the agent's own, latest contact first
+  const svRecent = (n) => svPeople().slice().sort((a, b) => String(b.last || b.created || "").localeCompare(String(a.last || a.created || ""))).slice(0, n || 3);
+  const svFind = (q) => { q = (q || "").trim().toLowerCase(); return svPeople().filter((p) => !q || pName(p).toLowerCase().includes(q)).sort((a, b) => (isCustomer(b) - isCustomer(a)) || pName(a).localeCompare(pName(b), "th")); };
+  function svWhoBox(r) { // the "คุยกับใคร" card on the front (not when the survey was opened from a person's page)
+    const p = r.prospectId && findP(r.prospectId), fresh = r === svNew && !svCount(r) && !r.cur;
+    const kind = (x) => isCustomer(x) ? "ลูกค้า" : x.listed ? "รายชื่อ" : STAGES[x.stage].label;
+    let h = '<section class="panel sv-who-card"><div class="sv-wh"><b>คุยกับใคร</b><span class="chip plain">ไม่บังคับ</span></div>';
+    if (p) h += '<div class="sv-picked"><span class="sv-pav" aria-hidden="true">' + esc(pName(p).replace(/^คุณ|^พี่|^น้อง|^ป้า|^ลุง/, "").trim().charAt(0)) + '</span><span class="sv-pn"><b>' + esc(pName(p)) + "</b><small>" + kind(p) + "</small></span>" +
+      '<button type="button" class="btn icon-btn sv-x" data-sv="unwho" aria-label="ไม่เลือก ' + esc(pName(p)) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+    else h += '<div class="field sv-qf"><label for="svQ" class="sr-only">ค้นหาผู้มุ่งหวังหรือลูกค้า</label><input id="svQ" type="search" autocomplete="off" value="' + esc(svPage.q || "") + '" placeholder="ค้นหาผู้มุ่งหวังหรือลูกค้า"></div>' +
+      '<div class="sv-who" id="svWho">' + svWhoHtml() + "</div>";
+    h += "</section>";
+    if (fresh) { const s = svList(), d = svMyDrafts();
+      // which questionnaire (only before the first answer) · the questionnaires themselves one tap away
+      h += '<div class="sv-sbar">' + (s.length > 1 ? '<label for="svSid" class="sr-only">แบบสำรวจ</label><select id="svSid">' + s.map((x) => '<option value="' + x.id + '"' + (x.id === r.surveyId ? " selected" : "") + ">" + esc(x.title) + " · " + x.qs.length + " ข้อ" + (x.owner === "company" ? "" : " (ของฉัน)") + "</option>").join("") + "</select>" : "") +
+        '<button type="button" class="linkbtn sv-lib" data-sv="lib">จัดการแบบสำรวจ</button></div>';
+      if (d.length) h = '<button type="button" class="sv-draftbar" data-sv="' + (d.length === 1 ? "resume" : "drafts") + '"' + (d.length === 1 ? ' data-id="' + d[0].id + '"' : "") + "><span>ทำค้างไว้ " + d.length + " รายการ" + (d.length === 1 ? " · " + esc(d[0].prospectId && findP(d[0].prospectId) ? pName(findP(d[0].prospectId)) : "ยังไม่ได้เลือกคน") + " ข้อ " + (svCount(d[0])) + "/" + d[0].qs.length : "") + "</span><b>ทำต่อ ›</b></button>" + h;
+    }
+    return h;
+  }
+  function svWhoHtml() { // search results on the front (only while typing) or on the save page (the whole list)
+    const save = svPage.pg === "save", q = (svPage.q || "").trim(), all = svFind(q);
+    if (!save && !q) { const rc = svRecent(); return rc.length ? '<div class="sv-chips">' + rc.map((x) => '<button type="button" class="sv-chip" data-sv="pickWho" data-id="' + x.id + '">' + esc(pName(x)) + "</button>").join("") + "</div>" : ""; }
+    if (save && !q) return svWhoList(svRecent(8), all.length, "saveWho"); // the save page: the latest names first, the rest by search
+    return svWhoList(all.slice(0, save ? 40 : 6), all.length, save ? "saveWho" : "pickWho");
+  }
+  // V370 · the last question answered and no one picked yet: whose result is this (a new name, or one of the agent's own)
+  function svSavePage() {
+    const r = svRes(); if (!r) { svFresh(svLastSid); return svRunPage(); }
+    return svHead("บันทึกผลนี้ให้ใคร", esc(r.title) + " · ตอบ " + svCount(r) + " จาก " + r.qs.length + " ข้อ") + '<div class="home sv-page"><section class="panel sv-form">' +
+      '<button class="btn primary sv-newp" type="button" data-sv="saveNew">+ เพิ่มรายชื่อใหม่</button>' +
+      '<p class="sf-qt">หรือเลือกจากรายชื่อของคุณ</p><div class="field"><label for="svQ">ค้นหาชื่อ</label><input id="svQ" type="search" autocomplete="off" value="' + esc(svPage.q || "") + '" placeholder="พิมพ์ชื่อ"></div>' +
+      '<div class="sv-who" id="svWho">' + svWhoHtml() + '</div><p class="muted sv-hint">ผลสำรวจเก็บไว้ในหน้ารายละเอียดของคนที่เลือก</p>' + svNav("savePrev") + "</section></div>";
+  }
+  function svDone(r) {
+    r.status = "done"; r.done = todayISO; r.updated = todayISO; save();
+    const p = findP(r.prospectId); svPage = { pg: "result", rid: r.id }; render(); window.scrollTo(0, 0);
+    toast(p ? "บันทึกผลสำรวจไว้กับ " + pName(p) + " แล้ว" : "บันทึกผลสำรวจแล้ว", true);
   }
   // step 1 of a new survey: which questionnaire
   function svPickPage() {
@@ -126,10 +186,10 @@
       '<div class="field"><label for="svQ">ค้นหาชื่อ</label><input id="svQ" type="search" autocomplete="off" value="' + esc(svPage.q || "") + '" placeholder="พิมพ์ชื่อ"></div>' +
       '<div class="sv-who" id="svWho">' + svWhoList(list, all.length) + "</div>" + svNav("whoBack") + "</section></div>";
   }
-  function svWhoList(list, n) {
+  function svWhoList(list, n, key) {
     if (!list.length) return '<p class="muted sv-hint">ไม่พบชื่อนี้ในรายชื่อของคุณ</p>';
     return list.map((p) => { const d = svResOf(p.id).find((r) => r.status === "draft" && r.surveyId === svPage.sid);
-      return '<button type="button" class="sv-row" data-sv="who" data-id="' + p.id + '"><span><b>' + esc(pName(p)) + "</b><small>" + (isCustomer(p) ? "ลูกค้า" : p.listed ? "รายชื่อ" : STAGES[p.stage].label) + (svResOf(p.id).length ? " · สำรวจแล้ว " + svResOf(p.id).filter((r) => r.status === "done").length + " ครั้ง" : "") + "</small></span>" +
+      return '<button type="button" class="sv-row" data-sv="' + (key || "who") + '" data-id="' + p.id + '"><span><b>' + esc(pName(p)) + "</b><small>" + (isCustomer(p) ? "ลูกค้า" : p.listed ? "รายชื่อ" : STAGES[p.stage].label) + (svResOf(p.id).length ? " · สำรวจแล้ว " + svResOf(p.id).filter((r) => r.status === "done").length + " ครั้ง" : "") + "</small></span>" +
         (d ? '<span class="chip warm">ทำต่อ ' + svCount(d) + "/" + d.qs.length + "</span>" : "") + "</button>"; }).join("") + (n > list.length ? '<p class="muted sv-hint">แสดง ' + list.length + " จาก " + n + " รายชื่อ · พิมพ์ชื่อเพื่อค้นหา</p>" : "");
   }
   function svStart(pid, sid) {
@@ -139,19 +199,20 @@
     svPage = { pg: "run", rid: r.id }; render(); window.scrollTo(0, 0);
   }
   function svRunPage() {
-    const r = (S.surveyRes || []).find((x) => x.id === svPage.rid); if (!r) { svPage = { pg: "home" }; return svHomePage(); }
+    const r = svRes(); if (!r) { svFresh(svLastSid); return svPage.pg === "run" && svRes() ? svRunPage() : svHomePage(); }
+    const front = !svFrom; // opened from the tool (not from a person's page)
     const p = findP(r.prospectId), i = Math.min(r.cur || 0, r.qs.length - 1), q = r.qs[i], a = r.ans[q.id], last = i === r.qs.length - 1;
     const on = (t) => Array.isArray(a) ? a.includes(t) : a === t;
     const body = q.type === "text" ? '<div class="field"><label for="svText">คำตอบ</label><textarea id="svText" rows="4" maxlength="400">' + esc(a || "") + '</textarea><small class="muted">ไม่บันทึกเลขบัตรประชาชน เบอร์โทร หรือข้อมูลสุขภาพ</small></div>'
       : '<div class="sv-opts' + (q.opts.length > 4 ? " sv-2" : "") + '">' + q.opts.map((o) => '<button type="button" class="sf-opt" data-sv="ans" data-v="' + esc(o.t) + '" aria-pressed="' + on(o.t) + '"><span><b>' + esc(o.t) + "</b></span></button>").join("") + "</div>";
-    return svHead(esc(r.title), p ? "กับ " + esc(pName(p)) : "") + '<div class="home sv-page"><section class="panel sv-form sv-run">' +
+    return (front ? '<button type="button" class="btn ghost sm page-back sc-back" data-sc="hub">‹ เครื่องมือชวนคุย</button>' : "") + svHead(esc(r.title), !front && p ? "กับ " + esc(pName(p)) : "") + '<div class="home sv-page">' + (front ? svWhoBox(r) : "") + '<section class="panel sv-form sv-run">' +
       '<p class="sv-prog">ข้อ ' + (i + 1) + " จาก " + r.qs.length + '</p><div class="sv-bar" aria-hidden="true"><i style="width:' + Math.round((i + 1) / r.qs.length * 100) + '%"></i></div>' +
       '<p class="sf-qt">' + (i + 1) + ". " + esc(q.text) + "</p>" + (q.type === "multi" ? '<p class="muted sf-hint">เลือกได้หลายข้อ</p>' : "") + body +
-      '<button class="linkbtn sv-later" type="button" data-sv="later">บันทึกไว้ทำต่อ</button>' +
-      svNav("prev", '<button class="btn primary sf-go" type="button" data-sv="next">' + (last ? "ดูผลสรุป" : "ถัดไป") + "</button>") + "</section></div>";
+      (r === svNew ? "" : '<button class="linkbtn sv-later" type="button" data-sv="later">บันทึกไว้ทำต่อ</button>') +
+      svNav("prev", '<button class="btn primary sf-go" type="button" data-sv="next">' + (last ? (r.prospectId ? "ดูผลสรุป" : "บันทึกผล") : "ถัดไป") + "</button>") + "</section></div>";
   }
   function svResultPage() {
-    const r = (S.surveyRes || []).find((x) => x.id === svPage.rid); if (!r) { svPage = { pg: "home" }; return svHomePage(); }
+    const r = svRes(); if (!r || r === svNew) { svPage = { pg: "lib" }; return svHomePage(); }
     const p = findP(r.prospectId), an = svAnalyze(r), li = (t) => "<li>" + t + "</li>";
     const needs = an.needs.length ? "<ul class=\"sv-list\">" + an.needs.slice(0, 5).map((x) => li("<b>" + esc(x.c) + "</b> · ตอบว่า " + x.why.map((w) => "“" + esc(w) + "”").join(", "))).join("") + "</ul>" : '<p class="muted sv-hint">คำตอบที่ได้ยังไม่ชี้ไปที่ความต้องการด้านใดชัดเจน</p>';
     const talk = an.talk.concat(an.text.map(([qq, t]) => "“" + qq + "” ตอบว่า " + t)).concat(an.missing.length ? ["ยังไม่ได้คุย " + an.missing.length + " เรื่อง: " + an.missing.slice(0, 3).join(" · ") + (an.missing.length > 3 ? " …" : "")] : []);
@@ -166,9 +227,9 @@
       (p ? '<button class="btn sv-add" type="button" data-sv="toPerson" data-id="' + p.id + '">ดูหน้ารายละเอียด ' + esc(pName(p)) + "</button>" : "") + svNav("resBack") + "</div>";
   }
   function svViewPage() {
-    const s = S.surveys.find((x) => x.id === svPage.sid); if (!s) { svPage = { pg: "home" }; return svHomePage(); }
+    const s = S.surveys.find((x) => x.id === svPage.sid); if (!s) { svPage = { pg: "lib" }; return svHomePage(); }
     return svHead(esc(s.title), "แบบสำรวจของบริษัท · ดูได้อย่างเดียว") + '<div class="home sv-page"><section class="panel"><ol class="sv-ans">' + s.qs.map((q) => "<li><b>" + esc(q.text) + "</b><span>" + (SV_TYPES.find((x) => x[0] === q.type) || [])[1] + (q.opts && q.opts.length ? " · " + q.opts.map((o) => esc(o.t)).join(" / ") : "") + "</span></li>").join("") + "</ol>" +
-      '<button class="btn sv-add" type="button" data-sv="copy" data-id="' + s.id + '">คัดลอกไปปรับใช้</button></section>' + svNav("home") + "</div>";
+      '<button class="btn sv-add" type="button" data-sv="copy" data-id="' + s.id + '">คัดลอกไปปรับใช้</button></section>' + svNav("lib") + "</div>";
   }
   /* ----- editing a questionnaire (the agent's own, or Admin: the company's) ----- */
   function svEditOpen(s) { svEd = s ? JSON.parse(JSON.stringify(s)) : { id: "", owner: S.role === "admin" ? "company" : me().id, title: "", desc: "", qs: [] }; svDel = ""; svPage = Object.assign({}, svPage, { pg: "edit" }); }
@@ -206,8 +267,8 @@
     if (ex) Object.assign(ex, rec); else S.surveys.push(Object.assign({ id: nid("sv"), owner: svEd.owner, ...(svEd.from ? { from: svEd.from } : {}) }, rec));
     save(); svEd = null; toast("บันทึกแบบสำรวจแล้ว", true); svAfterEdit();
   }
-  const svAfterEdit = () => { svPage = { pg: "home" }; render(); window.scrollTo(0, 0); };
-  const svRes = () => (S.surveyRes || []).find((x) => x.id === (svPage || {}).rid);
+  const svAfterEdit = () => { svPage = { pg: "lib" }; render(); window.scrollTo(0, 0); };
+  const svRes = () => (svPage || {}).rid === "new" ? svNew : (S.surveyRes || []).find((x) => x.id === (svPage || {}).rid);
   function svReadText() { const t = $("#svText"), r = svRes(); if (t && r) { const v = t.value.trim(); if (piiFound(v).length) toast("ข้อความมีข้อมูลที่ไม่ควรบันทึก ระบบปิดไว้ให้แล้ว"); r.ans[r.qs[r.cur].id] = maskPII(v); } }
   function svBackTo() { // the way out of a survey: back to where it was opened (the person page or the tool)
     if (svFrom && svFrom.pid && findP(svFrom.pid)) {
@@ -234,7 +295,7 @@
       (rs.length ? "ทำแล้ว " + done + " ครั้ง" + (draft ? " · ค้าง " + draft : "") : "ยังไม่เคยทำ") + '</span><svg class="sv-lgo" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';
   }
   function svListPage() {
-    const p = findP(svPage.pid); if (!p) { svPage = { pg: "home" }; return svHomePage(); }
+    const p = findP(svPage.pid); if (!p) { svPage = { pg: "lib" }; return svHomePage(); }
     return svHead("แบบสำรวจความคิดเห็น", esc(pName(p))) + '<div class="home sv-page">' + svCard(p) + svNav("resBack") + "</div>";
   }
   function svCard(p) {
@@ -251,14 +312,28 @@
     const b = e.target.closest("[data-sv]"); if (!b || !(current === "script" || current === "surveys")) return;
     const k = b.dataset.sv, v = b.dataset.v, id = b.dataset.id, re = () => { render(); };
     if (k === "hub") { scTool = null; svPage = null; return re(); }
-    if (k === "home") { svPage = { pg: "home" }; return re(); }
+    if (k === "home") { svPage = { pg: "home" }; svFrom = null; re(); return window.scrollTo(0, 0); }
+    if (k === "lib") { svPage = { pg: "lib" }; re(); return window.scrollTo(0, 0); }
+    if (k === "drafts") { svPage = { pg: "drafts" }; re(); return window.scrollTo(0, 0); }
+    // V370 · who, on the front: a quick chip or a search result · one with this survey left halfway carries on from there
+    if (k === "pickWho" || k === "unwho") { const r = svRes(); if (!r) return;
+      if (k === "unwho") { r.prospectId = null; if (r !== svNew) save(); svPage.q = ""; return re(); }
+      const p = findP(id); if (!p) return;
+      const d = svResOf(id).find((x) => x.status === "draft" && x.surveyId === r.surveyId && x !== r);
+      if (d) { if (r !== svNew && !svCount(r)) S.surveyRes = S.surveyRes.filter((x) => x !== r); svNew = null; svPage = { pg: "run", rid: d.id }; save(); re(); window.scrollTo(0, 0); return toast(pName(p) + " ทำแบบนี้ค้างไว้ · ทำต่อจากข้อ " + ((d.cur || 0) + 1)); }
+      r.prospectId = id; svPage.q = ""; if (r !== svNew) save(); return re(); }
+    if (k === "saveWho") { const r = svRes(); if (!r || !findP(id)) return; r.prospectId = id; return svDone(r); }
+    if (k === "savePrev") { svPage = { pg: "run", rid: svPage.rid }; re(); return window.scrollTo(0, 0); }
+    if (k === "saveNew") { const r = svRes(); if (!r) return;
+      return dlgProspect(null, { label: "แนบผลสำรวจความคิดเห็น", note: r.title + " · ตอบ " + svCount(r) + " จาก " + r.qs.length + " ข้อ", stay: true,
+        done: (np) => { r.prospectId = np.id; setTimeout(() => { scTool = "opin"; svPage = { pg: "run", rid: r.id }; if (current !== "script") go("script"); svDone(r); }, 0); } }); }
     if (k === "start") { svPage = { pg: "pick", sid: "" }; svFrom = null; return re(); }
     if (k === "svpick") { svPage.sid = v; return re(); }
     if (k === "pickBack") return svBackTo();
     if (k === "pickGo") { if (!svPage.sid) return; if (svPage.pid) return svStart(svPage.pid, svPage.sid); svPage.pg = "who"; svPage.q = ""; re(); return window.scrollTo(0, 0); }
     if (k === "whoBack") { svPage.pg = "pick"; return re(); }
     if (k === "who") return svStart(id, svPage.sid);
-    if (k === "resume") { svPage = { pg: "run", rid: id }; svFrom = null; return re(); }
+    if (k === "resume") { svNew = null; svPage = { pg: "run", rid: id }; svFrom = null; re(); return window.scrollTo(0, 0); }
     if (k === "result") { svPage = { pg: "result", rid: id }; svFrom = null; return re(); }
     if (k === "view") { svPage = { pg: "view", sid: id }; return re(); }
     if (k === "toPerson") { svFrom = null; svPage = null; scTool = null; return openPerson(id); }
@@ -267,13 +342,15 @@
     if (k === "new") { svEditOpen(null); return re(); }
     if (k === "edit") { const s = S.surveys.find((x) => x.id === id); if (!svCanEdit(s)) return toast("แก้ไขแบบสำรวจนี้ไม่ได้"); svEditOpen(s); re(); return window.scrollTo(0, 0); }
     // running a survey (each answer is saved at once, so it can always be carried on)
-    const r = svRes();
+    let r = svRes();
     if (r && ["ans", "next", "prev", "later"].includes(k)) {
+      if (k === "prev" && r === svNew && !r.cur) return svBackTo(); // nothing saved yet
+      r = svKeep(r);
       const q = r.qs[r.cur];
       if (k === "ans") { if (q.type === "multi") { const a = [].concat(r.ans[q.id] || []); r.ans[q.id] = a.includes(v) ? a.filter((x) => x !== v) : a.concat([v]); } else r.ans[q.id] = r.ans[q.id] === v ? "" : v; }
       if (q.type === "text") svReadText();
       r.updated = todayISO;
-      if (k === "next") { if (r.cur < r.qs.length - 1) r.cur++; else { r.status = "done"; r.done = todayISO; svPage = { pg: "result", rid: r.id }; save(); render(); window.scrollTo(0, 0); return toast("บันทึกผลสำรวจแล้ว", true); } }
+      if (k === "next") { if (r.cur < r.qs.length - 1) r.cur++; else if (!r.prospectId) { save(); svPage = { pg: "save", rid: r.id, q: "" }; re(); return window.scrollTo(0, 0); } else { r.status = "done"; r.done = todayISO; svPage = { pg: "result", rid: r.id }; save(); render(); window.scrollTo(0, 0); return toast("บันทึกผลสำรวจแล้ว", true); } }
       if (k === "prev") { if (r.cur > 0) r.cur--; else { save(); return svBackTo(); } }
       save();
       if (k === "later") { toast("บันทึกไว้แล้ว · กลับมาทำต่อได้", true); return svBackTo(); }
@@ -307,11 +384,14 @@
     document.querySelectorAll(".sv-orow").forEach((row) => { const o = svQ.q.opts[+row.dataset.oi]; if (!o) return; o.t = row.querySelector('[data-svo="t"]').value; const n = row.querySelector('[data-svo="need"]').value; o.need = n ? [n] : []; });
   }
   document.addEventListener("input", (e) => {
+    if (e.target.id === "svQ" && svPage && (svPage.pg === "run" || svPage.pg === "save")) { svPage.q = e.target.value; const box = $("#svWho"); if (box) box.innerHTML = svWhoHtml(); return; }
     if (e.target.id === "svQ" && svPage) { svPage.q = e.target.value; const all = svPeople(), q = svPage.q.trim().toLowerCase(), list = all.filter((p) => !q || pName(p).toLowerCase().includes(q)).sort((a, b) => (isCustomer(b) - isCustomer(a)) || pName(a).localeCompare(pName(b), "th")).slice(0, 40); const box = $("#svWho"); if (box) box.innerHTML = svWhoList(list, all.length); return; }
     if (e.target.id === "svTitle" || e.target.id === "svDesc") { if (svEd) { svEd.title = $("#svTitle").value; svEd.desc = ($("#svDesc") || {}).value || ""; const b = document.querySelector('[data-sv="esave"]'); if (b) b.disabled = !(svEd.title.trim() && svEd.qs.length); } return; }
     if (svQ && (e.target.id === "svQText" || e.target.closest(".sv-orow"))) { svReadQ(); const q = svQ.q, ok = q.text.trim() && (q.type === "text" || q.opts.filter((o) => o.t.trim()).length >= 2); const b = document.querySelector('[data-sv="qok"]'); if (b) b.disabled = !ok; }
   });
-  document.addEventListener("change", (e) => { if (svQ && e.target.closest(".sv-orow")) svReadQ(); });
+  document.addEventListener("change", (e) => {
+    if (e.target.id === "svSid" && svPage && current === "script") { const r = svRes(); svFresh(e.target.value, r && r.prospectId); return render(); } // V370 · which questionnaire, before the first answer
+    if (svQ && e.target.closest(".sv-orow")) svReadQ(); });
 
   /* ----- Admin: แบบสำรวจมาตรฐาน (the company's questionnaires) ----- */
   function vSurveyAdmin() {

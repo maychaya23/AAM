@@ -31,7 +31,7 @@
 | 12-prospect-list.js | หน้ารายชื่อ · การ์ดรายชื่อ | `vProspects`, `listCard`, `cardBadge`, `masked0` |
 | 13-calendar.js | ปฏิทิน · นัดหมาย · นัดที่แนะนำ | `vCalendar`, `evDone` |
 | 14-sales-scripts.js | เครื่องมือชวนคุย: หน้ารวม 3 เครื่องมือ (V361) · ทางเข้าสำรวจ 4 บัญชีชีวิต (การ์ดเดิม `lcCard`) | `vScript`, `scTool`, `SC_TOOLS` |
-| 14b-opinion-survey.js | V361 · สำรวจความคิดเห็นด้านประกันชีวิต: แบบสำรวจของบริษัท/ของฉัน · ทำ บันทึกค้าง ทำต่อ · ผลสรุปจากคำตอบ · ประวัติรายบุคคล · หน้า Admin "แบบสำรวจ" | `ensureSurveys`, `svAnalyze`, `vOpinion`, `svCard`, `svLink`, `vSurveyAdmin` |
+| 14b-opinion-survey.js | V361 · สำรวจความคิดเห็นด้านประกันชีวิต: แบบสำรวจของบริษัท/ของฉัน · ทำ บันทึกค้าง ทำต่อ · ผลสรุปจากคำตอบ · ประวัติรายบุคคล · หน้า Admin "แบบสำรวจ" · V370 เปิดที่คำถามข้อ 1 (`svFresh` / `svNew` ยังไม่บันทึกจนตอบข้อแรก · `svWhoBox` คุยกับใคร · `svSavePage` บันทึกผลให้ใคร · หน้ารวมแบบ = `lib`) | `ensureSurveys`, `svAnalyze`, `vOpinion`, `svCard`, `svLink`, `vSurveyAdmin` |
 | 15-wham-team-rewards.js | ติดตามการขาย (WHAM) · ภารกิจทีม · ส่งกำลังใจ · รางวัล | `vWham` |
 | 16-activity-planner.js | Activity Planner (สูตรห้ามเปลี่ยน) | `vPlanner` |
 | 17-person-page.js | **หน้าลูกค้า** · หัวแบบย่อ + กล่องแก้ไขชื่อ/ช่องทาง · **การ์ด "ตอนนี้"** · เส้นทางการขาย | `vPerson`, `nowCard`, `personHead`, `hdHtml`, `pathCard` |
